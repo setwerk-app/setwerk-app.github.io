@@ -97,4 +97,4 @@ Erzeugt `Setwerk.app`, `Setwerk-macOS.dmg` und `Setwerk-macOS.pkg` (benötigt di
 
 ---
 
-<p align="center"><a href="https://setwerk-app.github.io/">Website</a> · <a href="https://setwerk-app.github.io/impressum/">Impressum</a> · <a href="https://setwerk-app.github.io/datenschutz/">Datenschutz</a></p>
+<p align="center"><a href="https://setwerk-app.github.io/">Website</a> · <a href="https://setwerk-app.github.io/impressum/">Impressum</a> · <a href="https://setwerk-app.github.io/datenschutz/">Datenschutz</a> · <a href="https://setwerk-app.github.io/nutzungsbedingungen/">Nutzungsbedingungen</a></p>

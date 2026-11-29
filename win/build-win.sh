@@ -16,6 +16,7 @@ for a in x86 x64 arm64; do mkdir -p "build/app/$a"; cp "build/app/runtimes/win-$
 # Web-App
 cp "$ROOT/app/index.html" "$ROOT/app/extra.js" "$ROOT/app/account.js" "$ROOT/app/player.js" "$ROOT/app/manifest.webmanifest" build/app/web/
 cp "$ROOT/config.js" build/app/web/
+mkdir -p build/app/web/vendor && cp "$ROOT"/app/vendor/*.js build/app/web/vendor/
 cp "$ROOT"/icons/*.png build/app/web/icons/
 LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 makensis -V2 -INPUTCHARSET UTF8 -DVERSION="$VERSION" setwerk.nsi
 echo "✓ $(pwd)/build/Setwerk-Windows-Setup.exe ($(du -h build/Setwerk-Windows-Setup.exe | cut -f1))"

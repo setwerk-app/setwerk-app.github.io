@@ -464,7 +464,7 @@ function renderHome(){
         <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Nächster Gig</h3><button class="btn sm" data-go="gigs">Alle Gigs →</button></div>
           ${next?(()=>{const dd=new Date(next.date+'T00:00'),done=CHECK.filter(([k])=>next.check&&next.check[k]).length;return`<div class="row" style="margin-top:10px;align-items:flex-start;gap:12px"><div class="datebox" style="width:58px"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></div><div style="flex:1"><b>${esc(next.name)}</b><div class="small muted">${[next.place,next.time,fmtDur(next.len)].filter(Boolean).map(esc).join(' · ')} · <b style="color:var(--accent2)">${relDay(daysUntil(next.date))}</b></div><div class="small muted" style="margin-top:4px">🎒 Packliste ${done}/${CHECK.length}</div><div class="row" style="margin-top:8px;gap:6px"><button class="btn sm pri" data-hgig="${next.id}">⚡ Set für diesen Gig</button>${next.setId&&state.sets.find(s=>s.id===next.setId)?`<button class="btn sm" data-hopen="${next.setId}">Set öffnen</button>`:''}</div></div></div>`})():'<div class="small muted" style="margin-top:8px">Kein Gig geplant.</div>'}</div>
       </div></div>
-    <div class="small muted" style="text-align:center;margin:28px 0 6px">Setwerk ${APP_VERSION} · <a href="${SITE_URL}" target="_blank" style="color:inherit">Website</a> · <a href="${SITE_URL}impressum/" target="_blank" style="color:inherit">Impressum</a> · <a href="${SITE_URL}datenschutz/" target="_blank" style="color:inherit">Datenschutz</a></div>`;
+    <div class="small muted" style="text-align:center;margin:28px 0 6px">Setwerk ${APP_VERSION} · <a href="${SITE_URL}" target="_blank" style="color:inherit">Website</a> · <a href="${SITE_URL}impressum/" target="_blank" style="color:inherit">Impressum</a> · <a href="${SITE_URL}datenschutz/" target="_blank" style="color:inherit">Datenschutz</a> · <a href="${SITE_URL}nutzungsbedingungen/" target="_blank" style="color:inherit">Nutzungsbedingungen</a></div>`;
 }
 $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-hopen],[data-hgig]');if(!el)return;const d=el.dataset;
   if(d.go){if(d.go==='lib'&&!state.tracks.length)toast('Tipp: Ohne eigene Bibliothek kannst du die Demo laden');goTab(d.go)}
@@ -472,10 +472,11 @@ $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[da
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
 const SITE_URL='https://setwerk-app.github.io/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
+  '1.4.1':['🗑️ Konto jederzeit selbst löschen (unter „Konto“)','🔒 Mehr Datenschutz: alle Bibliotheken kommen jetzt direkt von Setwerk statt von fremden Servern','📄 Neue Nutzungsbedingungen und überarbeitete Datenschutzerklärung'],
   '1.4.0':['🎵 Musik-Player: ganze Songs anhören – mit Play/Pause, Zurück/Weiter, Zeitleiste und Lautstärke','▶ „Set abspielen“ spielt dein ganzes Set in Reihenfolge (ganzer Song oder 40-s-Vorschau)','⌨️ Medientasten und Leertaste steuern den Player','📬 Newsletter-Anmeldung in der App'],
   '1.3.1':['🔐 DJ-Schule und „Meine Dateien“ jetzt mit Anmeldung (kostenlos, per E-Mail-Code)'],
   '1.3.0':['📁 Meine Dateien: Musik, PDFs und Notizen lokal ablegen – Musik wird automatisch mit der Bibliothek verbunden','🎓 DJ-Schule mit Fortschritt: Lektionen abhaken','👤 Optionales Konto: Anmeldung per E-Mail-Code, Fortschritt, Sets & Gigs auf allen Geräten','🌙 E-Mail-Felder im dunklen Design'],
@@ -491,7 +492,7 @@ function newsletterHtml(compact){
   return`<form class="nlform" action="${esc(nl.action)}" method="post" target="_blank" style="margin-top:12px">
     <div class="small" style="font-weight:700;margin-bottom:6px">📬 Updates, neue Funktionen & Video-Tutorials per E-Mail</div>
     ${Object.entries(nl.extra||{}).map(([k,v])=>`<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('')}<div class="row" style="gap:6px"><input type="email" name="${esc(nl.field||'email')}" required placeholder="deine@email.de" style="flex:1;min-width:180px"><button class="btn sm pri" type="submit">Anmelden</button></div>
-    <div class="small muted" style="margin-top:6px">Du bekommst eine Bestätigungsmail (Double-Opt-in). Abmelden jederzeit mit einem Klick.</div></form>`;
+    <div class="small muted" style="margin-top:6px">Mit der Anmeldung willigst du in den Empfang von Update-Infos per E-Mail ein (Versand über Brevo, ab 16 Jahren). Bestätigungsmail (Double-Opt-in), abmelden jederzeit mit einem Klick. <a href="${SITE_URL}datenschutz/" target="_blank" style="color:inherit">Datenschutz</a></div></form>`;
 }
 function showWhatsNew(from){
   const vs=Object.keys(CHANGELOG).filter(v=>vNum(v)>vNum(from)).sort((a,b)=>vNum(b)-vNum(a));if(!vs.length)return;

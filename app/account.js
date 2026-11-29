@@ -118,7 +118,7 @@ async function refreshGated(){
 }
 async function sbInit(){
   if(acct.sb||!SB())return acct.sb;
-  try{if(!window.supabase)await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js')}catch(_){acct.ready=true;refreshGated();toast('Keine Internetverbindung – Anmeldung gerade nicht möglich');return null}
+  try{if(!window.supabase)await loadScript('vendor/supabase.min.js')}catch(_){acct.ready=true;refreshGated();toast('Keine Internetverbindung – Anmeldung gerade nicht möglich');return null}
   acct.sb=window.supabase.createClient(SB().url,SB().anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const{data}=await acct.sb.auth.getSession();acct.user=data.session?data.session.user:null;
   acct.sb.auth.onAuthStateChange((_ev,session)=>{const was=acct.user;acct.user=session?session.user:null;renderAcctBtn();if(!!was!==!!acct.user)refreshGated();if(acct.user&&!was)pullSync()});
@@ -166,8 +166,12 @@ function acctModal(){
   const draw=(step,email,msg)=>{
     if(acct.user){m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Dein Konto</h2><p class="sub">${esc(acct.user.email)}</p>
       <div class="small muted" style="margin-bottom:14px">Abgeglichen werden DJ-Schule-Fortschritt, Sets, Gigs, Smart Crates und Branding. Deine Bibliothek und deine Dateien bleiben nur auf diesem Gerät.${acct.lastSync?`<br>Zuletzt abgeglichen: ${new Date(acct.lastSync).toLocaleTimeString('de-DE')}`:''}</div>
-      <div class="row" style="justify-content:space-between"><button class="btn" id="aOut">Abmelden</button><div class="row" style="gap:6px"><button class="btn" id="aSync">☁️ Jetzt abgleichen</button><button class="btn pri" id="aClose">Fertig</button></div></div></div>`;
+      <div class="row" style="justify-content:space-between"><div class="row" style="gap:6px"><button class="btn" id="aOut">Abmelden</button><button class="btn" id="aDel" style="color:var(--bad)">Konto löschen</button></div><div class="row" style="gap:6px"><button class="btn" id="aSync">☁️ Jetzt abgleichen</button><button class="btn pri" id="aClose">Fertig</button></div></div></div>`;
       m.querySelector('#aOut').onclick=async()=>{await acct.sb.auth.signOut();close();toast('Abgemeldet – deine Dateien bleiben auf diesem Gerät gespeichert')};
+      m.querySelector('#aDel').onclick=async(ev)=>{const b=ev.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich löschen? Nochmal klicken';return}
+        b.disabled=true;b.textContent='Wird gelöscht …';const{error}=await acct.sb.rpc('delete_my_account');
+        if(error){b.disabled=false;b.textContent='Konto löschen';toast('Löschen fehlgeschlagen – schreib mir: finnkuehn09@icloud.com');return}
+        try{await acct.sb.auth.signOut({scope:'local'})}catch(_){};acct.user=null;close();refreshGated();toast('🗑️ Konto und Online-Daten gelöscht – lokale Daten bleiben auf diesem Gerät')};
       m.querySelector('#aSync').onclick=async()=>{await pushSync();toast('☁️ Abgeglichen');close()};m.querySelector('#aClose').onclick=close;return}
     if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${SB().codeInEmail?'Gib den Code aus der Mail ein – oder klick einfach auf „Jetzt anmelden“. Keine Mail? Schau im Spam-/Werbung-Ordner nach.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
       <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
@@ -178,10 +182,12 @@ function acctModal(){
     m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Mit E-Mail anmelden</h2><p class="sub">Mit deinem Konto nutzt du die DJ-Schule und „Meine Dateien“ – und dein Fortschritt, deine Sets und Gigs sind auf allen Geräten gleich. Kein Passwort: du bekommst einen Code per E-Mail.</p>
       <input type="email" id="aEmail" placeholder="deine@email.de" value="${esc(email||'')}" style="width:100%">
       ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
-      <div class="small muted" style="margin-top:8px">Deine Musik und Dateien werden nie hochgeladen. <a href="${SITE_URL}datenschutz/" target="_blank" style="color:var(--accent2)">Datenschutz</a></div>
+      <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="aOk" style="margin-top:2px;width:auto"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="${SITE_URL}nutzungsbedingungen/" target="_blank" style="color:var(--accent2)">Nutzungsbedingungen</a>. Die <a href="${SITE_URL}datenschutz/" target="_blank" style="color:var(--accent2)">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.</span></label>
+      <div class="small muted" style="margin-top:8px">Deine Musik und Dateien werden nie hochgeladen. Du kannst dein Konto jederzeit selbst löschen.</div>
       <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="aCancel">Abbrechen</button><button class="btn pri" id="aSend">Code senden</button></div></div>`;
     $('#aEmail').focus();m.querySelector('#aCancel').onclick=close;
     m.querySelector('#aSend').onclick=async(ev)=>{const btn=ev.currentTarget;if(btn.disabled)return;const em=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return draw('email',em,'Bitte eine gültige E-Mail-Adresse eingeben.');
+      if(!$('#aOk').checked)return draw('email',em,'Bitte bestätige Alter und Nutzungsbedingungen.');
       const redirect=/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE_URL+'app/';
       btn.disabled=true;btn.textContent='Wird gesendet …';
       const{error}=await acct.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect}});

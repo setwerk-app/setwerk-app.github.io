@@ -1,24 +1,24 @@
 // Setwerk service worker: makes the app installable and fully usable offline.
-const VERSION = 'setwerk-app-v3';
+const VERSION = 'setwerk-app-v4';
 const SHELL = [
   './',
   './index.html',
   './extra.js',
   './account.js',
   './player.js',
+  './vendor/jspdf.umd.min.js',
+  './vendor/supabase.min.js',
   './manifest.webmanifest',
   '../icons/icon-192.png',
   '../icons/icon-512.png',
   '../icons/icon-maskable-512.png',
   '../icons/apple-touch-icon.png',
 ];
-const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
     await c.addAll(SHELL);
-    try { await c.add(new Request(CDN, { mode: 'cors' })); } catch (_) { /* offline at install: cached on first use */ }
     self.skipWaiting();
   })());
 });
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   const isPage = req.mode === 'navigate';
   const ours = url.origin === self.location.origin;
-  if (!ours && req.url !== CDN) return;
+  if (!ours) return;
 
   // App page: network first (so updates arrive), cache as fallback when offline.
   if (isPage) {

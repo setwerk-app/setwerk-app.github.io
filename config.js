@@ -10,4 +10,4 @@ window.SETWERK_NEWSLETTER = null;
 
 // Optionales Konto (Login per E-Mail-Code) über Supabase – nur Fortschritt & Einstellungen, nie Dateien:
 //   window.SETWERK_SUPABASE = { url: 'https://XXXX.supabase.co', anonKey: 'eyJ…' };
-window.SETWERK_SUPABASE = { url: 'https://hyxwzicmvqbxhokkbkbm.supabase.co', anonKey: 'sb_publishable_bfSfRCao50Zq_FlHi9TIig_l09DXPi4', codeInEmail: false }; // öffentlicher Schlüssel, Zugriff ist per Row Level Security geschützt
+window.SETWERK_SUPABASE = { url: 'https://hyxwzicmvqbxhokkbkbm.supabase.co', anonKey: 'sb_publishable_bfSfRCao50Zq_FlHi9TIig_l09DXPi4', codeInEmail: true }; // öffentlicher Schlüssel, Zugriff ist per Row Level Security geschützt

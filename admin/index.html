@@ -12,6 +12,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);background:#0b0d11;position:sticky;top:0;z-index:5;flex-wrap:wrap}
 header img{width:30px;height:30px;border-radius:8px}header b{font-size:18px}.pill{font-size:11px;font-weight:800;letter-spacing:.08em;background:#ff5c3922;color:var(--accent2);border:1px solid #ff5c3955;border-radius:999px;padding:3px 9px}
+.links{display:flex;gap:6px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}.links a:hover{color:var(--text);border-color:#3d4560}
 header .r{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}
 main{max-width:1280px;margin:0 auto;padding:24px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 12px}
@@ -39,6 +40,7 @@ svg text{fill:#8b93a7;font-size:10px}
 <body>
 <header>
   <img src="../icons/icon-192.png" alt=""><b>Setwerk</b><span class="pill">ADMIN</span>
+  <nav class="links"><a href="https://setwerk-app.github.io/" target="_blank">🌐 Website</a><a href="https://setwerk-app.github.io/app/" target="_blank">🎛️ Web-App</a><a href="https://github.com/setwerk-app/setwerk-app.github.io" target="_blank">🐙 GitHub</a><a href="https://github.com/setwerk-app/setwerk-app.github.io/releases" target="_blank">📦 Releases</a></nav>
   <div class="r"><span id="upd">lädt …</span><button class="btn" id="reload">↻ Aktualisieren</button></div>
 </header>
 <main>

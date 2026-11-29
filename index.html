@@ -335,7 +335,7 @@ if(['pkg','dmg','win','ios','web'].includes(h)){show(h);document.getElementById(
 else if(ios)show('ios');else if(/Windows/.test(ua)&&!document.querySelector('[data-p=win]').hidden)show('win');else if(!mac)show('web');
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='Kopiert ✓';setTimeout(()=>b.textContent='Kopieren',1500)})});
 </script>
-<script src="config.js"></script>
+<script src="config.js?v=5"></script>
 <script>
 (function(){var nl=window.SETWERK_NEWSLETTER;if(!nl||!nl.action)return;var f=document.getElementById('nlForm');f.action=nl.action;
   document.getElementById('nlEmail').name=nl.field||'email';

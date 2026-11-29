@@ -45,6 +45,7 @@ h2{margin:0 0 4px;font-size:20px}h3{margin:0 0 10px;font-size:14px;text-transfor
 .btn.big{padding:14px 20px;font-size:16px;width:100%}
 .btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.dim{opacity:.45}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 input[type=text],input[type=number],input[type=search],input[type=email],input[type=password],input[type=tel],input[type=url],select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
 input[type=number]{width:80px}
@@ -775,7 +776,7 @@ function renderLib(){
   if(libFilter&&typeof libFilterFn==='function')list=list.filter(libFilterFn(libFilter));
   const show=list.slice(0,600);
   $('#qInfo').textContent=list.length>show.length?`${show.length} von ${list.length} angezeigt`:`${list.length} Tracks`;
-  $('#libTbl tbody').innerHTML=show.map(t=>`<tr><td class="t">${typeof fileFor==='function'&&fileFor(t)?`<button class="btn sm" data-lplay="${t.id}" style="margin-right:6px">▶</button>`:''}<b>${esc(t.title)}</b></td><td class="t">${esc(t.artist)}</td><td>${esc(t.genre)}</td><td>${t.bpm?t.bpm.toFixed(1):'–'}</td><td>${keyHtml(t.key)}</td><td><input type="number" min="1" max="10" value="${t.energy}" data-e="${t.id}" title="${t.eSrc==='est'?'geschätzt':t.eSrc==='manual'?'manuell':t.eSrc==='audio'?'aus Audio gemessen':'aus Tag'}" style="${t.eSrc==='est'?'border-style:dashed':''}"></td><td>${fmtTime(t.dur)}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">Noch keine Tracks.</td></tr>`;
+  $('#libTbl tbody').innerHTML=show.map(t=>`<tr><td class="t"><button class="btn sm ${typeof fileFor==='function'&&fileFor(t)?'':'dim'}" data-lplay="${t.id}" style="margin-right:6px" title="Abspielen">▶</button><b>${esc(t.title)}</b></td><td class="t">${esc(t.artist)}</td><td>${esc(t.genre)}</td><td>${t.bpm?t.bpm.toFixed(1):'–'}</td><td>${keyHtml(t.key)}</td><td><input type="number" min="1" max="10" value="${t.energy}" data-e="${t.id}" title="${t.eSrc==='est'?'geschätzt':t.eSrc==='manual'?'manuell':t.eSrc==='audio'?'aus Audio gemessen':'aus Tag'}" style="${t.eSrc==='est'?'border-style:dashed':''}"></td><td>${fmtTime(t.dur)}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">Noch keine Tracks.</td></tr>`;
 }
 let crDraft={keys:[]},crEdit=null;const crSel=new Set();
 function mergeUnion(ids){const seen=new Set(),ts=[];let sum=0;for(const id of ids){const c=state.crates.find(x=>x.id===id);if(!c)continue;const l=crateTracks(c);sum+=l.length;for(const t of l)if(!seen.has(t.id)){seen.add(t.id);ts.push(t)}}return{ts,sum}}
@@ -853,7 +854,7 @@ function renderSet(){
     ${chartSvg(ev)}
     <div class="row" style="margin:16px 0 8px;justify-content:space-between">
       <h3 style="margin:0">Trackliste</h3>
-      <div class="row" style="gap:6px"><button class="btn sm" id="undo" ${undoStack.length?'':'disabled'}>↶ Rückgängig</button>${anyAudio?'<button class="btn sm" id="playSet">▶ Set vorhören</button>':''}<button class="btn sm ${S.savedId?'':'pri'}" id="saveSet">${S.savedId?'💾 Änderungen speichern':'💾 Set speichern'}</button><button class="btn sm" id="reroll">🎲 Neu würfeln</button></div>
+      <div class="row" style="gap:6px"><button class="btn sm" id="undo" ${undoStack.length?'':'disabled'}>↶ Rückgängig</button><button class="btn sm" id="playSet">▶ Set abspielen</button><button class="btn sm ${S.savedId?'':'pri'}" id="saveSet">${S.savedId?'💾 Änderungen speichern':'💾 Set speichern'}</button><button class="btn sm" id="reroll">🎲 Neu würfeln</button></div>
     </div><div>`;
   ev.tracks.forEach((t,i)=>{
     if(chAt&&chAt.has(i)){const[c,ci]=chAt.get(i);h+=`<div class="chap">Kapitel ${ci+1}${c.label?': '+esc(c.label):''} <span class="muted small" style="font-weight:500">· ${(MOODS.find(m=>m.id===c.mood)||{}).name||''} · ${(CURVES.find(x=>x.id===c.curve)||{}).name||''} · ${fmtTime(i*S.ppt*60)}</span></div>`}
@@ -862,7 +863,7 @@ function renderSet(){
       h+=coachHtml(i,ev.tracks[i-1],t,x)}
     const hasF=typeof fileFor==='function'&&fileFor(t);
     h+=`<div class="tr"><div class="n">${i+1}</div><div style="min-width:0"><div class="ti">${esc(t.title)}</div><div class="ar">${esc(t.artist)} · ${esc(t.genre||'—')} · <span class="small">${fmtTime(i*S.ppt*60)}</span></div></div>
-      <div class="meta"><span>${t.bpm.toFixed(1)}</span>${keyHtml(t.key)}${eHtml(t.energy)}<div class="act">${hasF?`<button class="btn sm" data-play="${t.id}" title="Vorhören">▶</button>`:''}<button class="btn sm" data-up="${i}" title="nach oben" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-dn="${i}" title="nach unten" ${i===n-1?'disabled':''}>↓</button><button class="btn sm ${openAlt===i?'pri':''}" data-alt="${i}" title="3 Alternativen für diesen Slot">⇄</button><button class="btn sm" data-rm="${i}" title="entfernen">✕</button></div></div></div>`;
+      <div class="meta"><span>${t.bpm.toFixed(1)}</span>${keyHtml(t.key)}${eHtml(t.energy)}<div class="act"><button class="btn sm ${hasF?'':'dim'}" data-play="${t.id}" title="Abspielen">▶</button><button class="btn sm" data-up="${i}" title="nach oben" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-dn="${i}" title="nach unten" ${i===n-1?'disabled':''}>↓</button><button class="btn sm ${openAlt===i?'pri':''}" data-alt="${i}" title="3 Alternativen für diesen Slot">⇄</button><button class="btn sm" data-rm="${i}" title="entfernen">✕</button></div></div></div>`;
     if(openAlt===i)h+=altHtml(i);
   });
   h+=`</div>
@@ -1025,5 +1026,6 @@ const openHash=()=>{const t=location.hash.slice(1);const b=$(`nav button[data-ta
 <script src="../config.js?v=5"></script>
 <script src="extra.js"></script>
 <script src="account.js"></script>
+<script src="player.js"></script>
 </body>
 </html>

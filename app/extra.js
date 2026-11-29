@@ -296,7 +296,7 @@ function renderLive(){
       ${liveQ?`<div class="dd">${state.tracks.filter(t=>(t.title+' '+t.artist+' '+t.key+' '+Math.round(t.bpm)).toLowerCase().includes(liveQ.toLowerCase())).slice(0,10).map(t=>`<div data-lset="${t.id}"><b>${esc(t.title)}</b> <span class="muted">· ${esc(t.artist)} · ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`).join('')||'<div class="muted">Nichts gefunden</div>'}</div>`:''}</div>
       <div class="small muted" style="margin-top:8px">Vorschläge kommen aus der Quelle im Set-Builder (${src} Tracks).</div></div>
     ${cur?`<div class="livecur"><div class="small muted">LÄUFT GERADE</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(cur.title)}</div><div class="muted">${esc(cur.artist)} · ${esc(cur.genre||'')}</div>
-      <div class="row" style="margin-top:10px"><b>${cur.bpm.toFixed(1)} BPM</b>${keyHtml(cur.key)}${eHtml(cur.energy)}${fileFor(cur)?`<button class="btn sm" data-lplay="${cur.id}">▶</button>`:''}</div></div>
+      <div class="row" style="margin-top:10px"><b>${cur.bpm.toFixed(1)} BPM</b>${keyHtml(cur.key)}${eHtml(cur.energy)}<button class="btn sm ${fileFor(cur)?'':'dim'}" data-lplay="${cur.id}">▶</button></div></div>
     <div class="card"><h3>Wohin soll die Energie?</h3><div class="chips">${DIRS.map(([id,l])=>`<button class="chip ${L.dir===id?'on':''}" data-ldir="${id}">${l}</button>`).join('')}</div></div>`:''}
     <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Gespielt (${L.hist.length})</h3><div class="row" style="gap:6px"><button class="btn sm" id="lToSet" ${L.hist.length>1?'':'disabled'}>Als Set übernehmen</button><button class="btn sm" id="lClear" ${L.hist.length?'':'disabled'}>Leeren</button></div></div>
       <div style="margin-top:8px;max-height:260px;overflow:auto">${L.hist.map((id,i)=>{const t=byId.get(id);return t?`<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">${i+1}.</span> ${esc(t.artist)} – ${esc(t.title)} <span class="muted">· ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`:''}).join('')||'<div class="small muted">Noch nichts gespielt.</div>'}</div></div>
@@ -305,7 +305,7 @@ function renderLive(){
     ${sugg.map(({t,x})=>`<div class="sugg"><span class="sc" style="background:${scoreColor(x.total)};font-size:14px;text-align:center;padding:6px 0">${Math.round(x.total)}</span>
       <div style="min-width:0"><b>${esc(t.title)}</b><div class="small muted">${esc(t.artist)} · ${esc(t.genre||'—')}</div>
       <div class="row" style="gap:6px;margin-top:4px"><span class="pill" style="border-color:${x.k.s>=.8?'var(--good)':x.k.s>=.45?'var(--mid)':'var(--bad)'}">${cur.key||'?'}→${t.key||'?'} ${x.k.l}</span><span class="pill">BPM ${x.bp.d>=0?'+':''}${x.bp.d.toFixed(1)}%</span><span class="pill">Energie ${t.energy-cur.energy>=0?'+':''}${t.energy-cur.energy}</span></div></div>
-      <div class="row" style="gap:6px">${keyHtml(t.key)}${fileFor(t)?`<button class="btn sm" data-lplay="${t.id}">▶</button>`:''}<button class="btn sm pri" data-lset="${t.id}">Als Nächstes ✓</button></div></div>`).join('')||(cur?'<div class="muted">Keine Vorschläge in der Quelle.</div>':'<div class="empty">🎧<br>Such oben links nach dem aktuellen Track.</div>')}
+      <div class="row" style="gap:6px">${keyHtml(t.key)}<button class="btn sm ${fileFor(t)?'':'dim'}" data-lplay="${t.id}">▶</button><button class="btn sm pri" data-lset="${t.id}">Als Nächstes ✓</button></div></div>`).join('')||(cur?'<div class="muted">Keine Vorschläge in der Quelle.</div>':'<div class="empty">🎧<br>Such oben links nach dem aktuellen Track.</div>')}
   </div></div>`;
   if(document.activeElement?.id!=='liveQ'&&liveQ){}
 }
@@ -472,10 +472,11 @@ $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[da
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.4.0';
 const SITE_URL='https://setwerk-app.github.io/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
+  '1.4.0':['🎵 Musik-Player: ganze Songs anhören – mit Play/Pause, Zurück/Weiter, Zeitleiste und Lautstärke','▶ „Set abspielen“ spielt dein ganzes Set in Reihenfolge (ganzer Song oder 40-s-Vorschau)','⌨️ Medientasten und Leertaste steuern den Player','📬 Newsletter-Anmeldung in der App'],
   '1.3.1':['🔐 DJ-Schule und „Meine Dateien“ jetzt mit Anmeldung (kostenlos, per E-Mail-Code)'],
   '1.3.0':['📁 Meine Dateien: Musik, PDFs und Notizen lokal ablegen – Musik wird automatisch mit der Bibliothek verbunden','🎓 DJ-Schule mit Fortschritt: Lektionen abhaken','👤 Optionales Konto: Anmeldung per E-Mail-Code, Fortschritt, Sets & Gigs auf allen Geräten','🌙 E-Mail-Felder im dunklen Design'],
   '1.2.0':['🪟 Setwerk gibt es jetzt auch für Windows (Installer)','🔔 Update-Hinweise direkt in der App','📬 Newsletter für neue Funktionen und Videos','🎵 Doppelte Songs landen nie zweimal im Set','📱 Besseres Layout auf dem Handy'],

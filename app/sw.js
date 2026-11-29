@@ -1,10 +1,11 @@
 // Setwerk service worker: makes the app installable and fully usable offline.
-const VERSION = 'setwerk-app-v2';
+const VERSION = 'setwerk-app-v3';
 const SHELL = [
   './',
   './index.html',
   './extra.js',
   './account.js',
+  './player.js',
   './manifest.webmanifest',
   '../icons/icon-192.png',
   '../icons/icon-512.png',

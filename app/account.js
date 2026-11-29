@@ -138,6 +138,9 @@ function renderAcctBtn(){
   b.textContent=acct.user?'👤 '+(acct.user.email||'Konto').split('@')[0]:'👤 Anmelden';
 }
 function acctModal(){
+  if(window.__SETWERK_NATIVE__&&!SB().codeInEmail&&!acct.user){
+    const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Konto</h2><p class="sub">Die Anmeldung per E-Mail-Code für die Mac- und Windows-App wird gerade eingerichtet. Bis dahin kannst du dich in der <a href="${SITE_URL}app/" target="_blank" style="color:var(--accent2)">Web-App</a> anmelden – deine Daten bleiben hier trotzdem erhalten.</p><div class="row" style="justify-content:flex-end"><button class="btn pri">Alles klar</button></div></div>`;
+    document.body.appendChild(m);m.querySelector('button').onclick=()=>m.remove();return}
   const m=document.createElement('div');m.className='modal';document.body.appendChild(m);
   const close=()=>m.remove();m.onclick=e=>{if(e.target===m)close()};
   const draw=(step,email,msg)=>{
@@ -146,7 +149,7 @@ function acctModal(){
       <div class="row" style="justify-content:space-between"><button class="btn" id="aOut">Abmelden</button><div class="row" style="gap:6px"><button class="btn" id="aSync">☁️ Jetzt abgleichen</button><button class="btn pri" id="aClose">Fertig</button></div></div></div>`;
       m.querySelector('#aOut').onclick=async()=>{await acct.sb.auth.signOut();close();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät')};
       m.querySelector('#aSync').onclick=async()=>{await pushSync();toast('☁️ Abgeglichen');close()};m.querySelector('#aClose').onclick=close;return}
-    if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. Gib den 6-stelligen Code ein – oder klick einfach auf den Link in der Mail.</p>
+    if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${SB().codeInEmail?'Gib den 6-stelligen Code ein – oder klick einfach auf den Link in der Mail.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
       <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
       ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
       <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aBack">← Andere E-Mail</button><button class="btn pri" id="aVerify">Anmelden</button></div></div>`;

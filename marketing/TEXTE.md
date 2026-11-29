@@ -5,7 +5,7 @@
 **Bio-Text (Instagram / TikTok):**
 > 🎛️ Setwerk – DJ-Sets nach echter Mix-Theorie
 > Du nennst die Stimmung, wir bauen das Set.
-> Kostenlos für Mac · Web · iPhone ⬇️
+> Kostenlos für Mac · Windows · Web · iPhone ⬇️
 
 **Musik:** Das Video ist bewusst ohne Ton. Wähle beim Posten in Instagram/TikTok einen Sound aus der App-Bibliothek. Diese Sounds sind für Reels und TikToks lizenziert. Gut passen House- oder Techno-Instrumentals mit klarem Beat.
 
@@ -47,7 +47,7 @@
 > #djlife #livemixing #djset #clubdj #mobiledj #hochzeitsdj #partydj #seratodj
 
 **Post 4 – Kostenlos** (`post-4.jpg`)
-> Kostenlos. Für Mac, Web & iPhone. 🆓
+> Kostenlos. Für Mac, Windows, Web & iPhone. 🆓
 > Funktioniert mit deiner Bibliothek aus Serato DJ Pro, Rekordbox und Traktor, und deine Daten bleiben auf deinem Gerät.
 >
 > 👉 Link in Bio
@@ -91,7 +91,7 @@ Reihenfolge für eine Story-Serie, auf jeder Story den **Link-Sticker** setzen:
 > Diese kostenlose App baut dein DJ-Set (Serato, Rekordbox, Traktor)
 
 **YouTube Shorts – Beschreibung:**
-> Setwerk plant DJ-Sets nach Mix-Theorie: Tonart (Camelot), BPM und Energiekurve, mit Mix-Coach, Live-Assistent und DJ-Schule. Kostenlos für Mac, Web und iPhone: https://setwerk-app.github.io
+> Setwerk plant DJ-Sets nach Mix-Theorie: Tonart (Camelot), BPM und Energiekurve, mit Mix-Coach, Live-Assistent und DJ-Schule. Kostenlos für Mac, Windows, Web und iPhone: https://setwerk-app.github.io
 
 **Weitere Video-Ideen (selbst filmen, Bildschirm aufnehmen):**
 1. *„Ich lasse eine App mein Set bauen – und spiele es live“*: Set bauen, dann am Controller abspielen.
@@ -103,14 +103,14 @@ Reihenfolge für eine Story-Serie, auf jeder Story den **Link-Sticker** setzen:
 
 ## 👥 Facebook-Gruppen & Foren
 
-> Hi zusammen! 👋 Ich habe ein kostenloses Tool gebaut, das aus der eigenen Serato-, Rekordbox- oder Traktor-Bibliothek DJ-Sets plant: harmonisch nach Camelot, mit passendem Tempo und Energiekurve. Für Anfänger gibt es zu jedem Übergang einen Mix-Tipp (Startpunkt, Pitch, Bass-Swap). Läuft auf Mac, im Browser und auf dem iPhone, ohne Anmeldung, und die Bibliothek bleibt auf dem eigenen Rechner.
+> Hi zusammen! 👋 Ich habe ein kostenloses Tool gebaut, das aus der eigenen Serato-, Rekordbox- oder Traktor-Bibliothek DJ-Sets plant: harmonisch nach Camelot, mit passendem Tempo und Energiekurve. Für Anfänger gibt es zu jedem Übergang einen Mix-Tipp (Startpunkt, Pitch, Bass-Swap). Läuft auf Mac, Windows, im Browser und auf dem iPhone, den Set-Builder gibt es ohne Anmeldung, und die Bibliothek bleibt auf dem eigenen Rechner.
 > Ich freue mich über ehrliches Feedback: Was fehlt euch noch?
 > 👉 https://setwerk-app.github.io
 
 *Tipp:* In vielen Gruppen ist Werbung nur an bestimmten Tagen erlaubt. Vorher die Gruppenregeln lesen. Feedback-Fragen kommen deutlich besser an als reine Werbung.
 
 **Reddit (r/DJs, r/Beatmatch – englisch, Self-Promo-Regeln beachten):**
-> I built a free tool that plans DJ sets from your Serato/Rekordbox/Traktor library – harmonic (Camelot), BPM-matched, with an energy curve, plus a per-transition mix coach for beginners (when to start, pitch %, bass swap). Runs on Mac, web and iPhone, no account, your library stays local. Would love honest feedback: https://setwerk-app.github.io
+> I built a free tool that plans DJ sets from your Serato/Rekordbox/Traktor library – harmonic (Camelot), BPM-matched, with an energy curve, plus a per-transition mix coach for beginners (when to start, pitch %, bass swap). Runs on Mac, Windows, web and iPhone – set builder needs no account, your library stays local. Would love honest feedback: https://setwerk-app.github.io
 
 ---
 

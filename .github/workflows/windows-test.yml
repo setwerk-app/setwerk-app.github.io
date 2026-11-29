@@ -1,0 +1,69 @@
+# Testet den Windows-Installer auf einem echten Windows-Rechner:
+# installieren → Setwerk starten → prüfen, ob Fenster und WebView2 laufen → Screenshot.
+name: Windows-Test
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release-Tag (z. B. v1.2.0)'
+        required: true
+        default: 'v1.3.0'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Installer herunterladen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download ${{ inputs.tag }} -R ${{ github.repository }} -p Setwerk-Windows-Setup.exe -D $env:RUNNER_TEMP
+
+      - name: Still installieren
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:RUNNER_TEMP\Setwerk-Windows-Setup.exe" -ArgumentList '/S' -PassThru -Wait
+          "Installer-Exitcode: $($p.ExitCode)"
+          $dir = "$env:LOCALAPPDATA\Programs\Setwerk"
+          Get-ChildItem $dir -Recurse | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 300
+          if (-not (Test-Path "$dir\Setwerk.exe")) { throw "Setwerk.exe wurde nicht installiert" }
+          if (-not (Test-Path "$dir\web\index.html")) { throw "Web-App fehlt" }
+          Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Setwerk' | Select-Object DisplayName, DisplayVersion, Publisher | Format-List
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Setwerk.lnk")) { throw "Startmenü-Eintrag fehlt" }
+
+      - name: Setwerk starten und prüfen
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Setwerk"
+          $app = Start-Process "$dir\Setwerk.exe" -PassThru
+          Start-Sleep -Seconds 20
+          $app.Refresh()
+          if ($app.HasExited) { throw "Setwerk hat sich beendet (Exitcode $($app.ExitCode))" }
+          "Fenstertitel: $($app.MainWindowTitle)"
+          $wv = "$env:LOCALAPPDATA\Setwerk\WebView2"
+          if (-not (Test-Path $wv)) { throw "WebView2 wurde nicht gestartet" }
+          "WebView2-Daten: OK"
+          Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Measure-Object | ForEach-Object { "WebView2-Prozesse: $($_.Count)" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$env:RUNNER_TEMP\setwerk-windows.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          Stop-Process -Id $app.Id
+
+      - name: Deinstallieren
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Setwerk"
+          Start-Process "$dir\Deinstallieren.exe" -ArgumentList '/S' -Wait
+          Start-Sleep -Seconds 5
+          if (Test-Path "$dir\Setwerk.exe") { throw "Deinstallation hat Dateien zurückgelassen" }
+          "Deinstallation: OK"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setwerk-windows-screenshot
+          path: ${{ runner.temp }}/setwerk-windows.png
+          if-no-files-found: ignore

@@ -1,5 +1,18 @@
-/* Setwerk – Meine Dateien (lokal), DJ-Schule-Fortschritt und optionales Konto (Supabase, Login per E-Mail-Code)
+/* Setwerk – Meine Dateien (lokal), DJ-Schule-Fortschritt und Konto (Supabase, Login per E-Mail-Code)
    Dateien bleiben IMMER nur auf diesem Gerät (IndexedDB). Über das Konto werden nur Fortschritt & Einstellungen abgeglichen. */
+
+/* ================= Anmeldepflicht für DJ-Schule & Meine Dateien ================= */
+// acct wird weiter unten angelegt; diese Funktionen laufen erst nach dem Laden.
+function loginGate(){if(!SB())return null;if(!acct.ready)return 'loading';return acct.user?null:'locked'}
+function lockHtml(kind){
+  const t=kind==='school'?{ic:'🎓',h:'Melde dich an, um die DJ-Schule zu nutzen',p:'Lektionen, Camelot-Rad, Werkzeuge und dein Lernfortschritt – auf all deinen Geräten.'}
+    :{ic:'📁',h:'Melde dich an, um „Meine Dateien“ zu nutzen',p:'Lege Musik, PDFs, Rider und Notizen ab. Die Dateien selbst bleiben trotzdem nur auf diesem Gerät.'};
+  return`<div class="card" style="max-width:640px;margin:40px auto;text-align:center;padding:40px 28px"><div style="font-size:54px">${t.ic}</div><h2 style="font-size:26px;margin:12px 0 8px">${t.h}</h2><p class="sub" style="font-size:16px">${t.p}</p>
+    <ul style="list-style:none;padding:0;margin:18px auto 24px;display:inline-grid;gap:8px;text-align:left;color:var(--muted)"><li>✓ Kostenlos</li><li>✓ Kein Passwort – Anmeldung per Code aus der E-Mail</li><li>✓ Set-Builder, Bibliothek & Live bleiben ohne Konto nutzbar</li></ul>
+    <div><button class="btn pri big" style="max-width:320px" data-login="1">👤 Mit E-Mail anmelden</button></div></div>`;
+}
+function loadingHtml(){return'<div class="empty"><div class="big">⏳</div>Anmeldung wird geprüft …</div>'}
+document.addEventListener('click',e=>{if(e.target.closest('[data-login]'))acctModal()});
 
 /* ================= Meine Dateien (IndexedDB) ================= */
 const FDB={db:null};
@@ -15,6 +28,7 @@ let myFiles=[],fileFilter='all',fileQ='';
 async function loadMyFiles(){
   try{myFiles=(await fdbAll()).sort((a,b)=>b.added-a.added)}catch(_){myFiles=[]}
   // abgelegte Musikdateien automatisch fürs Vorhören, „Übergang anhören“ und die Energie-Messung verbinden
+  if(loginGate())return; // Dateien erst nach Anmeldung verbinden
   for(const f of myFiles)if(f.kind==='audio'&&f.blob)audioFiles.set(f.name.normalize('NFC').toLowerCase(),new File([f.blob],f.name,{type:f.type}));
 }
 async function addFiles(list){
@@ -26,6 +40,7 @@ async function addFiles(list){
 async function storageInfo(){try{const e=await navigator.storage.estimate();return e}catch(_){return null}}
 async function renderFiles(){
   const box=$('#files');if(!box)return;
+  const g=loginGate();if(g){box.innerHTML=g==='loading'?loadingHtml():lockHtml('files');return}
   const est=await storageInfo(),used=myFiles.reduce((a,f)=>a+(f.size||0),0);
   const shown=myFiles.filter(f=>(fileFilter==='all'||f.kind===fileFilter||(fileFilter==='text'&&f.kind==='note'))&&(!fileQ||f.name.toLowerCase().includes(fileQ.toLowerCase())));
   const audioMatched=state.tracks.filter(t=>myFiles.some(f=>f.kind==='audio'&&f.name.normalize('NFC').toLowerCase()===baseName(t.path))).length;
@@ -78,6 +93,7 @@ function schoolDone(){try{return JSON.parse(localStorage.getItem(SCHOOL_KEY)||'{
 function setSchoolDone(o){try{localStorage.setItem(SCHOOL_KEY,JSON.stringify(o))}catch(_){};queueSync()}
 const _renderSchool=renderSchool;
 renderSchool=function(){
+  const g=loginGate();if(g){$('#school').innerHTML=g==='loading'?loadingHtml():lockHtml('school');return}
   _renderSchool();
   const done=schoolDone(),n=LESSONS.length,k=LESSONS.filter((_,i)=>done[i]).length;
   const head=document.querySelector('#school .card');if(!head)return;
@@ -92,17 +108,21 @@ renderSchool=function(){
 };
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.lesson;if(i==null)return;const d=schoolDone();e.target.checked?d[i]=true:delete d[i];setSchoolDone(d);const sc=scrollY;renderSchool();scrollTo(0,sc);if(e.target.checked)toast('Stark! Lektion abgehakt ✅')});
 
-/* ================= Optionales Konto (Supabase, Login per E-Mail-Code) ================= */
-const acct={sb:null,user:null,lastSync:0,timer:null,busy:false};
+/* ================= Konto (Supabase, Login per E-Mail-Code) ================= */
+const acct={sb:null,user:null,lastSync:0,timer:null,busy:false,ready:false};
 const SB=()=>window.SETWERK_SUPABASE&&window.SETWERK_SUPABASE.url&&window.SETWERK_SUPABASE.anonKey?window.SETWERK_SUPABASE:null;
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function refreshGated(){
+  if(acct.user){await loadMyFiles();renderAll()}else{for(const f of myFiles)if(f.kind==='audio')audioFiles.delete(f.name.normalize('NFC').toLowerCase());renderAll()}
+  const on=$('nav button.on')?.dataset.tab;if(on==='school')renderSchool();if(on==='files')renderFiles();
+}
 async function sbInit(){
   if(acct.sb||!SB())return acct.sb;
-  try{if(!window.supabase)await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js')}catch(_){return null}
+  try{if(!window.supabase)await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js')}catch(_){acct.ready=true;refreshGated();toast('Keine Internetverbindung – Anmeldung gerade nicht möglich');return null}
   acct.sb=window.supabase.createClient(SB().url,SB().anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const{data}=await acct.sb.auth.getSession();acct.user=data.session?data.session.user:null;
-  acct.sb.auth.onAuthStateChange((_ev,session)=>{const was=acct.user;acct.user=session?session.user:null;renderAcctBtn();if(acct.user&&!was)pullSync()});
-  renderAcctBtn();if(acct.user)pullSync();
+  acct.sb.auth.onAuthStateChange((_ev,session)=>{const was=acct.user;acct.user=session?session.user:null;renderAcctBtn();if(!!was!==!!acct.user)refreshGated();if(acct.user&&!was)pullSync()});
+  acct.ready=true;renderAcctBtn();refreshGated();if(acct.user)pullSync();
   return acct.sb;
 }
 // Was abgeglichen wird: nur kleine Daten, KEINE Bibliothek und KEINE Dateien
@@ -147,7 +167,7 @@ function acctModal(){
     if(acct.user){m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Dein Konto</h2><p class="sub">${esc(acct.user.email)}</p>
       <div class="small muted" style="margin-bottom:14px">Abgeglichen werden DJ-Schule-Fortschritt, Sets, Gigs, Smart Crates und Branding. Deine Bibliothek und deine Dateien bleiben nur auf diesem Gerät.${acct.lastSync?`<br>Zuletzt abgeglichen: ${new Date(acct.lastSync).toLocaleTimeString('de-DE')}`:''}</div>
       <div class="row" style="justify-content:space-between"><button class="btn" id="aOut">Abmelden</button><div class="row" style="gap:6px"><button class="btn" id="aSync">☁️ Jetzt abgleichen</button><button class="btn pri" id="aClose">Fertig</button></div></div></div>`;
-      m.querySelector('#aOut').onclick=async()=>{await acct.sb.auth.signOut();close();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät')};
+      m.querySelector('#aOut').onclick=async()=>{await acct.sb.auth.signOut();close();toast('Abgemeldet – deine Dateien bleiben auf diesem Gerät gespeichert')};
       m.querySelector('#aSync').onclick=async()=>{await pushSync();toast('☁️ Abgeglichen');close()};m.querySelector('#aClose').onclick=close;return}
     if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${SB().codeInEmail?'Gib den Code aus der Mail ein – oder klick einfach auf „Jetzt anmelden“. Keine Mail? Schau im Spam-/Werbung-Ordner nach.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
       <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
@@ -155,7 +175,7 @@ function acctModal(){
       <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aBack">← Andere E-Mail</button><button class="btn pri" id="aVerify">Anmelden</button></div></div>`;
       $('#aCode').focus();m.querySelector('#aBack').onclick=()=>draw('email',email);
       m.querySelector('#aVerify').onclick=async()=>{const token=$('#aCode').value.replace(/\s/g,'');const{error}=await acct.sb.auth.verifyOtp({email,token,type:'email'});if(error)return draw('code',email,'Code ungültig oder abgelaufen.');close();toast('👋 Angemeldet als '+email)};return}
-    m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Mit E-Mail anmelden</h2><p class="sub">Optional: Mit einem Konto ist dein Fortschritt in der DJ-Schule, deine Sets und Gigs auf allen Geräten gleich. Kein Passwort – du bekommst einen Code per E-Mail.</p>
+    m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Mit E-Mail anmelden</h2><p class="sub">Mit deinem Konto nutzt du die DJ-Schule und „Meine Dateien“ – und dein Fortschritt, deine Sets und Gigs sind auf allen Geräten gleich. Kein Passwort: du bekommst einen Code per E-Mail.</p>
       <input type="email" id="aEmail" placeholder="deine@email.de" value="${esc(email||'')}" style="width:100%">
       ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
       <div class="small muted" style="margin-top:8px">Deine Musik und Dateien werden nie hochgeladen. <a href="${SITE_URL}datenschutz/" target="_blank" style="color:var(--accent2)">Datenschutz</a></div>

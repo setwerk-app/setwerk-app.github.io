@@ -18,7 +18,7 @@ Setwerk plant DJ-Sets aus deiner <b>Serato-, Rekordbox- oder Traktor-Bibliothek<
 Mit <b>Mix-Coach</b> für jeden Übergang, <b>Live-Assistent</b> und <b>DJ-Schule</b> – ideal für Einsteiger, schnell genug für Profis.
 </p>
 
-<p align="center"><b>Kostenlos · Ohne Anmeldung · Deine Daten bleiben auf deinem Gerät</b></p>
+<p align="center"><b>Kostenlos · Set-Builder ohne Anmeldung · Deine Musik bleibt auf deinem Gerät</b></p>
 
 ---
 

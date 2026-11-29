@@ -18,7 +18,7 @@
 >
 > Importier deine Serato-, Rekordbox- oder Traktor-Bibliothek, wähl „Groovy“, „Deep“ oder „Peak Time“, und in Sekunden steht ein Set, in dem jeder Übergang passt: Tonart, Tempo, Energie.
 >
-> ✅ Kostenlos · ✅ ohne Anmeldung · ✅ Mac, Web & iPhone
+> ✅ Kostenlos · ✅ Set-Builder ohne Anmeldung · ✅ Mac, Windows, Web & iPhone
 > 👉 Link in Bio
 >
 > #djlife #djset #serato #rekordbox #traktor #harmonicmixing #djtools #djanfänger #housemusic #techno

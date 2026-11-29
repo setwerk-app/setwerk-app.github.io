@@ -472,10 +472,11 @@ $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[da
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.3.0';
 const SITE_URL='https://setwerk-app.github.io/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
+  '1.3.0':['📁 Meine Dateien: Musik, PDFs und Notizen lokal ablegen – Musik wird automatisch mit der Bibliothek verbunden','🎓 DJ-Schule mit Fortschritt: Lektionen abhaken','👤 Optionales Konto: Anmeldung per E-Mail-Code, Fortschritt, Sets & Gigs auf allen Geräten','🌙 E-Mail-Felder im dunklen Design'],
   '1.2.0':['🪟 Setwerk gibt es jetzt auch für Windows (Installer)','🔔 Update-Hinweise direkt in der App','📬 Newsletter für neue Funktionen und Videos','🎵 Doppelte Songs landen nie zweimal im Set','📱 Besseres Layout auf dem Handy'],
   '1.1.0':['🏠 Home-Dashboard','🎧 Mix-Coach für jeden Übergang','⇄ 3 Alternativen pro Slot + Rückgängig','🎚️ Live-Assistent','🌙 Ganze Nacht in Kapiteln','📅 Gigs mit Packliste','🩺 Library Health','🎓 DJ-Schule mit Camelot-Rad'],
 };

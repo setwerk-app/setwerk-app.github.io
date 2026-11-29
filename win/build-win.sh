@@ -11,6 +11,8 @@ dotnet build Setwerk/Setwerk.csproj -c Release -p:Version="$VERSION" -o build/bi
 cp build/bin/Setwerk.exe build/bin/Setwerk.exe.config build/app/
 cp build/bin/Microsoft.Web.WebView2.*.dll build/app/
 for d in runtimes x86 x64 arm64; do [ -d "build/bin/$d" ] && cp -R "build/bin/$d" build/app/; done
+# WebView2Loader.dll zusätzlich nach x86/x64/arm64 (Suchpfad älterer WebView2-Versionen unter .NET Framework)
+for a in x86 x64 arm64; do mkdir -p "build/app/$a"; cp "build/app/runtimes/win-$a/native/WebView2Loader.dll" "build/app/$a/"; done
 # Web-App
 cp "$ROOT/app/index.html" "$ROOT/app/extra.js" "$ROOT/app/manifest.webmanifest" build/app/web/
 cp "$ROOT/config.js" build/app/web/

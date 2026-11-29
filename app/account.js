@@ -149,8 +149,8 @@ function acctModal(){
       <div class="row" style="justify-content:space-between"><button class="btn" id="aOut">Abmelden</button><div class="row" style="gap:6px"><button class="btn" id="aSync">☁️ Jetzt abgleichen</button><button class="btn pri" id="aClose">Fertig</button></div></div></div>`;
       m.querySelector('#aOut').onclick=async()=>{await acct.sb.auth.signOut();close();toast('Abgemeldet – deine Daten bleiben auf diesem Gerät')};
       m.querySelector('#aSync').onclick=async()=>{await pushSync();toast('☁️ Abgeglichen');close()};m.querySelector('#aClose').onclick=close;return}
-    if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${SB().codeInEmail?'Gib den 6-stelligen Code ein – oder klick einfach auf den Link in der Mail.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
-      <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
+    if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${SB().codeInEmail?'Gib den Code aus der Mail ein – oder klick einfach auf „Jetzt anmelden“. Keine Mail? Schau im Spam-/Werbung-Ordner nach.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
+      <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
       ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
       <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aBack">← Andere E-Mail</button><button class="btn pri" id="aVerify">Anmelden</button></div></div>`;
       $('#aCode').focus();m.querySelector('#aBack').onclick=()=>draw('email',email);
@@ -161,10 +161,12 @@ function acctModal(){
       <div class="small muted" style="margin-top:8px">Deine Musik und Dateien werden nie hochgeladen. <a href="${SITE_URL}datenschutz/" target="_blank" style="color:var(--accent2)">Datenschutz</a></div>
       <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="aCancel">Abbrechen</button><button class="btn pri" id="aSend">Code senden</button></div></div>`;
     $('#aEmail').focus();m.querySelector('#aCancel').onclick=close;
-    m.querySelector('#aSend').onclick=async()=>{const em=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return draw('email',em,'Bitte eine gültige E-Mail-Adresse eingeben.');
+    m.querySelector('#aSend').onclick=async(ev)=>{const btn=ev.currentTarget;if(btn.disabled)return;const em=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return draw('email',em,'Bitte eine gültige E-Mail-Adresse eingeben.');
       const redirect=/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE_URL+'app/';
+      btn.disabled=true;btn.textContent='Wird gesendet …';
       const{error}=await acct.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect}});
-      if(error)return draw('email',em,'Senden fehlgeschlagen: '+error.message);draw('code',em)};
+      if(error){if(error.status===429||/rate|security purposes/i.test(error.message))return draw('code',em,'Eine Mail wurde gerade schon verschickt – bitte kurz warten und im Spam-Ordner nachsehen.');return draw('email',em,'Senden fehlgeschlagen: '+error.message)}
+      draw('code',em)};
   };
   draw('email');
 }

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Setwerk – Anleitung & Technik</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+body{margin:0;font:10.4pt/1.55 -apple-system,"SF Pro Text","Helvetica Neue",sans-serif;color:#1b1e26;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:-apple-system,"SF Pro Display",sans-serif;letter-spacing:-.02em;color:#0d0f14}
+h1.part{font-size:26pt;margin:0 0 6mm;break-before:page;padding-top:2mm;border-bottom:3px solid #ff5c39;padding-bottom:3mm}
+h2{font-size:15pt;margin:8mm 0 2.5mm;break-after:avoid}
+h3{font-size:11.5pt;margin:5mm 0 1.5mm;break-after:avoid;color:#c2410c}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin:.8mm 0}
+code{font:8.8pt/1.4 "SF Mono",Menlo,monospace;background:#f3f4f7;border-radius:3px;padding:.2mm 1mm}
+pre{font:8.3pt/1.45 "SF Mono",Menlo,monospace;background:#0f1218;color:#e6e9f0;border-radius:6px;padding:3.5mm 4mm;white-space:pre-wrap;word-break:break-word;break-inside:avoid;margin:0 0 3.5mm}
+pre .c{color:#7d8799}pre .k{color:#ffb238}
+table{width:100%;border-collapse:collapse;margin:0 0 4mm;font-size:9.4pt;break-inside:avoid}
+th,td{text-align:left;padding:1.6mm 2.2mm;border-bottom:1px solid #e3e6ec;vertical-align:top}
+th{background:#f6f7f9;font-weight:700}
+.box{border:1px solid #ffd2c4;background:#fff6f2;border-radius:6px;padding:3mm 4mm;margin:0 0 4mm;break-inside:avoid}
+.box.blue{border-color:#c9d8ff;background:#f3f6ff}
+.shot{display:block;width:100%;border-radius:6px;border:1px solid #d9dde5;margin:1mm 0 1.5mm;break-inside:avoid}
+.cap{font-size:8.6pt;color:#6b7280;margin:0 0 4mm}
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:center;background:#0b0d11;border-top:3mm solid #ff5c39;color:#e8ebf2;border-radius:10px;padding:18mm;margin:-2mm}
+.cover h1{color:#fff;font-size:44pt;margin:6mm 0 2mm;letter-spacing:-.04em}
+.cover .g{background:linear-gradient(90deg,#ff5c39,#ffb238);-webkit-background-clip:text;color:transparent}
+.cover p{color:#aab2c3;font-size:13pt}
+.toc{columns:2;column-gap:10mm;font-size:10pt}.toc div{break-inside:avoid;margin:1mm 0}
+.step{display:flex;gap:3mm;margin:0 0 2.5mm;break-inside:avoid}.step b.n{flex:none;width:6.5mm;height:6.5mm;border-radius:50%;background:#ff5c39;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9pt}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:0 0 4mm;break-inside:avoid}
+.arch div{border:1px solid #d9dde5;border-radius:6px;padding:2.5mm 3mm;font-size:9pt}.arch div b{display:block;color:#c2410c;margin-bottom:1mm}
+.muted{color:#6b7280}
+</style></head><body>
+
+<section class="cover">
+  <img src="../icons/icon-512.png" style="width:34mm;height:34mm;border-radius:8mm">
+  <h1>Setwerk<br><span class="g">Anleitung &amp; Technik</span></h1>
+  <p>Teil A: So benutzt du die App – Schritt für Schritt.<br>Teil B: So ist Setwerk gebaut – Architektur, Algorithmen, Dateiformate, Apps, Konto, Veröffentlichung.</p>
+  <p style="margin-top:14mm;font-size:10pt;color:#7d8799">Version 1.4.1 · Stand 29. November 2026 · setwerk-app.github.io<br>Finn Kühn</p>
+</section>
+
+<h1 class="part">Inhalt</h1>
+<div class="toc">
+<div><b>Teil A – Bedienung</b></div>
+<div>A1 Was ist Setwerk?</div><div>A2 Installation (Mac, Windows, iPhone, Web)</div><div>A3 Bibliothek importieren</div>
+<div>A4 Crates nutzen und zusammenführen</div><div>A5 Set-Builder: ein Set erzeugen</div><div>A6 Set verstehen: Flow-Score &amp; Mix-Coach</div>
+<div>A7 Set bearbeiten: Alternativen, Undo</div><div>A8 Kapitel für lange Nächte</div><div>A9 Export zu Serato, Rekordbox, Traktor, PDF</div>
+<div>A10 Musik-Player &amp; Blend-Vorschau</div><div>A11 Live-Assistent</div><div>A12 Gigs &amp; Packliste</div>
+<div>A13 Library Health</div><div>A14 DJ-Schule</div><div>A15 Konto &amp; Meine Dateien</div><div>A16 Daten sichern &amp; löschen</div>
+<div style="margin-top:3mm"><b>Teil B – Technik</b></div>
+<div>B1 Überblick &amp; Dateistruktur</div><div>B2 Datenmodell &amp; Speicherung</div><div>B3 Tonart-Parser &amp; Camelot</div>
+<div>B4 Bewertung eines Übergangs</div><div>B5 Energie: Schätzung &amp; Audioanalyse</div><div>B6 Stimmungen &amp; Energiekurven</div>
+<div>B7 Set-Generator (Beam Search)</div><div>B8 Mix-Coach-Logik</div><div>B9 Serato-Binärformat lesen &amp; schreiben</div>
+<div>B10 Rekordbox XML &amp; Traktor NML</div><div>B11 Smart &amp; zusammengeführte Crates</div><div>B12 Player &amp; Dateizuordnung</div>
+<div>B13 Konto: Supabase, Login, Sync, Löschen</div><div>B14 PWA &amp; Service Worker</div><div>B15 Mac-App (Swift/WebKit)</div>
+<div>B16 Windows-App (.NET/WebView2/NSIS)</div><div>B17 Website, Admin-Panel, Newsletter</div><div>B18 Veröffentlichung &amp; Tests</div>
+<div>B19 Recht &amp; Datenschutz im Code</div><div>B20 Weiterentwickeln: Spickzettel</div>
+</div>
+
+<!-- ======================= TEIL A ======================= -->
+<h1 class="part">Teil A – So benutzt du Setwerk</h1>
+
+<h2>A1 Was ist Setwerk?</h2>
+<p>Setwerk ist ein kostenloser DJ-Set-Planer. Du gibst ihm deine Musikbibliothek aus Serato DJ Pro, Rekordbox oder Traktor und sagst, welche <b>Stimmung</b> und welchen <b>Energieverlauf</b> du willst. Setwerk baut daraus in Sekunden eine Trackliste, in der jeder Übergang nach DJ-Mix-Theorie passt: <b>Tonart</b> (Camelot-Rad), <b>Tempo</b> (BPM), <b>Energie</b> und <b>Genre</b>. Zu jedem Übergang erklärt der Mix-Coach, wie du ihn konkret mischst.</p>
+<p>Wichtig: Setwerk liefert keine Musik und lädt deine Musik nirgendwohin hoch. Alles wird auf deinem Gerät berechnet.</p>
+<img class="shot" src="../assets/screens/home.jpg"><div class="cap">Startseite: nächster Gig, letzte Sets, Tipp des Tages und Schnellzugriffe.</div>
+
+<h2>A2 Installation</h2>
+<table>
+<tr><th style="width:24%">Gerät</th><th>So geht’s</th></tr>
+<tr><td><b>Mac</b> (macOS 13+, Apple Silicon &amp; Intel)</td><td><code>Setwerk-macOS.pkg</code> von der Website laden → Rechtsklick → <i>Öffnen</i> (die App ist nicht von Apple signiert, deshalb fragt macOS einmal nach) → Installer durchklicken. Alternativ die <code>.dmg</code> öffnen und Setwerk in „Programme“ ziehen. Falls macOS blockiert: <i>Systemeinstellungen → Datenschutz &amp; Sicherheit → Trotzdem öffnen</i>.</td></tr>
+<tr><td><b>Windows</b> 10/11</td><td><code>Setwerk-Windows-Setup.exe</code> laden und starten. Bei „Der Computer wurde durch Windows geschützt“ auf <i>Weitere Informationen → Trotzdem ausführen</i>. Installation ohne Admin-Rechte nach <code>%LOCALAPPDATA%\Programs\Setwerk</code>. Deinstallieren über die Windows-Einstellungen.</td></tr>
+<tr><td><b>iPhone / iPad</b></td><td>In Safari <code>setwerk-app.github.io/app/</code> öffnen → Teilen → <i>Zum Home-Bildschirm</i>. Läuft dann wie eine App, auch offline.</td></tr>
+<tr><td><b>Browser</b></td><td>Einfach <code>setwerk-app.github.io/app/</code> öffnen. In Chrome/Edge kann man sie oben rechts als App installieren.</td></tr>
+</table>
+<div class="box blue">Die Apps prüfen beim Start, ob es eine neue Version gibt, und zeigen dann einen Hinweis. Nach einem Update erscheint einmal „Neu in Setwerk …“.</div>
+
+<h2>A3 Bibliothek importieren</h2>
+<p>Unter <b>Bibliothek</b> ziehst du deine Dateien in das Ablagefeld oder wählst sie aus:</p>
+<table>
+<tr><th style="width:24%">Software</th><th>Welche Datei?</th></tr>
+<tr><td>Serato DJ Pro</td><td>Den ganzen Ordner <code>_Serato_</code> (im Musik-Ordner) – Setwerk liest daraus die Datei <code>database V2</code> und alle Crates aus <code>Subcrates</code>. Einzelne <code>.crate</code>-Dateien gehen auch.</td></tr>
+<tr><td>Rekordbox</td><td><i>Datei → Exportieren → Sammlung im XML-Format</i> → die <code>.xml</code> hineinziehen. Playlists werden zu Crates.</td></tr>
+<tr><td>Traktor</td><td>Die <code>collection.nml</code> (Ordner „Native Instruments/Traktor …“). Playlists werden zu Crates.</td></tr>
+<tr><td>Sonstiges</td><td>CSV/M3U-Listen oder die <b>Demo-Bibliothek</b> zum Ausprobieren.</td></tr>
+</table>
+<p>Setwerk übernimmt Titel, Interpret, Genre, BPM, Tonart, Länge, Kommentar und Dateipfad. Steht im Kommentar z. B. „Energy 7“ (wie bei Mixed In Key), wird diese Energie benutzt; sonst schätzt Setwerk sie (siehe B5). Doppelte Importe werden zusammengeführt, nicht verdoppelt.</p>
+<img class="shot" src="../assets/screens/library.jpg"><div class="cap">Bibliothek mit Tonart-Farben (Camelot), BPM und Energiebalken.</div>
+<p><b>Halftime-Erkennung:</b> Serato erkennt schnelle Clubmusik oft mit halbem Tempo (z. B. 64 statt 128 BPM). Die Einstellung „Halftime“ (Auto/Alle/Aus) verdoppelt solche Werte bei Club-Genres für die Berechnung.</p>
+
+<h2>A4 Crates nutzen und zusammenführen</h2>
+<ul>
+<li><b>Importierte Crates</b> aus Serato/Rekordbox/Traktor erscheinen unter <b>Crates</b>.</li>
+<li><b>Smart Crates:</b> eigene Regeln, z. B. „Genre enthält House, BPM 120–126, Energie ≥ 6“. Sie aktualisieren sich automatisch.</li>
+<li><b>Zusammenführen:</b> Mehrere Crates auswählen → „Zusammenführen“ → neue Crate. Optional werden die Originale gelöscht; andere zusammengeführte Crates, die davon abhängen, werden vorher „eingefroren“, damit nichts verloren geht.</li>
+<li>Jede Crate kannst du direkt als Serato-Crate exportieren.</li>
+</ul>
+<img class="shot" src="../assets/screens/crates.jpg"><div class="cap">Crates: importiert, Smart Crates und zusammengeführte Crates.</div>
+
+<h2>A5 Set-Builder: ein Set erzeugen</h2>
+<div class="step"><b class="n">1</b><div><b>Quelle wählen:</b> ganze Bibliothek, eine Crate oder mehrere Crates gleichzeitig.</div></div>
+<div class="step"><b class="n">2</b><div><b>Stimmung wählen:</b> Offen, Deep &amp; hypnotisch, Dunkel &amp; treibend, Euphorisch, Groovy &amp; funky, Melodisch &amp; emotional, Chill/Lounge.</div></div>
+<div class="step"><b class="n">3</b><div><b>Energiekurve wählen:</b> Warm-up → Peak → Cooldown, Stetiger Aufbau, Peak Time, Wellen, Sunset.</div></div>
+<div class="step"><b class="n">4</b><div><b>Länge</b> (Minuten) und <b>Minuten pro Track</b> einstellen, optional ein <b>Start-BPM</b>.</div></div>
+<div class="step"><b class="n">5</b><div><b>„Set bauen“</b> klicken. Jeder Klick auf „Neu würfeln“ liefert eine andere, ebenfalls passende Variante.</div></div>
+<img class="shot" src="../assets/screens/builder.jpg"><div class="cap">Set-Builder: oben die Einstellungen, rechts Flow-Score und Energiekurve, darunter die Trackliste.</div>
+
+<h2>A6 Set verstehen: Flow-Score und Mix-Coach</h2>
+<p>Der <b>Flow-Score</b> (0–100) ist der Durchschnitt aller Übergänge. Darunter siehst du Teilwerte für Tonarten, Tempo, Energie und Genre. Die Kurve zeigt Ziel-Energie (Linie) gegen tatsächliche Energie (Punkte).</p>
+<p>Zwischen zwei Tracks steht jeweils das Übergangsurteil (z. B. „Harmonisch · +1,6 %“). Klickst du auf <b>🎧 Mix-Tipp</b>, erklärt der <b>Mix-Coach</b>:</p>
+<ul><li>wann Track B starten soll (Sekunden vor Ende von A),</li><li>auf welches Tempo und um wie viel Prozent du B pitchen musst,</li><li>wie viele Takte die Blende dauert und wann der Bass-Swap kommt,</li><li>ob die Tonarten zusammenpassen und was bei Energiesprüngen hilft.</li></ul>
+<img class="shot" src="../assets/screens/coach.jpg"><div class="cap">Mix-Coach für einen Übergang.</div>
+
+<h2>A7 Set bearbeiten</h2>
+<ul><li><b>⇄ Alternativen:</b> Für jeden Platz zeigt Setwerk die 3 besten Ersatz-Tracks, die zu Vorgänger <i>und</i> Nachfolger passen.</li>
+<li><b>Verschieben/Entfernen</b> per Knopf, <b>Rückgängig</b> (bis 50 Schritte).</li>
+<li><b>Speichern</b> unter „Sets“, später wieder öffnen, umbenennen, löschen. Ein Song kommt nie doppelt in ein Set – auch nicht, wenn er zweimal als Datei existiert.</li></ul>
+
+<h2>A8 Kapitel für lange Nächte</h2>
+<p>Für Hochzeiten oder lange Clubnächte schaltest du <b>Kapitel</b> ein: z. B. „Dinner – Chill – 60 min“, „Warm-up – Groovy – 45 min“, „Peak – Dunkel – 90 min“. Jedes Kapitel hat eigene Stimmung und Kurve; Setwerk baut alles als ein durchgehendes Set, bei dem auch die Übergänge zwischen den Kapiteln passen.</p>
+<img class="shot" src="../assets/screens/chapters.jpg"><div class="cap">Kapitel-Editor.</div>
+
+<h2>A9 Exportieren</h2>
+<table><tr><th style="width:26%">Ziel</th><th>So kommt das Set rein</th></tr>
+<tr><td>Serato DJ Pro</td><td>„Serato-Crate“ → Datei in <code>_Serato_/Subcrates</code> legen → Serato neu starten.</td></tr>
+<tr><td>Rekordbox</td><td>„Rekordbox-XML“ → in Rekordbox unter <i>Einstellungen → Erweitert → rekordbox xml</i> einbinden → Playlist importieren.</td></tr>
+<tr><td>Traktor / andere</td><td>„M3U“ → in Traktor in die Playlists ziehen.</td></tr>
+<tr><td>Ausdrucken</td><td>„PDF“ → Setliste mit deinem DJ-Namen, Logo und Farbe (unter „Branding“).</td></tr></table>
+
+<h2>A10 Musik-Player und Blend-Vorschau</h2>
+<p>Unter <b>Bibliothek → Musikordner verbinden</b> wählst du den Ordner mit deinen Tracks (z. B. deinen Serato-Musikordner). Setwerk ordnet die Dateien über den Dateinamen zu – es wird nichts kopiert oder hochgeladen. Danach:</p>
+<ul><li><b>▶</b> neben jedem Track spielt ihn ab; die Warteschlange ist die sichtbare Liste.</li>
+<li><b>„▶ Set abspielen“</b> spielt das ganze Set der Reihe nach – als ganze Songs oder als <b>40-Sekunden-Vorschau</b>.</li>
+<li>Player-Leiste: Play/Pause, Zurück/Weiter, Zeitleiste, Lautstärke; <b>Leertaste</b> und Medientasten funktionieren.</li>
+<li><b>Blend-Vorschau</b> im Mix-Coach: spielt das Ende von A und den Anfang von B übereinander, so wie der Übergang klingen würde.</li>
+<li><b>Energie analysieren:</b> misst die Lautheit und Dynamik deiner Dateien und verbessert die Energiewerte.</li></ul>
+
+<h2>A11 Live-Assistent</h2>
+<p>Während du auflegst: wähle den Track, der gerade läuft, und die Richtung – <i>Runterfahren, Halten, Hochfahren, Boost</i>. Der Assistent zeigt sofort die besten nächsten Tracks, bereits gespielte werden ausgeblendet. Mit einem Klick wird der gewählte zum „aktuellen“ Track.</p>
+<img class="shot" src="../assets/screens/live.jpg"><div class="cap">Live-Assistent.</div>
+
+<h2>A12 Gigs und Packliste</h2>
+<p>Unter <b>Gigs</b> trägst du Auftritte ein (Datum, Ort, Uhrzeit, Länge, Notizen). Jeder Gig hat eine <b>Packliste</b> (Controller, Kabel, USB-Sticks, Kopfhörer …) zum Abhaken und den Knopf <b>„Set für diesen Gig“</b>, der ein Set mit der passenden Länge baut. Die Startseite zeigt den nächsten Gig mit Countdown.</p>
+
+<h2>A13 Library Health</h2>
+<p>Prüft deine Bibliothek: fehlende BPM oder Tonarten, fehlendes Genre, doppelte Songs, uneinheitliche Genre-Schreibweisen („Tech House“ / „Tech-House“), Interpreten mit „feat.“-Varianten. Ergebnis als Gesundheitsring mit Prozentwert und konkreten Listen zum Aufräumen in deiner DJ-Software.</p>
+
+<h2>A14 DJ-Schule</h2>
+<p>Lektionen für Einsteiger: Beatmatching, Phrasing (Takte und Phrasen), EQ-Mixing und Bass-Swap, harmonisches Mixen, Energie-Management, Set-Aufbau. Dazu ein <b>interaktives Camelot-Rad</b> (Tonart antippen → passende Tonarten leuchten), <b>Tap-Tempo</b> (Leertaste) und ein <b>Pitch-Rechner</b>. Erledigte Lektionen hakst du ab – der Fortschritt wird mit deinem Konto synchronisiert.</p>
+<img class="shot" src="../assets/screens/school.jpg"><div class="cap">DJ-Schule mit Camelot-Rad.</div>
+
+<h2>A15 Konto und „Meine Dateien“</h2>
+<p>Set-Builder, Bibliothek und Live-Assistent gehen <b>ohne Konto</b>. Für <b>DJ-Schule</b> und <b>Meine Dateien</b> meldest du dich kostenlos an:</p>
+<div class="step"><b class="n">1</b><div>Oben rechts „Anmelden“ → E-Mail eingeben → Häkchen setzen (ab 16 Jahren, Nutzungsbedingungen) → „Code senden“.</div></div>
+<div class="step"><b class="n">2</b><div>Den 8-stelligen Code aus der Mail eingeben (keine Mail? Spam-Ordner prüfen, nicht mehrfach klicken).</div></div>
+<div class="step"><b class="n">3</b><div>Fertig. Fortschritt, Sets, Gigs, Smart Crates, Kapitel und Branding sind jetzt auf allen Geräten gleich.</div></div>
+<p><b>Meine Dateien:</b> Musik, PDFs und Notizen ablegen. Sie liegen <b>nur auf diesem Gerät</b> (im Browser-Speicher), werden nie hochgeladen. Abgelegte Musik wird automatisch mit der Bibliothek verbunden und ist im Player abspielbar.</p>
+<p><b>Konto löschen:</b> Konto → „Konto löschen“ → nochmal klicken. Konto und alle Online-Daten sind sofort weg; lokale Daten bleiben auf dem Gerät.</p>
+
+<h2>A16 Daten sichern und löschen</h2>
+<ul><li>Bibliothek &amp; Sets liegen lokal. Wer Browserdaten löscht oder die App deinstalliert, verliert sie – exportiere wichtige Sets.</li>
+<li><b>„Bibliothek leeren“</b> (zweimal klicken) löscht die importierte Bibliothek. Deine Original-Serato/Rekordbox/Traktor-Daten werden nie verändert.</li></ul>
+
+<!-- ======================= TEIL B ======================= -->
+<h1 class="part">Teil B – So ist Setwerk gebaut</h1>
+
+<h2>B1 Überblick und Dateistruktur</h2>
+<p>Setwerk ist eine <b>Web-App ohne Framework und ohne Build-Schritt</b>: reines HTML, CSS und JavaScript („Vanilla JS“). Dieselben Dateien laufen im Browser, als installierbare PWA, in der Mac-App (Swift + WebKit) und in der Windows-App (.NET + WebView2). Ein eigener Server existiert nicht: Die Website liegt auf GitHub Pages, das Konto bei Supabase, der Newsletter bei Brevo.</p>
+<div class="arch">
+<div><b>Oberfläche + Logik</b>app/index.html (Haupt-Skript), extra.js, account.js, player.js</div>
+<div><b>Offline / PWA</b>app/sw.js (Service Worker), manifest.webmanifest</div>
+<div><b>Konfiguration</b>config.js (Supabase-URL, öffentlicher Schlüssel, Newsletter-Formular)</div>
+<div><b>Mac</b>mac/Setwerk.swift, build.sh → .app, .dmg, .pkg</div>
+<div><b>Windows</b>win/Setwerk/Program.cs, setwerk.nsi, build-win.sh → Setup.exe</div>
+<div><b>Website</b>index.html (Landingpage), impressum/, datenschutz/, nutzungsbedingungen/, admin/</div>
+</div>
+<pre>setwerk-app.github.io/
+├─ index.html              <span class="c">Landingpage mit Download-Anleitung</span>
+├─ config.js               <span class="c">öffentliche Einstellungen (Supabase, Newsletter)</span>
+├─ app/
+│  ├─ index.html           <span class="c">CSS + Hauptskript: Import, Mix-Theorie, Generator, Export, UI</span>
+│  ├─ extra.js             <span class="c">Start, Sets, Gigs, Health, Audio, Live, Kapitel, DJ-Schule, Updates</span>
+│  ├─ account.js           <span class="c">Meine Dateien (IndexedDB), Konto, Sync, Login-Sperre</span>
+│  ├─ player.js            <span class="c">Musik-Player mit Warteschlange</span>
+│  ├─ sw.js                <span class="c">Service Worker (offline)</span>
+│  └─ vendor/              <span class="c">jsPDF + supabase-js, selbst gehostet</span>
+├─ mac/   win/             <span class="c">native Hüllen + Build-Skripte</span>
+├─ admin/                  <span class="c">Admin-Panel (Downloads, Besucher)</span>
+├─ assets/screens/         <span class="c">Screenshots</span>   icons/   marketing/
+└─ .github/workflows/windows-test.yml</pre>
+<p>Die Skripte teilen sich einen globalen Namensraum: <code>index.html</code> definiert Kernfunktionen wie <code>state</code>, <code>save()</code>, <code>renderAll()</code>; die Zusatzdateien hängen sich ein oder überschreiben gezielt Funktionen (z. B. ersetzt <code>player.js</code> die einfache <code>playTrack()</code> aus <code>extra.js</code> durch den vollen Player). Hilfsfunktionen: <code>$</code>/<code>$$</code> (querySelector), <code>esc()</code> (HTML-Escaping gegen Code-Einschleusung), <code>toast()</code>, <code>download()</code>.</p>
+
+<h2>B2 Datenmodell und Speicherung</h2>
+<p>Der gesamte Zustand steckt in einem Objekt <code>state</code>:</p>
+<pre>const state = {
+  tracks:  [ {id,title,artist,album,genre,bpm,key,kn,kl,energy,eSrc,dur,comment,path,seratoPath} ],
+  crates:  [ {id,name,type:'list'|'rule'|'merge', ids|rules|sources} ],
+  set:     {ids:[…], pool, mood, curve, ppt, seed, targets, chapters},
+  sets:[], gigs:[], chapters:[], brand:{dj,title,event,color,logo},
+  mood:'open', curve:'journey', src:'all', halftime:'auto', live:{cur,hist,dir}
+};</pre>
+<ul><li><code>key</code> ist immer Camelot (z. B. <code>8A</code>); <code>kn</code> = Zahl 1–12, <code>kl</code> = A (Moll) / B (Dur) – vorberechnet in <code>prep()</code> für Tempo.</li>
+<li><code>energy</code> 1–10, <code>eSrc</code> = Herkunft (<code>tag</code>/<code>est</code>/<code>audio</code>).</li>
+<li><b>Speichern:</b> <code>save()</code> schreibt alles als JSON in <code>localStorage['setwerk.v1']</code>; <code>load()</code> liest beim Start. Weitere Schlüssel: <code>setwerk.school</code>, <code>setwerk.playMode</code>.</li>
+<li><b>Große Dateien</b> („Meine Dateien“) liegen in <b>IndexedDB</b> <code>setwerk-files</code>, weil localStorage nur ~5 MB fasst.</li>
+<li>Mac/Windows: Damit localStorage zwischen Starts erhalten bleibt, braucht die WebView einen <b>festen Ursprung</b> – daher <code>setwerk://app/</code> bzw. <code>https://setwerk.app/</code> (B15/B16).</li></ul>
+
+<h2>B3 Tonart-Parser und Camelot</h2>
+<p>DJ-Programme schreiben Tonarten unterschiedlich: „8A“, „Am“, „A minor“, „a-moll“, Open Key „1m“, Traktor speichert Zahlen 0–23. <code>parseKey()</code> normalisiert alles auf Camelot:</p>
+<pre><span class="k">function</span> parseKey(raw){
+  <span class="c">// 1) schon Camelot? "08A" → "8A"</span>
+  m = s.match(/^0?(\d{1,2})\s*([AB])$/i)
+  <span class="c">// 2) Open Key "6m"/"6d" → Camelot: ((n+6)%12)+1, d=Dur(B) m=Moll(A)</span>
+  <span class="c">// 3) Notenname: ♯/♭ vereinheitlichen, Endung minor|min|moll|m → Moll</span>
+  <span class="c">//    Nachschlagen in MAJ / MIN:  C-Dur=8B, A-Moll=8A, G-Dur=9B …</span>
+}</pre>
+<p>Traktor-Zahlen übersetzt die Tabelle <code>TRAKTOR_KEYS</code>. Die Farbe jeder Tonart (<code>keyColor</code>) folgt dem Camelot-Rad: Farbton = (Zahl − 1) · 30°, Moll etwas dunkler.</p>
+
+<h2>B4 Bewertung eines Übergangs</h2>
+<p>Herzstück ist <code>trans(a, b, ziel)</code>: Wie gut passt Track B nach Track A, wenn an dieser Stelle die Energie <code>ziel</code> gewünscht ist? Vier Teilwerte zwischen 0 und 1, gewichtet zu 0–100 Punkten:</p>
+<pre><span class="k">const</span> W_KEY=.38, W_BPM=.32, W_E=.2, W_G=.1;
+gesamt = 100 * (W_KEY*tonart + W_BPM*tempo + W_E*energie + W_G*genre)</pre>
+<h3>Tonart – keyRel()</h3>
+<p>Abstand <code>d = (kn_B − kn_A + 12) % 12</code> auf dem Camelot-Rad:</p>
+<table><tr><th>Fall</th><th>Wert</th><th>Bezeichnung</th></tr>
+<tr><td>gleiche Tonart</td><td>1,00</td><td>Perfekt</td></tr>
+<tr><td>±1, gleicher Buchstabe (8A→9A)</td><td>0,90</td><td>Harmonisch</td></tr>
+<tr><td>gleiche Zahl, anderer Buchstabe (8A→8B)</td><td>0,85</td><td>Relativ Dur/Moll</td></tr>
+<tr><td>+2 (8A→10A)</td><td>0,62</td><td>Energie-Boost</td></tr>
+<tr><td>diagonal (8A→9B / 8B→7A)</td><td>0,55</td><td>Diagonal</td></tr>
+<tr><td>−2</td><td>0,50</td><td>Energie −2</td></tr>
+<tr><td>+7 (Halbton höher)</td><td>0,45</td><td>Halbton-Boost</td></tr>
+<tr><td>alles andere</td><td>0,10–0,12</td><td>Key-Clash</td></tr>
+<tr><td>Tonart unbekannt</td><td>0,50</td><td>neutral</td></tr></table>
+<h3>Tempo – bpmRel()</h3>
+<p>Verhältnis <code>r = bpm_B / bpm_A</code>; auch <code>2r</code> und <code>r/2</code> werden geprüft (Halftime/Double-Time). Die prozentuale Abweichung ergibt: ≤1 % → 1,0 · ≤3 % → 0,85 · ≤5 % → 0,6 · ≤8 % → 0,35 · sonst 0,08.</p>
+<h3>Energie – energyRel()</h3>
+<p><code>0,7 · Nähe zum Ziel</code> (1 − |E_B − Ziel| / 4) <code>+ 0,3 · Sprunggröße</code> (Sprung ≤ 2 → 1,0; ≤ 3 → 0,65; sonst 0,25). So folgt das Set der Kurve, ohne harte Sprünge.</p>
+<h3>Genre – genreRel()</h3>
+<p>Gleiches Genre 1,0; gemeinsames Wort („Deep House“/„Tech House“) 0,75; verschieden 0,35; unbekannt 0,7.</p>
+
+<h2>B5 Energie: Schätzung und Audioanalyse</h2>
+<p>Drei Quellen, in dieser Reihenfolge:</p>
+<ol><li><b>Tag:</b> <code>energyFromComment()</code> sucht „Energy 7“ im Kommentar (Mixed-In-Key-Stil).</li>
+<li><b>Schätzung:</b> <code>estimateEnergy(bpm, genre)</code> – Grundwert aus dem Tempo (&lt;95 → 2 … ≥136 → 9), Genre-Korrektur (Ambient/Chill −2, Deep/Minimal −1, Hard/Peak/Trance/DnB +1), begrenzt auf 1–10. Vorher wird Halftime korrigiert (<code>effBpm</code>).</li>
+<li><b>Audioanalyse</b> (<code>analyzeEnergy()</code> in extra.js): Die Datei wird mit der Web-Audio-API dekodiert (<code>decodeAudioData</code>). In Fenstern werden <b>RMS</b> (Lautheit), <b>Flux</b> (wie stark die Lautheit ansteigt – Drums/Drops) und <b>Zero-Crossing-Rate</b> (Helligkeit/Höhen) gemessen. Jeder Wert wird über die ganze Bibliothek in einen Rang umgerechnet, dann gemischt: <code>0,4·RMS + 0,3·Flux + 0,1·ZCR + 0,2·Tempo</code> → auf 1–10 verteilt.</li></ol>
+
+<h2>B6 Stimmungen und Energiekurven</h2>
+<p>Eine <b>Stimmung</b> (<code>MOODS</code>) ist ein Filter: Genre-Muster (regulärer Ausdruck), BPM-Bereich, Energiebereich und bevorzugtes Tongeschlecht (Moll für „Deep“/„Dunkel“, Dur für „Euphorisch“). <code>moodFit(track, mood)</code> ergibt 0–1:</p>
+<pre>fit = 0,45·Genre + 0,25·BPM-im-Bereich + 0,15·Energie-im-Bereich + 0,15·Dur/Moll</pre>
+<p>Eine <b>Energiekurve</b> (<code>CURVES</code>) ist eine Funktion <code>f(t)</code> von 0..1 (Position im Set) auf 0..1. Beispiel „Warm-up → Peak → Cooldown“: bis 70 % steigt sie mit <code>0,12 + 0,88·(t/0,7)^1,25</code>, danach fällt sie linear. <code>targetsFor()</code> rechnet daraus für jeden Platz die Ziel-Energie innerhalb des Energiebereichs der Stimmung.</p>
+
+<h2>B7 Set-Generator: Beam Search</h2>
+<p>Alle Reihenfolgen durchzuprobieren ist unmöglich (bei 20 aus 500 Tracks astronomisch viele). Ein rein „gieriger“ Ansatz (immer den besten nächsten Track) läuft schnell in Sackgassen. Setwerk nutzt deshalb <b>Beam Search</b> – einen Mittelweg:</p>
+<div class="step"><b class="n">1</b><div><b>Pool bilden</b> (<code>generate()</code>): Tracks ohne BPM raus, doppelte Songs (gleicher Interpret+Titel, <code>songKey</code>) nur einmal. Tracks mit <code>moodFit ≥ 0,65</code> kommen in den Pool; sind es zu wenige, die besten nach Fit bis 1,5 × Setlänge.</div></div>
+<div class="step"><b class="n">2</b><div><b>Startkandidaten:</b> Jeder Track bekommt Punkte für Nähe zur ersten Ziel-Energie (+ Fit, + optional Start-BPM). Die besten <b>W = 24</b> sind die ersten „Strahlen“ (Beams).</div></div>
+<div class="step"><b class="n">3</b><div><b>Erweitern:</b> Für jeden Platz i und jeden Beam werden die <b>K = 6</b> besten Nachfolger gesucht: <code>Punkte = trans(...) + 8·Fit + Zufall(0..6)</code>. Aus allen Erweiterungen bleiben wieder die 24 mit der höchsten Gesamtsumme übrig.</div></div>
+<div class="step"><b class="n">4</b><div><b>Vielfalt:</b> Beams, die mit denselben zwei Tracks enden, werden zusammengelegt – sonst wären alle 24 fast gleich.</div></div>
+<div class="step"><b class="n">5</b><div><b>Ergebnis:</b> Der Beam mit der höchsten Summe ist das Set.</div></div>
+<pre><span class="k">for</span>(i=1; i&lt;N; i++){
+  <span class="k">for</span>(b <span class="k">of</span> beams){ top6 = beste K Nachfolger von b.last }
+  next = alle (b + kandidat), sortiert nach total
+  beams = die ersten 24 ohne Duplikat-Enden
+}
+<span class="k">return</span> beams[0].seq</pre>
+<p><b>Zufall mit Startwert:</b> <code>mulberry32(seed)</code> ist ein kleiner deterministischer Zufallsgenerator. Gleicher Seed → gleiches Set; „Neu würfeln“ nimmt einen neuen Seed. Der Zufallsanteil (max. 6 Punkte) ist klein genug, dass nur gleich gute Alternativen den Ausschlag geben.</p>
+<p><b>Kapitel:</b> Jedes Kapitel wird nacheinander mit eigenem Pool und eigener Kurve gebaut; <code>prev</code> = letzter Track des vorigen Kapitels, <code>used</code> = schon verplante Tracks. So passen auch die Kapitelgrenzen.</p>
+<p><b>Flow-Score</b> (<code>evalSet()</code>): Mittelwert aller <code>trans()</code>-Werte plus Energie-Treffer des ersten Tracks. <b>Alternativen</b> (<code>alternatives(i)</code>): Jeder Pool-Track wird an Platz i bewertet als Mittel aus Übergang vom Vorgänger und zum Nachfolger; die besten 3 werden angeboten.</p>
+
+<h2>B8 Mix-Coach-Logik</h2>
+<p><code>mixTip(a, b, x)</code> leitet aus der Bewertung konkrete Anweisungen ab:</p>
+<ul><li><b>Blendlänge:</b> Tonart ≥ 0,85, Tempo ≤ 2 % und Energiesprung ≤ 1 → <b>32 Takte</b>; mittlere Werte → 16; sonst 8 (kurzer Wechsel).</li>
+<li><b>Zeit:</b> ein Takt = 4 Schläge = <code>240 / BPM</code> Sekunden. Startpunkt = Blendlänge + 8 Takte vor dem Ende von A.</li>
+<li><b>Pitch:</b> <code>(BPM_A · Faktor / BPM_B − 1) · 100 %</code>, Faktor 2 oder ½ bei Halftime. Über 6 % gibt es einen Warnhinweis.</li>
+<li><b>Schritte:</b> bei 16/32 Takten: B ohne Bass starten → Bass-Swap in der Mitte → A ausblenden. Bei 8 Takten: auf Break/Drop wechseln oder Echo-Out.</li>
+<li>Hinweise zur Tonart (harmonisch / bedingt / Clash) und zu Energiesprüngen.</li></ul>
+
+<h2>B9 Serato-Binärformat lesen und schreiben</h2>
+<p>Serato speichert seine Bibliothek in einem eigenen Binärformat. Jede Einheit ist:</p>
+<pre>[ 4 Byte Tag, ASCII ] [ 4 Byte Länge, Big-Endian ] [ Daten … ]
+Text ist UTF-16 Big-Endian.  Container können wieder Einheiten enthalten.
+
+database V2:
+  vrsn  "2.0/Serato Scratch LIVE Database"
+  otrk  (ein Track)
+     pfil  Dateipfad     tsng Titel   tart Interpret   talb Album
+     tgen  Genre         tbpm BPM     tkey Tonart      tlen Länge   tcom Kommentar
+.crate:
+  vrsn  "1.0/Serato ScratchLive Crate"
+  ovct  (Spalte)  → tvcn Name, tvcw Breite
+  otrk  → ptrk Pfad</pre>
+<p><b>Lesen</b> (<code>parseSerato</code>): Mit <code>DataView</code> läuft eine Schleife über die Datei, liest Tag und Länge, und bei <code>otrk</code> rekursiv die Felder; Felder mit <code>t…</code> oder <code>p…</code> sind Texte und werden aus UTF-16 dekodiert. Pfade sind relativ zum Laufwerk (ohne führenden <code>/</code> bzw. ohne <code>C:</code>) – deshalb merkt sich Setwerk zusätzlich <code>seratoPath</code> im Original.</p>
+<p><b>Schreiben</b> (<code>exportSeratoCrate</code>): Die Hilfsfunktion <code>rec(tag, daten)</code> erzeugt einen 8-Byte-Kopf + Daten; <code>u16()</code> kodiert Text als UTF-16BE. Reihenfolge: <code>vrsn</code>, sechs Spalten (<code>ovct</code>), dann je Track <code>otrk(ptrk(pfad))</code>. <code>seratoPathOf()</code> macht aus absoluten Pfaden wieder Serato-Pfade (<code>/Volumes/USB/…</code> → relativ zum Stick, <code>C:\…</code> → ohne Laufwerk). Dateiname = Crate-Name; <code>%%</code> im Namen bedeutet bei Serato Unter-Crate.</p>
+
+<h2>B10 Rekordbox XML und Traktor NML</h2>
+<ul><li><b>Rekordbox:</b> <code>DOMParser</code> liest <code>&lt;TRACK&gt;</code>-Einträge (Name, Artist, Genre, AverageBpm, Tonality, TotalTime, Location). <code>Location</code> ist eine <code>file://localhost/…</code>-URL und wird dekodiert. Playlists (<code>NODE Type="1"</code>) verweisen per <code>TrackID</code> auf Tracks. Export (<code>exportRekordbox</code>) schreibt dasselbe Format zurück, mit XML-Escaping (<code>xa()</code>).</li>
+<li><b>Traktor:</b> <code>&lt;ENTRY&gt;</code> mit <code>LOCATION VOLUME DIR FILE</code> (Ordner im Format <code>/:Music/:House/:</code>), <code>TEMPO BPM</code>, <code>MUSICAL_KEY VALUE</code> (0–23) bzw. <code>INFO KEY</code>. Playlists referenzieren über einen zusammengesetzten Pfadschlüssel (<code>nmlKeyToPath</code>).</li>
+<li><b>Zusammenführen beim Import</b> (<code>mergeTracks</code>): gleicher Pfad oder gleicher Interpret+Titel → vorhandenen Track ergänzen statt neu anlegen.</li></ul>
+
+<h2>B11 Smart- und zusammengeführte Crates</h2>
+<p>Drei Crate-Typen: <code>list</code> (feste Track-IDs, z. B. importiert), <code>rule</code> (Regeln wie Genre enthält / BPM von–bis / Energie / Tonart; <code>crateMatch()</code> prüft jeden Track) und <code>merge</code> (Vereinigung anderer Crates, rekursiv in <code>crateTracks()</code> mit Schutz gegen Endlosschleifen). Für den Set-Builder kann man mehrere Crates als Quelle wählen; <code>sourceTracks()</code> bildet die Vereinigung.</p>
+<p>Importierte Crates enthalten nur Pfade. <code>resolvePath()</code> findet den passenden Track über einen normalisierten Pfad (<code>normP</code>: Kleinschreibung, <code>\</code> → <code>/</code>, Laufwerks-/Volume-Präfix entfernt) und notfalls über den Dateinamen.</p>
+
+<h2>B12 Player und Dateizuordnung</h2>
+<ul><li><b>Musikordner verbinden:</b> <code>&lt;input type=file webkitdirectory&gt;</code> liefert alle Dateien des Ordners. Sie kommen in eine Map <code>audioFiles</code>: Dateiname (klein) → File-Objekt. <code>fileFor(track)</code> sucht über den Dateinamen aus <code>path</code>/<code>seratoPath</code>; Dateien aus „Meine Dateien“ werden ebenso eingetragen.</li>
+<li><b>Abspielen:</b> <code>URL.createObjectURL(file)</code> erzeugt eine lokale Adresse für das <code>&lt;audio&gt;</code>-Element – die Datei verlässt den Rechner nie. Alte URLs werden mit <code>revokeObjectURL</code> freigegeben.</li>
+<li><b>Warteschlange</b> <code>PL</code> = {queue, pos, mode, until}: Im Vorschaumodus springt der Player auf ~30 % des Songs und nach 40 s weiter (<code>timeupdate</code>-Ereignis). Nicht verbundene Tracks werden übersprungen.</li>
+<li><b>Media Session API</b> zeigt Titel im System an und verbindet die Medientasten.</li>
+<li><b>Blend-Vorschau:</b> zwei Audio-Elemente; A startet kurz vor dem Ende, B wird mit Pitch (<code>playbackRate</code>) eingeblendet, Lautstärken werden über die Blendzeit gegeneinander verschoben.</li></ul>
+
+<h2>B13 Konto: Supabase, Login, Sync, Löschen</h2>
+<p><b>Supabase</b> ist eine gehostete Postgres-Datenbank mit Anmeldung („Auth“). Projekt in Frankfurt. Der Browser spricht direkt mit Supabase über die Bibliothek <code>supabase-js</code> (selbst gehostet in <code>app/vendor/</code>).</p>
+<h3>Datenbank</h3>
+<p class="muted">Aufbau sinngemäß (so im Supabase-SQL-Editor angelegt):</p>
+<pre>create table public.user_data (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  data       jsonb,
+  updated_at timestamptz
+);
+alter table public.user_data enable row level security;
+<span class="c">-- Regel: jeder darf nur die eigene Zeile lesen/schreiben</span>
+create policy own on public.user_data for all
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select,insert,update,delete on public.user_data to authenticated;
+revoke all on public.user_data from anon;</pre>
+<p>Der Schlüssel in <code>config.js</code> ist der <b>öffentliche</b> „publishable key“ – er darf im Code stehen. Die Sicherheit kommt aus <b>Row Level Security</b>: Selbst mit dem Schlüssel sieht niemand fremde Daten.</p>
+<h3>Login per E-Mail-Code</h3>
+<ol><li><code>signInWithOtp({email, shouldCreateUser:true})</code> – Supabase erzeugt einen 8-stelligen Code und schickt ihn per E-Mail. Der Versand läuft über <b>Brevo-SMTP</b> (eigene Absenderadresse, deutsche Vorlage mit <code>{{ .Token }}</code>).</li>
+<li><code>verifyOtp({email, token, type:'email'})</code> – liefert eine Sitzung (JWT), die supabase-js im Browser speichert.</li>
+<li><code>onAuthStateChange</code> → <code>acct.user</code> setzen, Knopf aktualisieren, <code>pullSync()</code>, gesperrte Tabs neu zeichnen.</li></ol>
+<p>Schutz vor Doppelklicks: Der „Code senden“-Knopf wird sofort deaktiviert; Fehler 429 (zu viele Anfragen) zeigt einen freundlichen Hinweis.</p>
+<h3>Login-Sperre</h3>
+<p><code>loginGate()</code> liefert <code>'loading'</code> (Supabase lädt noch), <code>'locked'</code> (nicht angemeldet) oder <code>null</code> (frei). DJ-Schule und Meine Dateien zeigen bei Sperre <code>lockHtml()</code> statt des Inhalts.</p>
+<h3>Synchronisation</h3>
+<p><code>syncPayload()</code> packt Schul-Fortschritt, Branding (ohne Logo-Bild), Sets, Gigs, selbst angelegte Crates, Kapitel, Stimmung und Kurve in ein JSON. <code>save()</code> ist so umhüllt, dass jede Änderung <code>queueSync()</code> auslöst (gebündelt nach 2,5 s) → <code>upsert</code> in <code>user_data</code>. Beim Anmelden holt <code>pullSync()</code> den Online-Stand; <code>applyPayload()</code> übernimmt ihn (Sets, Gigs, eigene Crates, Kapitel, Branding), aus deiner DJ-Software importierte Crates bleiben lokal erhalten. Bibliothek und Dateien werden bewusst <b>nicht</b> synchronisiert.</p>
+<h3>Konto löschen</h3>
+<pre>create function public.delete_my_account() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  delete from public.user_data where user_id = auth.uid();
+  delete from auth.users      where id      = auth.uid();
+end $$;
+grant execute on function public.delete_my_account() to authenticated;</pre>
+<p><code>security definer</code> erlaubt der Funktion, in <code>auth.users</code> zu löschen – aber nur die Zeile mit <code>auth.uid()</code>, also immer nur das eigene Konto. Die App ruft sie mit <code>sb.rpc('delete_my_account')</code> auf.</p>
+
+<h2>B14 PWA und Service Worker</h2>
+<p>Damit die Web-App installierbar ist und offline läuft: <code>manifest.webmanifest</code> (Name, Icons, Farben, <code>display: standalone</code>) und <code>sw.js</code>. Der Service Worker legt beim Installieren alle App-Dateien in einen Cache (<code>SHELL</code>) und beantwortet Anfragen nach drei Regeln:</p>
+<ul><li><b>Seite:</b> erst Netz (damit Updates sofort ankommen), offline aus dem Cache.</li>
+<li><b>Eigene .js-Dateien:</b> ebenfalls erst Netz mit <code>cache:'no-cache'</code> – Seite und Skripte stammen so immer aus derselben Version.</li>
+<li><b>Icons usw.:</b> erst Cache, im Hintergrund aktualisieren.</li></ul>
+<p>Neue Version = neuer Cache-Name (<code>setwerk-app-v4</code>); beim Aktivieren werden alte Caches gelöscht. <code>config.js</code> wird mit <code>?v=5</code> geladen, um Browser-Caches zu umgehen. Fremde Adressen behandelt der Service Worker gar nicht.</p>
+
+<h2>B15 Mac-App (Swift + WebKit)</h2>
+<p><code>mac/Setwerk.swift</code> ist eine kleine Cocoa-App (ca. 230 Zeilen) ohne Xcode-Projekt:</p>
+<ul><li>Ein <code>NSWindow</code> mit <code>WKWebView</code>. Die Web-Dateien liegen in <code>Setwerk.app/Contents/Resources/web/</code>.</li>
+<li><b>Eigenes URL-Schema</b> <code>setwerk://app/</code>: Ein <code>WKURLSchemeHandler</code> liefert Dateien aus dem Bundle mit passendem MIME-Typ und prüft, dass der Pfad im Web-Ordner bleibt (Schutz gegen <code>../</code>). Fester Ursprung → localStorage bleibt erhalten.</li>
+<li>Ein <code>WKUserScript</code> setzt <code>window.__SETWERK_NATIVE__=true</code> und die Versionsnummer – so weiß die Web-App, dass sie nativ läuft (z. B. für Update-Hinweise).</li>
+<li><b>Dateien:</b> <code>WKUIDelegate.runOpenPanelWith</code> öffnet den nativen Dateidialog; Downloads (Exporte) werden per <code>WKDownloadDelegate</code> abgefangen und mit <code>NSSavePanel</code> gespeichert. Externe Links öffnen im Standardbrowser.</li>
+<li>Menüleiste mit Bearbeiten (Kopieren/Einfügen), Ansicht (Zoom), Fenster.</li></ul>
+<p><b>Build</b> (<code>mac/build.sh</code>):</p>
+<pre>swiftc -O -target arm64-apple-macos13.0  Setwerk.swift -o arm64
+swiftc -O -target x86_64-apple-macos13.0 Setwerk.swift -o x86_64
+lipo -create arm64 x86_64 -output Setwerk.app/Contents/MacOS/Setwerk   <span class="c"># Universal</span>
+<span class="c"># Info.plist schreiben, Web-Dateien + vendor/ + Icons kopieren, Setwerk.icns</span>
+codesign --force --deep -s - Setwerk.app                               <span class="c"># ad-hoc</span>
+hdiutil create … Setwerk-macOS.dmg                                     <span class="c"># mit Programme-Link</span>
+pkgbuild … &amp;&amp; productbuild --distribution distribution.xml … Setwerk-macOS.pkg</pre>
+<p>Ohne Apple-Entwicklerkonto (99 $/Jahr) ist nur eine Ad-hoc-Signatur möglich – deshalb der „Rechtsklick → Öffnen“-Schritt bei der Installation.</p>
+<p>Das <b>Admin-Panel</b> gibt es ebenfalls als Mac-App (<code>mac/admin/Admin.swift</code>): Sie lädt die Admin-Seite und stellt über eine JavaScript-Brücke (<code>WKScriptMessageHandlerWithReply</code> „gh“) GitHub-Statistiken bereit, indem sie lokal <code>gh auth token</code> nutzt – erlaubt sind nur die vier Traffic-Endpunkte des eigenen Repos.</p>
+
+<h2>B16 Windows-App (.NET + WebView2 + NSIS)</h2>
+<ul><li><code>win/Setwerk/Program.cs</code>: WinForms-Fenster (.NET Framework 4.8, auf jedem Windows 10/11 vorhanden) mit <b>Microsoft WebView2</b> (Edge-Engine).</li>
+<li><code>SetVirtualHostNameToFolderMapping("setwerk.app", webOrdner)</code> → die App läuft unter <code>https://setwerk.app/</code>, einem festen Ursprung, ohne echten Server.</li>
+<li>Benutzerdaten der WebView unter <code>%LOCALAPPDATA%\Setwerk\WebView2</code>. Gleiche Injektion von <code>__SETWERK_NATIVE__</code>. Downloads → <code>SaveFileDialog</code>; externe Links → Standardbrowser.</li>
+<li><b>Gebaut auf dem Mac:</b> <code>dotnet build</code> (über Homebrew-.NET) für net48, WebView2-Loader-DLLs für x86/x64/arm64 dazukopieren.</li>
+<li><b>Installer</b> <code>win/setwerk.nsi</code> mit <b>NSIS</b> (<code>makensis</code>): deutsche Oberfläche (MUI2), Installation pro Benutzer ohne Admin-Rechte, Startmenü-Eintrag, optional Desktop-Verknüpfung, Prüfung auf WebView2-Runtime, Eintrag in „Apps &amp; Features“, <code>Deinstallieren.exe</code>. Kodierungs-Fix: <code>LANG=en_US.UTF-8 makensis -INPUTCHARSET UTF8</code>.</li></ul>
+
+<h2>B17 Website, Admin-Panel, Newsletter</h2>
+<ul><li><b>Landingpage</b> (<code>index.html</code>): Hero, Funktionen mit Screenshots, Download-Bereich mit Tabs (PKG/DMG/Windows/iPhone/Web) und Schritt-für-Schritt-Anleitung; die Download-Links zeigen auf <code>releases/latest/download/&lt;Dateiname&gt;</code> – deshalb haben die Dateien feste Namen und die Links müssen nie angepasst werden.</li>
+<li><b>Admin-Panel</b> (<code>admin/</code>): liest über die GitHub-API alle Releases und zählt <code>download_count</code> je Datei und Version; Besucher und Herkunft über die Traffic-API (braucht Token bzw. die Admin-Mac-App).</li>
+<li><b>Newsletter:</b> Formular schickt direkt an Brevo (<code>action</code>-URL aus <code>config.js</code>); Brevo verschickt die Bestätigungsmail (Double-Opt-in) und verwaltet die Liste.</li>
+<li><b>Screenshots und Werbung:</b> eigene kleine Swift-Werkzeuge rendern HTML-Vorlagen mit WebKit zu JPGs (Posts/Stories) und Bild für Bild zu einem MP4-Video (AVAssetWriter). Die Szene in <code>marketing/video.html</code> hat eine Funktion <code>render(t)</code>, die für jede Sekunde t den Zustand deterministisch setzt.</li></ul>
+
+<h2>B18 Veröffentlichung und Tests</h2>
+<pre><span class="c"># 1. Version erhöhen: APP_VERSION + CHANGELOG in extra.js, Versionslabel in index.html</span>
+(cd mac &amp;&amp; ./build.sh 1.4.1)          <span class="c"># → .dmg + .pkg</span>
+(cd win &amp;&amp; ./build-win.sh 1.4.1)      <span class="c"># → Setwerk-Windows-Setup.exe</span>
+git commit -am "Version 1.4.1" &amp;&amp; git push   <span class="c"># → GitHub Pages aktualisiert Website + Web-App</span>
+gh release create v1.4.1 mac/build/Setwerk-macOS.pkg mac/build/Setwerk-macOS.dmg \
+   win/build/Setwerk-Windows-Setup.exe --title "Setwerk 1.4.1" --notes "…"
+gh workflow run windows-test.yml -f tag=v1.4.1</pre>
+<p>Der <b>Windows-Test</b> (GitHub Actions, echter Windows-Server) lädt den Installer aus dem Release, installiert still (<code>/S</code>), prüft Dateien, Registry und Startmenü, startet Setwerk, prüft dass WebView2 läuft, macht einen Screenshot und deinstalliert wieder. Die Mac-App wurde per Bildschirmsteuerung getestet, die Web-App im Browser (u. a. dass keine fremden Server angesprochen werden).</p>
+<p><b>Update-Prüfung in der App:</b> <code>checkForUpdate()</code> fragt höchstens alle paar Stunden <code>api.github.com/repos/…/releases/latest</code> ab und vergleicht die Versionsnummer (<code>vNum</code>) – nur in Mac/Windows, weil die Web-App sich sowieso selbst aktualisiert.</p>
+
+<h2>B19 Recht und Datenschutz im Code</h2>
+<ul><li><b>Keine Fremd-CDNs, keine Google Fonts:</b> jsPDF und supabase-js liegen in <code>app/vendor/</code> (mit MIT-Lizenzhinweis). Der Service Worker lässt fremde Adressen unberührt.</li>
+<li><b>Kein Tracking, keine Cookies:</b> nur localStorage/IndexedDB für die Funktionen selbst (§ 25 Abs. 2 Nr. 2 TDDDG – technisch notwendig, keine Einwilligung nötig).</li>
+<li><b>Datensparsamkeit:</b> Bibliothek und Musik werden nie übertragen; online nur, was für die Synchronisation nötig ist.</li>
+<li><b>Konto:</b> Häkchen für Mindestalter 16 und Nutzungsbedingungen; Selbstlöschung über <code>delete_my_account()</code>.</li>
+<li><b>Newsletter:</b> Double-Opt-in bei Brevo, Einwilligungstext und Altershinweis am Formular.</li>
+<li><b>Seiten:</b> Impressum (§ 5 DDG, § 18 MStV, Verbraucherstreitbeilegung), Datenschutzerklärung, Nutzungsbedingungen – verlinkt in Website-Fußzeile, App-Startseite und Konto-Dialog.</li>
+<li><b>Sicherheit:</b> Ausgaben werden mit <code>esc()</code> HTML-escaped; Row Level Security in der Datenbank; der Mac-Schema-Handler blockiert Pfade außerhalb des Web-Ordners; die Admin-Brücke erlaubt nur eine feste Liste von API-Endpunkten.</li></ul>
+<div class="box">Das ist technische Umsetzung, keine Rechtsberatung. Offene Punkte für dich: Auftragsverarbeitungsverträge (AVV/DPA) bei Supabase und Brevo im jeweiligen Dashboard abschließen, Impressum im Newsletter-Fuß von Brevo, Markenrecherche für „Setwerk“ beim DPMA, im Zweifel kurze Prüfung durch einen Anwalt.</div>
+
+<h2>B20 Weiterentwickeln: Spickzettel</h2>
+<table><tr><th style="width:40%">Ich will …</th><th>Dann ändere …</th></tr>
+<tr><td>die Gewichtung Tonart/Tempo/Energie ändern</td><td><code>W_KEY, W_BPM, W_E, W_G</code> in app/index.html</td></tr>
+<tr><td>eine neue Stimmung</td><td>Eintrag in <code>MOODS</code> (Genre-Regex, BPM, Energie, Dur/Moll)</td></tr>
+<tr><td>eine neue Energiekurve</td><td>Eintrag in <code>CURVES</code> mit Funktion <code>f(t)</code></td></tr>
+<tr><td>bessere/schnellere Sets</td><td><code>W</code> (Beams), <code>K</code> (Nachfolger), <code>J</code> (Zufall) in <code>buildSeq</code></td></tr>
+<tr><td>eine neue DJ-Schule-Lektion</td><td><code>LESSONS</code> in extra.js</td></tr>
+<tr><td>einen neuen Tab</td><td><code>&lt;nav&gt;</code>-Knopf + <code>&lt;section class="tab"&gt;</code> + Render-Funktion in <code>onTab()</code></td></tr>
+<tr><td>neue Datei in der App</td><td>einbinden in app/index.html, in <code>SHELL</code> (sw.js) und in <code>build.sh</code>/<code>build-win.sh</code> kopieren</td></tr>
+<tr><td>mehr Daten synchronisieren</td><td><code>syncPayload()</code> und <code>applyPayload()</code> in account.js (+ Datenschutzerklärung!)</td></tr>
+<tr><td>eine neue Version</td><td>Ablauf aus B18</td></tr></table>
+<p class="muted" style="margin-top:8mm">Setwerk · setwerk-app.github.io · Impressum und Datenschutz auf der Website.</p>
+</body></html>

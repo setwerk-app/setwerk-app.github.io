@@ -42,7 +42,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Setwerk – Du nennst die Stimmung, Setwerk baut das Set.</string>
+  <key>NSHumanReadableCopyright</key><string>Setwerk – Sets, in denen jeder Übergang sitzt.</string>
 </dict></plist>
 PLIST
 

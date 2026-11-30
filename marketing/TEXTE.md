@@ -4,7 +4,7 @@
 
 **Bio-Text (Instagram / TikTok):**
 > 🎛️ Setwerk – DJ-Sets nach echter Mix-Theorie
-> Du nennst die Stimmung, wir bauen das Set.
+> Sets, in denen jeder Übergang sitzt.
 > Kostenlos für Mac · Windows · Web · iPhone ⬇️
 
 **Musik:** Das Video ist bewusst ohne Ton. Wähle beim Posten in Instagram/TikTok einen Sound aus der App-Bibliothek. Diese Sounds sind für Reels und TikToks lizenziert. Gut passen House- oder Techno-Instrumentals mit klarem Beat.
@@ -14,7 +14,7 @@
 ## 📸 Feed-Posts (bilder/post-1 … post-5)
 
 **Post 1 – Launch** (`post-1.jpg`)
-> Du nennst die Stimmung. Setwerk baut das Set. 🎛️
+> Sets, in denen jeder Übergang sitzt. 🎛️
 >
 > Importier deine Serato-, Rekordbox- oder Traktor-Bibliothek, wähl „Groovy“, „Deep“ oder „Peak Time“, und in Sekunden steht ein Set, in dem jeder Übergang passt: Tonart, Tempo, Energie.
 >

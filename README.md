@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="Setwerk – Du nennst die Stimmung, Setwerk baut das Set." width="100%">
+  <img src="assets/banner.jpg" alt="Setwerk – Sets, in denen jeder Übergang sitzt." width="100%">
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ Mit <b>Mix-Coach</b> für jeden Übergang, <b>Live-Assistent</b> und <b>DJ-Schul
 
 <table>
 <tr>
-<td width="50%"><img src="assets/screens/builder.jpg" alt="Set-Builder"><br><b>⚡ Set in Sekunden.</b> Stimmung, Energiekurve und Länge wählen. Setwerk baut das Set und bewertet es (0–100) nach Tonarten, Tempo, Energie und Genre.</td>
+<td width="50%"><img src="assets/screens/builder.jpg" alt="Set-Builder"><br><b>⚡ Set in Sekunden.</b> Stimmung, Energiekurve und Länge wählen. Setwerk plant das Set und bewertet es (0–100) nach Tonarten, Tempo, Energie und Genre.</td>
 <td width="50%"><img src="assets/screens/coach.jpg" alt="Mix-Coach"><br><b>🎧 Mix-Coach.</b> Für jeden Übergang: Startpunkt, Pitch, Bass-Swap im richtigen Takt, Hinweise zur Tonart. Zum Anhören, tempo-angepasst. Dazu 3 Ersatz-Tracks pro Slot.</td>
 </tr>
 <tr>

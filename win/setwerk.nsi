@@ -35,7 +35,7 @@ VIAddVersionKey /LANG=1031 "LegalCopyright" "Setwerk"
 !define MUI_UNWELCOMEFINISHPAGE_BITMAP "installer/wizard.bmp"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Willkommen bei Setwerk ${VERSION}"
-!define MUI_WELCOMEPAGE_TEXT "Du nennst die Stimmung – Setwerk baut das Set.$\r$\n$\r$\nSetwerk plant DJ-Sets aus deiner Serato-, Rekordbox- oder Traktor-Bibliothek nach Tonart, Tempo und Energiekurve – mit Mix-Coach, Live-Assistent und DJ-Schule.$\r$\n$\r$\nDeine Bibliothek bleibt ausschließlich auf diesem PC.$\r$\n$\r$\nKlicke auf „Weiter“, um fortzufahren."
+!define MUI_WELCOMEPAGE_TEXT "Sets, in denen jeder Übergang sitzt.$\r$\n$\r$\nSetwerk plant DJ-Sets aus deiner Serato-, Rekordbox- oder Traktor-Bibliothek nach Tonart, Tempo und Energiekurve – mit Mix-Coach, Live-Assistent und DJ-Schule.$\r$\n$\r$\nDeine Bibliothek bleibt ausschließlich auf diesem PC.$\r$\n$\r$\nKlicke auf „Weiter“, um fortzufahren."
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_FINISHPAGE_TITLE "Setwerk ist installiert"
 !define MUI_FINISHPAGE_TEXT "Du findest Setwerk jetzt im Startmenü.$\r$\n$\r$\nSo legst du los: Bibliothek öffnen → „Ordner importieren“ → deinen _Serato_-Ordner wählen (oder Rekordbox-XML / Traktor-NML hineinziehen) → im Set-Builder auf „Set bauen“ klicken."

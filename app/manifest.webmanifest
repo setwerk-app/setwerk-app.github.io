@@ -1,7 +1,7 @@
 {
   "name": "Setwerk – DJ-Set-Planer",
   "short_name": "Setwerk",
-  "description": "Du nennst die Stimmung – Setwerk baut das Set. DJ-Sets nach Tonart, BPM und Energiekurve aus deiner Rekordbox-, Traktor- oder Serato-Bibliothek.",
+  "description": "Sets, in denen jeder Übergang sitzt. DJ-Sets nach Tonart, BPM und Energiekurve aus deiner Rekordbox-, Traktor- oder Serato-Bibliothek.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

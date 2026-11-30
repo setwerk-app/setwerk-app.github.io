@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Setwerk">
 <script src="vendor/jspdf.umd.min.js"></script>
+<script src="i18n.js"></script>
 <style>
 :root{
   --bg:#0d0f14;--panel:#151922;--panel2:#1c212d;--line:#2a3040;--text:#e8ebf2;--muted:#8b93a7;
@@ -235,7 +236,7 @@ input[type=date],input[type=time]{background:var(--panel2);border:1px solid var(
     <p class="sub">Importiere deine <b>Rekordbox</b>-Collection (Datei → Collection im XML-Format exportieren), deine <b>Traktor</b> <code>collection.nml</code> oder deine <b>Serato DJ Pro</b>-Datenbank <code>Musik/_Serato_/database V2</code>. Alles bleibt lokal in deinem Browser.</p>
     <div class="drop" id="drop">
       <b>Datei hierher ziehen oder klicken</b>
-      <span class="muted">rekordbox.xml · collection.nml · Serato „database V2“ · Serato .crate-Dateien · ganzer _Serato_-Ordner</span>
+      <span class="muted">rekordbox.xml · collection.nml · Serato „database V2“ · Serato .crate-Dateien · ganzer _Serato_-Ordner · Verlauf (Serato .session, Traktor history_*.nml)</span>
       <input type="file" id="file" multiple hidden>
     </div>
     <div class="row" style="margin-top:12px">
@@ -929,8 +930,8 @@ $('#result').addEventListener('change',e=>{
 const drop=$('#drop'),fi=$('#file');
 drop.onclick=()=>fi.click();
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
-const SKIP_DIR=/^(export backups|logs|reports|midi|effects|seratovideo|metadata|library|recording|imported|history|smartcrates)$/i;
-const RELEVANT=n=>/^database v2$/i.test(n)||/\.(crate|xml|nml)$/i.test(n);
+const SKIP_DIR=/^(export backups|logs|reports|midi|effects|seratovideo|metadata|library|recording|imported|smartcrates)$/i;
+const RELEVANT=n=>/^database v2$/i.test(n)||/\.(crate|xml|nml|session)$/i.test(n);
 async function collectEntry(en,out){
   if(en.isFile){if(RELEVANT(en.name))out.push(await new Promise((res,rej)=>en.file(res,rej)));return}
   if(SKIP_DIR.test(en.name))return;
@@ -1027,5 +1028,6 @@ const openHash=()=>{const t=location.hash.slice(1);const b=$(`nav button[data-ta
 <script src="extra.js"></script>
 <script src="account.js"></script>
 <script src="player.js"></script>
+<script src="history.js"></script>
 </body>
 </html>

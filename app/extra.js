@@ -472,10 +472,11 @@ $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[da
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.5.0';
 const SITE_URL='https://setwerk-app.github.io/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
+  '1.5.0':['🕘 Gespielt-Verlauf: Serato- und Traktor-Verlauf importieren, meistgespielte Tracks und vergessene Favoriten','🔁 Set-Builder kann zuletzt gespielte Tracks meiden','🇬🇧 Setwerk gibt es jetzt auch auf Englisch'],
   '1.4.1':['🗑️ Konto jederzeit selbst löschen (unter „Konto“)','🔒 Mehr Datenschutz: alle Bibliotheken kommen jetzt direkt von Setwerk statt von fremden Servern','📄 Neue Nutzungsbedingungen und überarbeitete Datenschutzerklärung'],
   '1.4.0':['🎵 Musik-Player: ganze Songs anhören – mit Play/Pause, Zurück/Weiter, Zeitleiste und Lautstärke','▶ „Set abspielen“ spielt dein ganzes Set in Reihenfolge (ganzer Song oder 40-s-Vorschau)','⌨️ Medientasten und Leertaste steuern den Player','📬 Newsletter-Anmeldung in der App'],
   '1.3.1':['🔐 DJ-Schule und „Meine Dateien“ jetzt mit Anmeldung (kostenlos, per E-Mail-Code)'],

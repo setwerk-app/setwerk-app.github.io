@@ -20,7 +20,7 @@ lipo -create "$OUT/Setwerk-arm64" "$OUT/Setwerk-x86_64" -output "$APP/Contents/M
 rm "$OUT"/Setwerk-arm64 "$OUT"/Setwerk-x86_64
 
 echo "▸ Ressourcen …"
-cp "$ROOT/app/index.html" "$ROOT/app/extra.js" "$ROOT/app/account.js" "$ROOT/app/player.js" "$ROOT/app/manifest.webmanifest" "$APP/Contents/Resources/web/"
+cp "$ROOT/app/index.html" "$ROOT/app/extra.js" "$ROOT/app/account.js" "$ROOT/app/player.js" "$ROOT/app/history.js" "$ROOT/app/i18n.js" "$ROOT/app/manifest.webmanifest" "$APP/Contents/Resources/web/"
 cp "$ROOT"/icons/*.png "$APP/Contents/Resources/web/icons/"
 cp "$ROOT/config.js" "$APP/Contents/Resources/web/"
 mkdir -p "$APP/Contents/Resources/web/vendor" && cp "$ROOT"/app/vendor/*.js "$APP/Contents/Resources/web/vendor/"

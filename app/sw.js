@@ -1,11 +1,13 @@
 // Setwerk service worker: makes the app installable and fully usable offline.
-const VERSION = 'setwerk-app-v4';
+const VERSION = 'setwerk-app-v6';
 const SHELL = [
   './',
   './index.html',
   './extra.js',
   './account.js',
   './player.js',
+  './history.js',
+  './i18n.js',
   './vendor/jspdf.umd.min.js',
   './vendor/supabase.min.js',
   './manifest.webmanifest',

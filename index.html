@@ -9,6 +9,8 @@
 <meta property="og:description" content="DJ-Sets nach echter Mix-Theorie – für Mac, Web und iPhone.">
 <meta property="og:image" content="https://setwerk-app.github.io/assets/banner.jpg">
 <meta name="theme-color" content="#0b0d11">
+<link rel="alternate" hreflang="de" href="https://setwerk-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://setwerk-app.github.io/en/">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
@@ -69,7 +71,7 @@ p.sublead{color:var(--muted);font-size:19px}
 .feature ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .feature li{display:flex;gap:10px;font-size:16px}.feature li:before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--grad);mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7" stroke="black" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/contain no-repeat;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7" stroke="black" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/contain no-repeat}
 .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a;background:#0d0f14}.shot img{display:block;width:100%}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
 .card .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#ff5c3918;border:1px solid #ff5c3940;margin-bottom:14px}
 .card h4{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
@@ -132,12 +134,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#"><img src="icons/icon-192.png" alt="">Setwerk</a>
-  <nav><a href="#funktionen">Funktionen</a><a href="#download">Download</a><a href="#faq">Fragen</a><a href="https://github.com/setwerk-app/setwerk-app.github.io">GitHub</a></nav>
+  <nav><a href="#funktionen">Funktionen</a><a href="#download">Download</a><a href="#faq">Fragen</a><a href="https://github.com/setwerk-app/setwerk-app.github.io">GitHub</a><a href="en/" hreflang="en" title="English">🇬🇧 EN</a></nav>
   <a class="btn sm" href="app/">Web-App öffnen →</a>
 </div></header>
 
 <div class="hero"><div class="grid"></div><div class="wrap">
-  <span class="badge">🎛️ Neu: <b>Mix-Coach, Live-Assistent & DJ-Schule</b></span>
+  <span class="badge">🎛️ Neu: <b>Gespielt-Verlauf, Englisch & Mix-Coach</b></span>
   <h1>Sets, in denen<br><span>jeder Übergang sitzt.</span></h1>
   <p class="lead">Setwerk plant DJ-Sets aus deiner Serato-, Rekordbox- oder Traktor-Bibliothek – nach echter Mix-Theorie: passende Tonarten, saubere Tempos und eine Energiekurve, die zum Abend passt.</p>
   <div class="cta">
@@ -193,7 +195,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
     <div class="card"><div class="ic">🎓</div><h4>DJ-Schule</h4><p>Beatmatching, Phrasing, EQ-Mixing, interaktives Camelot-Rad, Tap-Tempo und Pitch-Rechner.</p></div>
     <div class="card"><div class="ic">📦</div><h4>Smart Crates</h4><p>Filter nach Genre, BPM, Energie und Tonart – oder deine Serato-Crates übernehmen und zusammenführen.</p></div>
     <div class="card"><div class="ic">⚡</div><h4>Energie aus dem Audio</h4><p>Verbinde deinen Musikordner: Setwerk misst die Energie jedes Tracks direkt aus der Datei.</p></div>
+    <div class="card"><div class="ic">🕘</div><h4>Gespielt-Verlauf</h4><p>Importiere deinen Serato- oder Traktor-Verlauf: meistgespielte Tracks, vergessene Favoriten – und beim Set-Bauen zuletzt Gespieltes meiden.</p></div>
     <div class="card"><div class="ic">📤</div><h4>Export überall hin</h4><p>Serato-Crate, Rekordbox-XML, M3U8 und eine PDF-Trackliste mit deinem eigenen Branding.</p></div>
+    <div class="card"><div class="ic">🌍</div><h4>Deutsch & English</h4><p>App und Website gibt es auf Deutsch und Englisch – umschaltbar mit einem Klick.</p></div>
   </div>
 
   <div class="gallery">
@@ -218,7 +222,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
   <!-- Mac PKG -->
   <div class="panel on" id="p-pkg">
-    <div class="req"><span>macOS 13 Ventura oder neuer</span><span>Apple Silicon & Intel</span><span>ca. 230 KB</span><span>Version 1.4.1</span></div>
+    <div class="req"><span>macOS 13 Ventura oder neuer</span><span>Apple Silicon & Intel</span><span>ca. 230 KB</span><span>Version 1.5.0</span></div>
     <div class="steps">
       <div class="step"><div class="num">1</div><div><h3>Installer herunterladen</h3>
         <p>Lade die Datei <b>Setwerk-macOS.pkg</b> herunter. Sie landet in deinem Ordner <b>Downloads</b>.</p>
@@ -263,7 +267,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
   <!-- Windows -->
   <div class="panel" id="p-win">
-    <div class="req"><span>Windows 10 oder 11</span><span>ohne Admin-Rechte</span><span>ca. 0,5 MB</span><span>Version 1.4.1</span></div>
+    <div class="req"><span>Windows 10 oder 11</span><span>ohne Admin-Rechte</span><span>ca. 0,5 MB</span><span>Version 1.5.0</span></div>
     <div class="steps">
       <div class="step"><div class="num">1</div><div><h3>Installer herunterladen</h3>
         <p>Lade <b>Setwerk-Windows-Setup.exe</b> herunter. Sie landet in deinem Ordner <b>Downloads</b>.</p>
@@ -287,7 +291,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
     </div>
   </div>
 
-  <div class="note" style="max-width:980px;margin:22px auto 0">🔒 <b>Warum warnen macOS und Windows überhaupt?</b> Apple und Microsoft zeigen diese Meldung bei jeder App, die nicht über ein kostenpflichtiges Entwickler-Zertifikat signiert wurde. Setwerk ist quelloffen – den kompletten Code kannst du auf <a href="https://github.com/setwerk-app/setwerk-app.github.io">GitHub</a> einsehen. Die App braucht keine Internetverbindung (außer für den PDF-Export) und sendet keine Daten.</div>
+  <div class="note" style="max-width:980px;margin:22px auto 0">🔒 <b>Warum warnen macOS und Windows überhaupt?</b> Apple und Microsoft zeigen diese Meldung bei jeder App, die nicht über ein kostenpflichtiges Entwickler-Zertifikat signiert wurde. Setwerk ist quelloffen – den kompletten Code kannst du auf <a href="https://github.com/setwerk-app/setwerk-app.github.io">GitHub</a> einsehen. Die App funktioniert offline, nutzt kein Tracking und lädt deine Bibliothek und Musik nirgendwohin hoch.</div>
 </div></section>
 
 <section id="newsletter" hidden style="padding-top:20px"><div class="wrap"><div style="max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center">
@@ -306,7 +310,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
     <details><summary>Wo werden meine Bibliothek und meine Sets gespeichert?</summary><p>Ausschließlich auf deinem Gerät. Setwerk lädt weder deine Bibliothek noch deine Musik irgendwohin hoch. Deine Musikdateien werden nur lokal abgespielt.</p></details>
     <details><summary>Welche DJ-Software wird unterstützt?</summary><p>Import aus Serato DJ Pro (Datenbank, Crates oder der ganze <code>_Serato_</code>-Ordner), Rekordbox (XML-Export inkl. Playlists) und Traktor (<code>collection.nml</code> inkl. Playlists). Mixed-In-Key-Energiewerte aus den Kommentaren werden erkannt. Export als Serato-Crate, Rekordbox-XML, M3U8 und PDF.</p></details>
     <details><summary>Ich bin Anfänger – hilft mir Setwerk?</summary><p>Genau dafür gibt es den Mix-Coach: Zu jedem Übergang zeigt Setwerk Start-Zeitpunkt, Pitch, Bass-Swap und Hinweise zur Tonart. In der DJ-Schule lernst du Beatmatching, Phrasing und harmonisches Mixen – mit interaktivem Camelot-Rad.</p></details>
-    <details><summary>Brauche ich Internet?</summary><p>Nein. Nach dem ersten Öffnen funktioniert Setwerk offline – nur der PDF-Export lädt einmalig eine Programmbibliothek nach.</p></details>
+    <details><summary>Brauche ich Internet?</summary><p>Nein. Nach dem ersten Öffnen funktioniert Setwerk offline. Internet brauchst du nur für die Anmeldung (DJ-Schule, Meine Dateien) und für Updates.</p></details>
     <details><summary>Wie bekomme ich Updates?</summary><p>Die Web-App und die iPhone-Version aktualisieren sich automatisch. Für die Mac-App lädst du einfach den neuesten Installer von dieser Seite – er ersetzt die alte Version, deine Daten bleiben erhalten.</p></details>
   </div>
 </div></section>

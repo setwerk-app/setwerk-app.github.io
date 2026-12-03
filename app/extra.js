@@ -246,8 +246,9 @@ $('#pClose').onclick=()=>{playQueue=null;pAudio.pause();stopBlend();$('#player')
 // Transition preview: tempo-matched, crossfade with bass swap (Web Audio)
 let blend=null,bctx=null;
 function stopBlend(){if(!blend)return;blend.els.forEach(el=>{el.pause();URL.revokeObjectURL(el.src)});blend.timers.forEach(clearTimeout);blend=null}
-async function playBlend(i){
-  const ev=evalSet(),a=ev.tracks[i-1],b=ev.tracks[i],x=ev.tx[i-1],fa=fileFor(a),fb=fileFor(b);
+async function playBlend(i){const ev=evalSet();return playBlendPair(ev.tracks[i-1],ev.tracks[i],ev.tx[i-1],`Übergang ${i}→${i+1}: ${ev.tracks[i-1].title} → ${ev.tracks[i].title}`)}
+async function playBlendPair(a,b,x,label){
+  const fa=fileFor(a),fb=fileFor(b);
   if(!fa||!fb)return toast('Beide Dateien müssen verbunden sein');
   playQueue=null;pAudio.pause();stopBlend();
   bctx=bctx||new AudioContext();if(bctx.state==='suspended')await bctx.resume();
@@ -269,7 +270,7 @@ async function playBlend(i){
   blend.timers.push(setTimeout(()=>B.el.play().catch(()=>{}),lead*1000+150));
   blend.timers.push(setTimeout(()=>toast('Bass-Swap!'),(lead+blendS/2)*1000+150));
   blend.timers.push(setTimeout(stopBlend,(lead+blendS+8*bar)*1000));
-  $('#pTitle').textContent=`Übergang ${i}→${i+1}: ${a.title} → ${b.title}`;$('#player').hidden=false;$('#pNext').hidden=true;
+  $('#pTitle').textContent=label;$('#player').hidden=false;$('#pNext').hidden=true;
 }
 
 /* ================= Live-Assistent ================= */

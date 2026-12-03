@@ -241,6 +241,22 @@ const D=new Map(Object.entries({
 '{n} Genres vereinheitlicht':'{n} genres unified','{n} Artist-Namen bereinigt':'{n} artist names cleaned up','{n} Duplikate entfernt':'{n} duplicates removed','{n} Tracks und importierte Crates entfernt':'{n} tracks and imported crates removed',
 '{n} Demo-Tracks geladen':'{n} demo tracks loaded','Bibliothek geleert.':'Library cleared.','Demo-Bibliothek geladen. Jetzt Stimmung wählen und':'Demo library loaded. Now pick a mood and','Set bauen':'Build set',
 'Ganze Songs':'Full songs','Sicher? Nochmal klicken':'Sure? Click again',
+// Übergangs-Check (Live)
+'🔀 Übergangs-Check':'🔀 Transition check',
+'Passen zwei Tracks zusammen? Wähle, was läuft und was kommen soll – Setwerk bewertet den Übergang und zeigt dir, wie du ihn mixt.':'Do two tracks go together? Pick what’s playing and what comes next – Setwerk rates the transition and shows you how to mix it.',
+'TRACK A · LÄUFT':'TRACK A · PLAYING','TRACK B · KOMMT':'TRACK B · UP NEXT','Anderen Track wählen':'Choose another track','A und B tauschen':'Swap A and B',
+'Nichts gefunden':'Nothing found','▶ Übergang anhören':'▶ Hear transition','beat-angepasst, mit Bass-Swap':'beat-matched, with bass swap',
+'✅ Passt hervorragend – du kannst lange überblenden.':'✅ Excellent match – you can blend for a long time.',
+'👍 Passt gut – mit etwas Vorsicht mixen.':'👍 Good match – mix with a little care.',
+'⚠️ Schwieriger Übergang – kurz und knackig wechseln oder einen Brücken-Track dazwischen spielen.':'⚠️ Tricky transition – switch short and sharp, or play a bridge track in between.',
+'⚡ Energie {n}→{n}':'⚡ Energy {n}→{n}',
+'🌉 Brücken-Tracks':'🌉 Bridge tracks','Diese Tracks passen zu beiden – spiel einen davon zwischen A und B:':'These tracks fit both – play one of them between A and B:',
+'Als B prüfen':'Check as B','Prüfen':'Check','Beste Partner für':'Best partners for',
+'🎚️ A im Live-Assistenten starten':'🎚️ Start A in the live assistant','🔁 Andere Partner für A':'🔁 Other partners for A',
+'Tipp: Wähle nur Track A – dann schlägt dir Setwerk die besten Partner vor.':'Tip: Pick only track A – Setwerk will suggest the best partners.',
+'Track A läuft jetzt im Live-Assistenten':'Track A is now playing in the live assistant',
+// Barrierefreiheit
+'Zum Inhalt springen':'Skip to content','Hauptnavigation':'Main navigation',
 }));
 // Kapitelvorlagen, PDF & sonstige einzelne Wörter
 ['Warm-up','Peak','Closing'].forEach(w=>D.set(w,w));

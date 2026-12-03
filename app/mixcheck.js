@@ -1,0 +1,108 @@
+/* Setwerk – Übergangs-Check
+   Zwei beliebige Tracks aus der Bibliothek prüfen: Passt B nach A?
+   Bewertung (gleiche Formel wie im Set-Builder), Mix-Coach, Hörprobe und – bei schwierigen
+   Übergängen – Brücken-Tracks, die zwischen A und B vermitteln. Läuft komplett lokal. */
+(()=>{
+const MC={a:null,b:null,qa:'',qb:''};
+const byId=id=>state.tracks.find(t=>t.id===id);
+const lvl=s=>s>=.8?'var(--good)':s>=.45?'var(--mid)':'var(--bad)';
+const verdict=s=>s>=85?'✅ Passt hervorragend – du kannst lange überblenden.':s>=65?'👍 Passt gut – mit etwas Vorsicht mixen.':'⚠️ Schwieriger Übergang – kurz und knackig wechseln oder einen Brücken-Track dazwischen spielen.';
+
+function matches(q){
+  q=q.trim().toLowerCase();if(!q)return[];
+  return state.tracks.filter(t=>(t.title+' '+t.artist+' '+(t.genre||'')+' '+t.key+' '+Math.round(t.bpm)).toLowerCase().includes(q)).slice(0,10);
+}
+function ddHtml(side){
+  const q=side==='a'?MC.qa:MC.qb;if(!q.trim())return'';
+  const list=matches(q);
+  return`<div class="dd" role="listbox">${list.map(t=>`<div role="option" tabindex="0" data-mc${side}="${t.id}"><b>${esc(t.title)}</b> <span class="muted">· ${esc(t.artist)} · ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`).join('')||'<div class="muted">Nichts gefunden</div>'}</div>`;
+}
+function slotHtml(side){
+  const t=MC[side]&&byId(MC[side]),lab=side==='a'?'TRACK A · LÄUFT':'TRACK B · KOMMT';
+  if(t)return`<div class="mcslot on"><div class="small muted">${lab}</div><div class="mcti">${esc(t.title)}</div><div class="small muted">${esc(t.artist)} · ${esc(t.genre||'—')}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><b>${t.bpm.toFixed(1)} BPM</b>${keyHtml(t.key)}${eHtml(t.energy)}<span style="flex:1"></span><button class="btn sm ${fileFor(t)?'':'dim'}" data-mcplay="${t.id}" title="Abspielen" aria-label="Abspielen">▶</button><button class="btn sm" data-mcclr="${side}" title="Anderen Track wählen" aria-label="Anderen Track wählen">✕</button></div></div>`;
+  return`<div class="mcslot"><label class="small muted" for="mcQ${side}">${lab}</label><div style="position:relative;margin-top:6px"><input type="search" id="mcQ${side}" placeholder="Track suchen: Titel, Artist, 8A, 126 …" value="${esc(side==='a'?MC.qa:MC.qb)}" style="width:100%" autocomplete="off"><div id="mcDd${side.toUpperCase()}">${ddHtml(side)}</div></div></div>`;
+}
+function partners(a,n=6){
+  const out=[],seen=new Set([songKey(a)]);
+  for(const x of state.tracks.filter(t=>t.id!==a.id&&t.bpm>0).map(t=>({t,x:trans(a,t,a.energy)})).sort((p,q)=>q.x.total-p.x.total)){
+    const k=songKey(x.t);if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=n)break}
+  return out;
+}
+function bridges(a,b,n=3){
+  const out=[],seen=new Set([songKey(a),songKey(b)]),mid=(a.energy+b.energy)/2;
+  for(const c of state.tracks){
+    if(c.id===a.id||c.id===b.id||!(c.bpm>0)||seen.has(songKey(c)))continue;
+    const x1=trans(a,c,mid),x2=trans(c,b,b.energy);out.push({t:c,x1,x2,sc:Math.min(x1.total,x2.total)});
+  }
+  out.sort((p,q)=>q.sc-p.sc);const res=[];
+  for(const o of out){const k=songKey(o.t);if(seen.has(k))continue;seen.add(k);res.push(o);if(res.length>=n)break}
+  return res;
+}
+function pills(a,b,x){
+  const d=x.bp.d,ej=b.energy-a.energy;
+  return`<span class="pill" style="border-color:${lvl(x.k.s)}">🔑 ${a.key||'?'} → ${b.key||'?'} · ${x.k.l}</span><span class="pill" style="border-color:${lvl(x.bp.s)}">⏱ BPM ${d>=0?'+':''}${d.toFixed(1)}%${x.bp.hd?' (½/2×)':''}</span><span class="pill" style="border-color:${lvl(x.es)}">⚡ Energie ${a.energy}→${b.energy} <span class="nb">(${ej>=0?'+':''}${ej})</span></span><span class="pill" style="border-color:${lvl(x.g)}">🎵 Genre ${Math.round(x.g*100)}%</span>`;
+}
+function resultHtml(a,b){
+  const x=trans(a,b,b.energy),s=Math.round(x.total),t=mixTip(a,b,x),canBlend=fileFor(a)&&fileFor(b);
+  const mk=(p,l)=>`<div class="mk" style="left:${p}%"></div><div class="lb" style="left:${p}%">${l}</div>`;
+  let h=`<div class="mcres"><div class="mcscore" style="border-color:${scoreColor(s)}"><b style="color:${scoreColor(s)}">${s}</b><span>${grade(s)}</span></div>
+    <div style="min-width:0;flex:1"><div class="mcverdict">${verdict(s)}</div><div class="row" style="gap:6px;margin-top:8px">${pills(a,b,x)}</div></div></div>
+    <div class="coachbox" style="margin-top:14px"><div><b>🎧 Mix-Tipp · ${t.bars} Takte (${fmtTime(t.secs)})</b></div><div style="margin-top:6px">${t.startText}</div>
+    <div class="tl">${mk(0,'B startet')}${mk(50,'Bass-Swap')}${mk(100,'A ist raus')}</div>
+    <ol class="steps">${t.steps.map(z=>`<li>${z}</li>`).join('')}</ol>
+    <div>⏱ ${t.tempo}</div><div style="margin-top:6px">${t.keyNote}</div>${t.eNote?`<div style="margin-top:6px">${t.eNote}</div>`:''}
+    ${canBlend?`<div style="margin-top:10px"><button class="btn sm pri" id="mcBlend">▶ Übergang anhören</button> <span class="small muted">beat-angepasst, mit Bass-Swap</span></div>`:'<div class="small muted" style="margin-top:8px">Tipp: Unter „Bibliothek“ den Musikordner verbinden, dann kannst du dir den Übergang anhören.</div>'}</div>`;
+  if(s<75){
+    const br=bridges(a,b).filter(o=>o.sc>s);
+    if(br.length)h+=`<h3 style="margin:18px 0 4px">🌉 Brücken-Tracks</h3><p class="small muted" style="margin:0 0 8px">Diese Tracks passen zu beiden – spiel einen davon zwischen A und B:</p>${br.map(o=>`<div class="sugg"><span class="sc" style="background:${scoreColor(o.sc)};font-size:14px;text-align:center;padding:6px 0">${Math.round(o.sc)}</span>
+      <div style="min-width:0"><b>${esc(o.t.title)}</b><div class="small muted">${esc(o.t.artist)} · ${o.t.bpm.toFixed(1)} BPM</div><div class="row" style="gap:6px;margin-top:4px"><span class="pill" style="border-color:${scoreColor(o.x1.total)}">A → <span class="nb">${Math.round(o.x1.total)}</span></span><span class="pill" style="border-color:${scoreColor(o.x2.total)}">→ B <span class="nb">${Math.round(o.x2.total)}</span></span></div></div>
+      <div class="row" style="gap:6px">${keyHtml(o.t.key)}<button class="btn sm" data-mcb="${o.t.id}">Als B prüfen</button></div></div>`).join('')}`;
+  }
+  h+=`<div class="row" style="gap:8px;margin-top:14px"><button class="btn sm" id="mcLive">🎚️ A im Live-Assistenten starten</button><button class="btn sm" id="mcOther">🔁 Andere Partner für A</button></div>`;
+  return h;
+}
+function renderMixCheck(){
+  const box=$('#mixCheck');if(!box)return;
+  if(!state.tracks.length){box.innerHTML='';return}
+  if(MC.a&&!byId(MC.a))MC.a=null;if(MC.b&&!byId(MC.b))MC.b=null;
+  const a=MC.a&&byId(MC.a),b=MC.b&&byId(MC.b);
+  let body='';
+  if(a&&b)body=resultHtml(a,b);
+  else if(a)body=`<h3 style="margin:16px 0 8px">Beste Partner für <span class="nb" style="text-transform:none;letter-spacing:0;color:var(--text)">${esc(a.title)}</span></h3>${partners(a).map(({t,x})=>`<div class="sugg"><span class="sc" style="background:${scoreColor(x.total)};font-size:14px;text-align:center;padding:6px 0">${Math.round(x.total)}</span>
+      <div style="min-width:0"><b>${esc(t.title)}</b><div class="small muted">${esc(t.artist)} · ${t.bpm.toFixed(1)} BPM · ${esc(t.genre||'—')}</div></div>
+      <div class="row" style="gap:6px">${keyHtml(t.key)}<button class="btn sm pri" data-mcb="${t.id}">Prüfen</button></div></div>`).join('')}`;
+  else body='<div class="small muted" style="margin-top:12px">Tipp: Wähle nur Track A – dann schlägt dir Setwerk die besten Partner vor.</div>';
+  box.innerHTML=`<div class="card" style="margin-top:20px"><h2>🔀 Übergangs-Check</h2><p class="sub">Passen zwei Tracks zusammen? Wähle, was läuft und was kommen soll – Setwerk bewertet den Übergang und zeigt dir, wie du ihn mixt.</p>
+    <div class="mcgrid">${slotHtml('a')}<button class="btn" id="mcSwap" title="A und B tauschen" aria-label="A und B tauschen" ${a||b?'':'disabled'}>⇄</button>${slotHtml('b')}</div>${body}</div>`;
+}
+function pick(side,id){MC[side]=id;if(side==='a')MC.qa='';else MC.qb='';renderMixCheck();
+  const next=!MC.a?'#mcQa':!MC.b?'#mcQb':null;if(next)$(next)?.focus()}
+
+// Hinter dem Live-Assistenten anzeigen
+const _renderLive=renderLive;
+renderLive=function(){_renderLive.apply(this,arguments);renderMixCheck()};
+
+const host=$('#tab-live');
+host.addEventListener('input',e=>{const id=e.target.id;if(id!=='mcQa'&&id!=='mcQb')return;const side=id.slice(-1);
+  MC['q'+side]=e.target.value;$('#mcDd'+side.toUpperCase()).innerHTML=ddHtml(side)});
+host.addEventListener('keydown',e=>{
+  const id=e.target.id;
+  if((id==='mcQa'||id==='mcQb')&&e.key==='Enter'){const side=id.slice(-1),m=matches(MC['q'+side]);if(m.length){e.preventDefault();pick(side,m[0].id)}}
+  else if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.mca||e.target.dataset.mcb)){e.preventDefault();e.target.click()}
+});
+host.addEventListener('click',e=>{
+  const el=e.target.closest('[data-mca],[data-mcb],[data-mcclr],[data-mcplay],#mcSwap,#mcBlend,#mcLive,#mcOther');if(!el||!el.closest('#mixCheck'))return;const d=el.dataset;
+  if(d.mca)pick('a',d.mca);
+  else if(d.mcb){pick('b',d.mcb);$('#mixCheck').scrollIntoView({block:'start',behavior:'smooth'})}
+  else if(d.mcclr){MC[d.mcclr]=null;renderMixCheck();$('#mcQ'+d.mcclr)?.focus()}
+  else if(d.mcplay)playTrack(d.mcplay);
+  else if(el.id==='mcSwap'){[MC.a,MC.b]=[MC.b,MC.a];renderMixCheck()}
+  else if(el.id==='mcBlend'){const a=byId(MC.a),b=byId(MC.b);if(a&&b)playBlendPair(a,b,trans(a,b,b.energy),`🔀 ${a.title} → ${b.title}`)}
+  else if(el.id==='mcLive'){liveSet(MC.a);scrollTo({top:0,behavior:'smooth'});toast('Track A läuft jetzt im Live-Assistenten')}
+  else if(el.id==='mcOther'){MC.b=null;renderMixCheck()}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#mixCheck .mcslot')&&(MC.qa||MC.qb)){MC.qa=MC.qb='';$$('#mcDdA,#mcDdB').forEach(x=>x.innerHTML='')}});
+if($('nav button.on')?.dataset.tab==='live')renderMixCheck();
+window.renderMixCheck=renderMixCheck;
+})();

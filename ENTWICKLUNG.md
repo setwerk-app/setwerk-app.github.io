@@ -6,6 +6,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 ## Pflichtschritte (Kurzfassung)
 - Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v7`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
+- Neue Dateien in `app/` → auch in `mac/build.sh` und `win/build-win.sh` eintragen (die Desktop-Apps bringen die Web-App fest eingebaut mit).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
 - Neue Texte → englische Übersetzung in `app/i18n.js` (Wörterbuch, Zahlen als `{n}`).
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
@@ -27,6 +28,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   - Bewusst im Live-Tab und nicht in der DJ-Schule, weil die DJ-Schule eine Anmeldung braucht.
 - Barrierefreiheit in `app/index.html`: `:focus-visible`-Rahmen, Skip-Link, `aria-label` für die Navigation, `aria-current="page"` am aktiven Tab, Toast mit `role="status"`, `prefers-reduced-motion`.
 - Getestet mit Playwright (Desktop 1400px + iPhone 390px, DE + EN): keine Konsolenfehler; Set bauen, Export M3U8/Rekordbox/Serato/PDF, Mix-Tipp und Live-Assistent wie vorher.
+
+### 2026-12-03 – Nachtrag: mixcheck.js in Mac-/Windows-Build (Branch `claude/2026-12-03-build-mixcheck`)
+- `mac/build.sh` und `win/build-win.sh` kopieren die Web-App-Dateien einzeln; `mixcheck.js` fehlte dort. Ohne den Fix hätte der nächste Mac-/Windows-Build den Übergangs-Check nicht enthalten.
+- Stand: Mac- und Windows-Version sind weiterhin 1.5.0 (ohne Übergangs-Check). Sie bekommen die Neuerungen erst mit dem nächsten Release, das Finn freigibt.
 
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.

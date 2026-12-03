@@ -149,9 +149,21 @@ input[type=date],input[type=time]{background:var(--panel2);border:1px solid var(
 .tool{background:var(--panel2);border-radius:12px;padding:14px}.tool .big{font-size:40px;font-weight:900;line-height:1}
 .tapbtn{width:100%;height:90px;font-size:18px;font-weight:800;border-radius:12px;background:var(--bg);border:2px solid var(--accent);color:var(--text);cursor:pointer}.tapbtn:active{background:#ff5c3930}
 .brandgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}.mcgrid>#mcSwap{align-self:center}
+.mcslot{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}.mcslot.on{border-color:var(--accent);background:linear-gradient(135deg,#ff5c3914,#ffb2380a)}
+.mcti{font-size:17px;font-weight:800;margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcres{display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.mcscore{width:78px;height:78px;border:3px solid;border-radius:16px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center}.mcscore b{font-size:30px;font-weight:900;line-height:1}.mcscore span{font-size:12px;font-weight:800;color:var(--muted);margin-top:2px}
+.mcverdict{font-weight:700;font-size:15px}
+@media(max-width:700px){.mcgrid{grid-template-columns:1fr}.mcgrid>#mcSwap{justify-self:center;transform:rotate(90deg)}}
+/* Barrierefreiheit */
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent2);color:#140a05;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none}.skip:focus{top:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" onclick="event.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView()">Zum Inhalt springen</a>
 <header style="padding-top:max(14px,env(safe-area-inset-top))">
   <div class="logo">
     <svg viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5c39"/><stop offset="1" stop-color="#ffb238"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#1c212d"/><path d="M4 22 C9 22 9 10 14 10 S19 20 23 16 S27 8 28 8" stroke="url(#g)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
@@ -159,8 +171,8 @@ input[type=date],input[type=time]{background:var(--panel2);border:1px solid var(
   </div>
   <div class="tag">Sets, in denen jeder Übergang sitzt.</div>
   <button class="btn sm" id="installBtn" hidden style="margin-left:auto">⬇ App installieren</button>
-  <nav>
-    <button data-tab="home" class="on">Home</button>
+  <nav aria-label="Hauptnavigation">
+    <button data-tab="home" class="on" aria-current="page">Home</button>
     <button data-tab="build">Set-Builder</button>
     <button data-tab="live">Live</button>
     <button data-tab="lib">Bibliothek <span class="cnt" id="libCnt">0</span></button>
@@ -171,10 +183,10 @@ input[type=date],input[type=time]{background:var(--panel2);border:1px solid var(
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1" style="outline:none">
 <!-- ============ BUILDER ============ -->
 <section class="tab on" id="tab-home"><div id="home"></div></section>
-<section class="tab" id="tab-live"><div id="live"></div></section>
+<section class="tab" id="tab-live"><div id="live"></div><div id="mixCheck"></div></section>
 <section class="tab" id="tab-sets"><div class="card"><h2>Gespeicherte Sets</h2><p class="sub">Deine Set-Historie – öffnen, weiter bearbeiten, exportieren. Der Name lässt sich direkt anklicken und ändern.</p><div id="setsList"></div></div></section>
 <section class="tab" id="tab-school"><div id="school"></div></section>
 <section class="tab" id="tab-gigs"><div class="grid2">
@@ -291,7 +303,7 @@ input[type=date],input[type=time]{background:var(--panel2);border:1px solid var(
   </div>
 </section>
 </main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="player" hidden><span>🎧</span><span id="pTitle"></span><audio id="pAudio" controls></audio><button class="btn sm" id="pNext" hidden>⏭</button><button class="btn sm" id="pClose">✕</button></div>
 <div class="modal" id="installHelp" hidden><div class="card">
   <h2>Setwerk installieren</h2>
@@ -891,7 +903,7 @@ const fmtDur=min=>{min=Math.round(min);return min>=60?`${Math.floor(min/60)}h${m
 function renderAll(){renderControls();renderLib();renderCrates();if(state.set)renderSet();if(typeof renderExtras==='function')renderExtras()}
 
 /* ================= Events ================= */
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.tab));if(typeof onTab==='function')onTab(b.dataset.tab);scrollTo(0,0)});
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>{x.classList.toggle('on',x===b);if(x===b)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.tab));if(typeof onTab==='function')onTab(b.dataset.tab);scrollTo(0,0)});
 $('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;state.mood=b.dataset.m;save();renderControls()};
 $('#curves').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;state.curve=b.dataset.c;save();renderControls()};
 $('#srcBox').addEventListener('change',e=>{const id=e.target.dataset.src;if(!id)return;
@@ -1029,5 +1041,6 @@ const openHash=()=>{const t=location.hash.slice(1);const b=$(`nav button[data-ta
 <script src="account.js"></script>
 <script src="player.js"></script>
 <script src="history.js"></script>
+<script src="mixcheck.js"></script>
 </body>
 </html>

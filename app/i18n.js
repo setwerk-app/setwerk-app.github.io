@@ -242,6 +242,9 @@ const D=new Map(Object.entries({
 '{n} Demo-Tracks geladen':'{n} demo tracks loaded','Bibliothek geleert.':'Library cleared.','Demo-Bibliothek geladen. Jetzt Stimmung wählen und':'Demo library loaded. Now pick a mood and','Set bauen':'Build set',
 'Ganze Songs':'Full songs','Sicher? Nochmal klicken':'Sure? Click again',
 // Übergangs-Check (Live)
+'🔀 Übergangs-Check im Live-Tab: zwei beliebige Tracks prüfen – mit Bewertung, Mix-Tipp und Hörprobe':'🔀 Transition check in the Live tab: test any two tracks – with rating, mix tip and preview',
+'🌉 Brücken-Tracks: Setwerk findet Tracks, die zwischen zwei schwer mixbaren Tracks vermitteln':'🌉 Bridge tracks: Setwerk finds tracks that connect two tracks that are hard to mix',
+'♿ Bessere Bedienung mit Tastatur und Screenreader':'♿ Better keyboard and screen reader support',
 '🔀 Übergangs-Check':'🔀 Transition check',
 'Passen zwei Tracks zusammen? Wähle, was läuft und was kommen soll – Setwerk bewertet den Übergang und zeigt dir, wie du ihn mixt.':'Do two tracks go together? Pick what’s playing and what comes next – Setwerk rates the transition and shows you how to mix it.',
 'TRACK A · LÄUFT':'TRACK A · PLAYING','TRACK B · KOMMT':'TRACK B · UP NEXT','Anderen Track wählen':'Choose another track','A und B tauschen':'Swap A and B',

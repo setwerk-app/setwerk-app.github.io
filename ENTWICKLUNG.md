@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v7`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v8`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Neue Dateien in `app/` → auch in `mac/build.sh` und `win/build-win.sh` eintragen (die Desktop-Apps bringen die Web-App fest eingebaut mit).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,9 +12,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
-- 🔀 **Übergangs-Check** im Live-Tab: zwei beliebige Tracks prüfen, Mix-Tipp, Hörprobe, Brücken-Tracks.
-- ♿ Barrierefreiheit: sichtbarer Tastatur-Fokus, „Zum Inhalt springen“, Navigation mit `aria-current`, Toasts für Screenreader, weniger Animation bei „Bewegung reduzieren“.
-- Fehlende englische Übersetzungen ergänzt („Nichts gefunden“, „▶ Übergang anhören“, „beat-angepasst, mit Bass-Swap“).
+- (noch nichts)
+
+## Releases
+- **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
 ### 2026-12-03 – Übergangs-Check & Barrierefreiheit (Branch `claude/2026-12-03-uebergangs-check`)

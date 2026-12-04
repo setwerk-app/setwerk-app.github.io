@@ -72,7 +72,7 @@ Mit <b>Mix-Coach</b> für jeden Übergang, <b>Live-Assistent</b> und <b>DJ-Schul
 </tr>
 </table>
 
-**Außerdem:** 🕘 Gespielt-Verlauf aus Serato und Traktor (meistgespielte Tracks, vergessene Favoriten, zuletzt Gespieltes beim Set-Bauen meiden) · 🇬🇧 komplett auch auf Englisch · Musikordner verbinden für Vorhören und Energie-Messung direkt aus dem Audio · Sets speichern mit Verlauf · Export als **Serato-Crate, Rekordbox-XML, M3U8** und **PDF-Trackliste** mit eigenem Branding · funktioniert offline.
+**Außerdem:** 🔀 Übergangs-Check: zwei beliebige Tracks prüfen, mit Mix-Tipp und Brücken-Tracks · 🕘 Gespielt-Verlauf aus Serato und Traktor (meistgespielte Tracks, vergessene Favoriten, zuletzt Gespieltes beim Set-Bauen meiden) · 🇬🇧 komplett auch auf Englisch · Musikordner verbinden für Vorhören und Energie-Messung direkt aus dem Audio · Sets speichern mit Verlauf · Export als **Serato-Crate, Rekordbox-XML, M3U8** und **PDF-Trackliste** mit eigenem Branding · funktioniert offline.
 
 ## 🎛️ Unterstützte DJ-Software
 

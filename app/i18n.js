@@ -244,6 +244,7 @@ const D=new Map(Object.entries({
 // Übergangs-Check (Live)
 '🔀 Übergangs-Check im Live-Tab: zwei beliebige Tracks prüfen – mit Bewertung, Mix-Tipp und Hörprobe':'🔀 Transition check in the Live tab: test any two tracks – with rating, mix tip and preview',
 '🌉 Brücken-Tracks: Setwerk findet Tracks, die zwischen zwei schwer mixbaren Tracks vermitteln':'🌉 Bridge tracks: Setwerk finds tracks that connect two tracks that are hard to mix',
+'💾 Daten sichern & wiederherstellen: Bibliothek, Sets und Gigs als Datei (Bibliothek → Daten sichern)':'💾 Back up & restore: library, sets and gigs as a file (Library → Back up data)',
 '♿ Bessere Bedienung mit Tastatur und Screenreader':'♿ Better keyboard and screen reader support',
 '🔀 Übergangs-Check':'🔀 Transition check',
 'Passen zwei Tracks zusammen? Wähle, was läuft und was kommen soll – Setwerk bewertet den Übergang und zeigt dir, wie du ihn mixt.':'Do two tracks go together? Pick what’s playing and what comes next – Setwerk rates the transition and shows you how to mix it.',
@@ -262,6 +263,22 @@ const D=new Map(Object.entries({
 'Tausche Tracks mit rot markiertem Key-Clash über ⇄ gegen eine der Alternativen.':'Swap tracks with a red key clash for one of the alternatives via ⇄.',
 'Große BPM-Sprünge glätten – oder Start-BPM setzen und Quelle auf ein Genre eingrenzen.':'Smooth out big BPM jumps – or set a start BPM and narrow the source to one genre.',
 'Die Energie folgt der Kurve nicht ganz – andere Energiekurve wählen oder die Energie-Werte in der Bibliothek prüfen.':'The energy doesn’t quite follow the curve – pick another energy curve or check the energy values in your library.',
+// Umzug auf setwerk-app.de
+'🏠 Setwerk ist umgezogen:':'🏠 Setwerk has moved:','✅ Deine Daten sind übertragen. Öffne Setwerk ab jetzt unter der neuen Adresse.':'✅ Your data has been transferred. From now on, open Setwerk at the new address.',
+'Nimm deine Bibliothek, Sets und Gigs mit einem Klick mit. Die Daten gehen direkt in deinem Browser rüber, nichts wird hochgeladen.':'Take your library, sets and gigs with you in one click. The data moves directly inside your browser, nothing is uploaded.',
+'Zu setwerk-app.de':'Go to setwerk-app.de','📦 Daten mitnehmen':'📦 Take my data along','📦 Daten werden übertragen …':'📦 Transferring data …',
+'Dieses Fenster schließt sich gleich von selbst.':'This window will close by itself in a moment.','📦 Schon mal Setwerk benutzt?':'📦 Used Setwerk before?',
+'Setwerk hat jetzt eine eigene Adresse. Wenn du es vorher unter setwerk-app.github.io benutzt hast, hol deine Bibliothek, Sets und Gigs mit einem Klick hierher.':'Setwerk now has its own address. If you used it before at setwerk-app.github.io, bring your library, sets and gigs over here in one click.',
+'📦 Daten holen':'📦 Get my data','Nein danke':'No thanks','Verbinde mit der alten Adresse …':'Connecting to the old address …',
+'Keine alten Daten gefunden. Falls du eine Sicherungsdatei hast: Bibliothek → Daten sichern → Wiederherstellen.':'No old data found. If you have a backup file: Library → Back up data → Restore.',
+'📦 Daten von der alten Adresse übernehmen?':'📦 Take over data from the old address?',
+// Daten sichern
+'💾 Daten sichern':'💾 Back up data','– Bibliothek, Sets, Gigs & Crates als Datei':'– library, sets, gigs & crates as a file',
+'Zum Umziehen auf ein anderes Gerät oder als Sicherheitskopie. Die Datei bleibt bei dir. Musikdateien sind nicht enthalten.':'To move to another device or as a safety copy. The file stays with you. Music files are not included.',
+'Noch keine Sicherung erstellt.':'No backup created yet.','💾 Sichern':'💾 Back up','📥 Wiederherstellen':'📥 Restore','💾 Sicherung gespeichert':'💾 Backup saved',
+'Diese Datei ist keine Setwerk-Sicherung':'This file is not a Setwerk backup','📥 Sicherung wiederherstellen?':'📥 Restore backup?','Sicherung vom':'Backup from',
+'⚠️ Deine aktuellen Daten in Setwerk werden dabei':'⚠️ Your current data in Setwerk will be','ersetzt':'replaced','Abbrechen':'Cancel','Wiederherstellen':'Restore',
+'Wiederherstellen fehlgeschlagen – zu wenig Speicher im Browser?':'Restore failed – not enough storage in the browser?','✅ Sicherung wiederhergestellt':'✅ Backup restored',
 // Mix-Vorschau
 '🎧 Als Mix anhören: das ganze Set am Stück – mit Übergängen und Bass-Swap wie im Mix-Coach':'🎧 Listen as a mix: the whole set in one go – with transitions and bass swaps like in the mix coach',
 '🔄 Mac & Windows aktualisieren sich jetzt automatisch, sobald du online bist':'🔄 Mac & Windows now update automatically whenever you’re online',
@@ -294,6 +311,7 @@ const RX=[
  [/^👋 Angemeldet als (.+)$/,m=>`👋 Signed in as ${m[1]}`],
  [/^Import fertig: (\d+) neue Tracks, (\d+) Crates\/Playlists(.*)$/,m=>`Import done: ${m[1]} new tracks, ${m[2]} crates/playlists${m[3].replace(/(\d+) übersprungen/,'$1 skipped')}`],
  [/^(.+): (\d+) neu, (\d+) aktualisiert(.*)$/,m=>`${m[1]}: ${m[2]} new, ${m[3]} updated${m[4]}`],
+ [/^Letzte Sicherung: (.+)$/,m=>`Last backup: ${m[1]}`],
  [/^Fehler: (.+)$/,m=>`Error: ${m[1]}`],[/^Abgleich fehlgeschlagen: (.+)$/,m=>`Sync failed: ${m[1]}`],
  [/^Senden fehlgeschlagen: (.+)$/,m=>`Sending failed: ${m[1]}`],[/^Löschen fehlgeschlagen – schreib mir: (.+)$/,m=>`Deleting failed – write to me: ${m[1]}`],
  [/^Gespielt (.+)$/,m=>`Played ${m[1]}`],[/^Aus deinem (.+)-Verlauf · nur auf diesem Gerät gespeichert\.$/,m=>`From your ${m[1].replace(' & ',' & ')} history · stored on this device only.`],

@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v8`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v10`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,7 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
-- (noch nichts)
+- 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
 ## Releases
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
@@ -46,6 +46,30 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Modus über den Player-Knopf: „Ganzer Song“ (Übergang am Outro) oder „Vorschau“ (ca. 45 s pro Track). Player-Knöpfe (Pause/Weiter/Schließen, Leertaste) steuern den Mix. Tracks ohne Datei werden übersprungen.
 - Getestet mit künstlichen WAV-Dateien in Chromium: Übergang, Bass-Swap, Rück-Pitch, keine Fehler.
 - Nebenbei: 3 fehlende englische Tipps unter dem Flow-Score ergänzt.
+
+### 2026-12-04 – Daten sichern & wiederherstellen (Branch `claude/2026-12-04-daten-sichern`, baut auf PR #3 auf)
+- Neue Datei `app/backup.js`: Karte „💾 Daten sichern“ in der Bibliothek. Sichert alle `setwerk.*`-Einträge (Bibliothek, Crates, Sets, Gigs, Kapitel, Verlauf, DJ-Schule, Sprache) als `setwerk-backup-JJJJ-MM-TT.json`; Wiederherstellen mit Vorschau (Anzahl Tracks/Sets/Gigs/Crates) und Bestätigung. Nicht enthalten: Anmeldung, Musikdateien.
+- Getestet (DE+EN): sichern → Daten löschen → wiederherstellen → alles wieder da; falsche Datei wird abgelehnt.
+
+### 2026-12-04 – Umzug auf setwerk-app.de vorbereitet (Branch `claude/2026-12-04-domain-umzug`)
+- Hinweis: PR #4 („Daten sichern“) wurde in den Release-Branch statt in `main` gemergt – `backup.js` ist deshalb erst mit diesem PR auf `main`.
+- Neue Datei `app/umzug.js`, Absender/Empfänger per `postMessage` zwischen zwei Fenstern (nur `https://setwerk-app.github.io` ↔ `https://setwerk-app.de`, Herkunft wird geprüft). Nichts geht über einen Server.
+  - Alte Adresse: sobald GitHub umleitet (Prüfung `version.json?umzug-check` mit `redirect:'manual'`, nur eigene Adresse), Hinweis „🏠 Setwerk ist umgezogen“ + „📦 Daten mitnehmen“ → öffnet die neue Adresse, die die Daten abholt.
+  - Neue Adresse: bei leerer Bibliothek „📦 Schon mal Setwerk benutzt? → Daten holen“ → öffnet kurz die alte Adresse (Popup schließt sich selbst). Ohne alte Daten: Hinweis auf Sicherungsdatei.
+  - Übernahme immer mit Vorschau (Anzahl Tracks/Sets/Gigs/Crates) und Bestätigung – dieselbe wie beim Wiederherstellen (`setwerkShowRestore` in `backup.js`).
+- `app/sw.js`: Leitet GitHub die alte Adresse um, liefert der Service Worker dort weiter die gespeicherte App aus (sonst wären die Daten unerreichbar). Wirkt nur bei Geräten, die vor dem Umschalten einmal die neue Version geladen haben → **nach dem Merge ein paar Tage warten, dann umschalten**.
+- Getestet mit lokalem HTTPS-Nachbau beider Adressen (Chromium, Host-Mapping, Umleitung per Schalter): alle drei Wege (mitnehmen, holen, nichts da) + DE/EN + Handy, keine Konsolenfehler; Regressionstest (Set, 4 Exporte, Live, Übergangs-Check) unverändert.
+- Tipp für Tests: Playwright mit `--host-resolver-rules` braucht `env -u HTTPS_PROXY …`, sonst geht der Browser über den Proxy ins echte Netz.
+
+## Übergabe für die nächste Sitzung (Stand 2026-12-04)
+- **PR #3** (1.6.0: Auto-Update Mac/Windows, Mix-Vorschau, Update-Symbol, Build-Workflow) – alle Checks grün, wartet auf Finns Merge. Danach: Actions → „Mac & Windows bauen“ → Run workflow mit Haken „Release-Entwurf“ → Entwurf prüfen → Publish.
+- **PR „Daten sichern“** baut auf PR #3 auf → erst PR #3 mergen.
+- **Eigene Domain: `setwerk-app.de`** (bei united-domains; setwerk.de war schon an jemand anderen vergeben). DNS fertig: 4 A-Einträge @ → 185.199.108–111.153, CNAME www → setwerk-app.github.io, TXT `_github-pages-challenge-setwerk-app` – in der GitHub-Organisation verifiziert (2026-12-04). Die Seite zeigt noch GitHubs 404, bis umgeschaltet ist.
+  1. ✅ DNS + Verifizierung.
+  2. PR „Umzug“ (`umzug.js`) mergen, dann **einige Tage warten**, damit wiederkehrende Nutzer den neuen Service Worker haben.
+  3. Finn: Repo → Settings → Pages → Custom domain `setwerk-app.de` → Save, danach „Enforce HTTPS“ (Zertifikat kann bis ~1 h dauern). Die Pages-API ist aus der Claude-Sitzung gesperrt.
+  4. Dann `CNAME`-Datei, GitHub Pages Custom Domain + HTTPS, Links in index.html/README/docs anpassen (`tools/build-en.py`!). `WebUpdater.defaultFeed` (Mac/Win) erst mit einem späteren Installer umstellen – Weiterleitung reicht.
+  5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.

@@ -45,6 +45,8 @@ def build(root, web=None):
 def dump(v): return json.dumps(v, ensure_ascii=False, indent=1) + '\n'
 
 def main():
+    try: sys.stdout.reconfigure(encoding='utf-8')  # Windows-Konsole kann sonst kein „✓“
+    except Exception: pass
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--copy-to')

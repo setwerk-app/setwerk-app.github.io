@@ -1,0 +1,170 @@
+# Baut die Mac- und Windows-App auf echten Rechnern bei GitHub und testet das Auto-Update.
+# - Bei Pull Requests: bauen + testen (kein Release).
+# - Von Hand (Actions → „Mac & Windows bauen“ → Run workflow, Haken „Release-Entwurf“):
+#   zusätzlich einen Release-ENTWURF mit allen drei Installern anlegen. Veröffentlichen macht Finn.
+#   Die Versionsnummer kommt aus APP_VERSION in app/extra.js.
+name: Mac & Windows bauen
+on:
+  pull_request:
+    paths: ['mac/**', 'win/**', 'app/**', 'config.js', 'icons/**', 'tools/build-version.py', 'tools/test-autoupdate.sh', '.github/workflows/build.yml']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release-Entwurf mit allen Installern anlegen'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: version.json prüfen
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build-version.py --check
+      - id: v
+        run: echo "version=$(grep -o "APP_VERSION='[0-9.]*'" app/extra.js | grep -o '[0-9][0-9.]*')" >> "$GITHUB_OUTPUT"
+
+  mac:
+    name: Mac bauen + Auto-Update testen
+    needs: check
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        run: ./mac/build.sh "${{ needs.check.outputs.version }}"
+      - name: Auto-Update testen
+        run: SHOTS="$RUNNER_TEMP" bash tools/test-autoupdate.sh
+      - name: Einsammeln
+        if: always()
+        run: mkdir -p "$RUNNER_TEMP/out" && cp mac/build/Setwerk-macOS.pkg mac/build/Setwerk-macOS.dmg "$RUNNER_TEMP"/autoupdate-*.png "$RUNNER_TEMP/out/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+
+  win-build:
+    name: Windows bauen
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+      - run: bash win/build-win.sh "${{ needs.check.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win
+          path: win/build/Setwerk-Windows-Setup.exe
+
+  win-test:
+    name: Windows installieren + Auto-Update testen
+    needs: win-build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: win
+          path: ${{ runner.temp }}/win
+      - name: Still installieren
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:RUNNER_TEMP\win\Setwerk-Windows-Setup.exe" -ArgumentList '/S' -PassThru -Wait
+          "Installer-Exitcode: $($p.ExitCode)"
+          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\Setwerk\web\version.json")) { throw "version.json fehlt in der Installation" }
+      - name: Auto-Update testen
+        shell: pwsh
+        run: |
+          $store = "$env:LOCALAPPDATA\Setwerk\WebUpdates"
+          $exe = "$env:LOCALAPPDATA\Programs\Setwerk\Setwerk.exe"
+          function New-Feed($dir, $web) {
+            New-Item -ItemType Directory -Force $dir | Out-Null
+            Copy-Item -Recurse app, icons, config.js $dir
+            Add-Content "$dir\app\extra.js" "/* e2e-update-marker-$web */"
+            python tools/build-version.py --root $dir --web $web
+            if ($LASTEXITCODE) { throw "build-version.py fehlgeschlagen" }
+          }
+          function Run-App($seconds, $feed, $shot) {
+            $env:SETWERK_UPDATE_URL = ([Uri]"$feed\app\").AbsoluteUri
+            $app = Start-Process $exe -PassThru
+            Start-Sleep -Seconds $seconds
+            $app.Refresh(); if ($app.HasExited) { throw "Setwerk hat sich beendet (Exitcode $($app.ExitCode))" }
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$env:RUNNER_TEMP\$shot.png")
+            Stop-Process -Id $app.Id -Force; Start-Sleep -Seconds 2
+          }
+          Remove-Item -Recurse -Force $store -ErrorAction SilentlyContinue
+
+          "▸ Test 1: Update wird geladen"
+          New-Feed "$env:RUNNER_TEMP\feed1" 9999
+          Run-App 30 "$env:RUNNER_TEMP\feed1" "win-autoupdate-1-download"
+          if ((Get-Content "$store\current" -Raw).Trim() -ne "v9999") { Get-ChildItem $store -Recurse | Out-String; throw "current zeigt nicht auf v9999" }
+          if (-not (Select-String -Path "$store\v9999\extra.js" -Pattern "e2e-update-marker-9999" -Quiet)) { throw "neue extra.js fehlt" }
+          foreach ($f in "index.html","i18n.js","mixcheck.js","config.js","version.json","vendor\jspdf.umd.min.js","icons\icon-192.png") {
+            if (-not (Test-Path "$store\v9999\$f")) { throw "$f fehlt im Update" }
+          }
+          "✓ Update v9999 geladen und aktiviert"
+
+          "▸ Test 2: Neustart ohne Netz nutzt das Update"
+          Run-App 15 "$env:RUNNER_TEMP\gibt-es-nicht" "win-autoupdate-2-restart"
+          if ((Get-Content "$store\current" -Raw).Trim() -ne "v9999") { throw "Update nach Neustart verloren" }
+          "✓ Update bleibt aktiv"
+
+          "▸ Test 3: manipulierte Datei wird abgelehnt"
+          New-Feed "$env:RUNNER_TEMP\feed2" 10000
+          Add-Content "$env:RUNNER_TEMP\feed2\app\i18n.js" "// manipuliert"
+          Run-App 20 "$env:RUNNER_TEMP\feed2" "win-autoupdate-3-tampered"
+          if ((Get-Content "$store\current" -Raw).Trim() -ne "v9999") { throw "manipuliertes Update wurde aktiviert" }
+          if (Test-Path "$store\v10000") { throw "v10000 wurde angelegt" }
+          if (Get-ChildItem $store -Filter "tmp-*") { throw "halbes Update liegt noch herum" }
+          "✓ Manipuliertes Update abgelehnt"
+          Remove-Item -Recurse -Force $store -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: win-screenshots
+          path: ${{ runner.temp }}/win-autoupdate-*.png
+          if-no-files-found: ignore
+
+  release:
+    name: Release-Entwurf anlegen
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    needs: [check, mac, win-test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Entwurf anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.check.outputs.version }}
+        run: |
+          python3 - <<'PY' > notes.md
+          import os, re
+          v = os.environ['V']
+          s = open('app/extra.js', encoding='utf-8').read()
+          m = re.search(r"'" + re.escape(v) + r"':\[(.*?)\],\n", s)
+          items = re.findall(r"'((?:[^'\\]|\\.)*)'", m.group(1)) if m else []
+          print('## Neu in Setwerk ' + v + '\n')
+          for i in items: print('- ' + i)
+          print('\n**Download:** Mac → `Setwerk-macOS.pkg` (oder `.dmg`), Windows → `Setwerk-Windows-Setup.exe`.')
+          print('\nAb dieser Version aktualisiert sich Setwerk auf Mac und Windows automatisch, sobald es online ist.')
+          PY
+          cat notes.md
+          gh release create "v$V" --draft --title "Setwerk $V" --notes-file notes.md \
+            $(find dist -name 'Setwerk-macOS.pkg' -o -name 'Setwerk-macOS.dmg' -o -name 'Setwerk-Windows-Setup.exe')

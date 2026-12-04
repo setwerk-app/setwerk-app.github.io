@@ -258,6 +258,10 @@ const D=new Map(Object.entries({
 '🎚️ A im Live-Assistenten starten':'🎚️ Start A in the live assistant','🔁 Andere Partner für A':'🔁 Other partners for A',
 'Tipp: Wähle nur Track A – dann schlägt dir Setwerk die besten Partner vor.':'Tip: Pick only track A – Setwerk will suggest the best partners.',
 'Track A läuft jetzt im Live-Assistenten':'Track A is now playing in the live assistant',
+// Auto-Update
+'Update bereit':'Update ready','Neue Version':'New version','Neue Version ist geladen – klicken zum Neuladen. Deine Daten bleiben erhalten.':'New version downloaded – click to reload. Your data stays.',
+'Neue Setwerk-Version zum Herunterladen':'New Setwerk version to download','Update geladen – oben auf „Update bereit“ klicken':'Update downloaded – click “Update ready” at the top',
+'✨ Setwerk ist jetzt auf dem neuesten Stand':'✨ Setwerk is now up to date',
 // Barrierefreiheit
 'Zum Inhalt springen':'Skip to content','Hauptnavigation':'Main navigation',
 }));

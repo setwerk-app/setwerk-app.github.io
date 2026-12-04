@@ -6,7 +6,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 ## Pflichtschritte (Kurzfassung)
 - Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v8`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
-- Neue Dateien in `app/` → auch in `mac/build.sh` und `win/build-win.sh` eintragen (die Desktop-Apps bringen die Web-App fest eingebaut mit).
+- Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
 - Neue Texte → englische Übersetzung in `app/i18n.js` (Wörterbuch, Zahlen als `{n}`).
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
@@ -33,6 +33,13 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 ### 2026-12-03 – Nachtrag: mixcheck.js in Mac-/Windows-Build (Branch `claude/2026-12-03-build-mixcheck`)
 - `mac/build.sh` und `win/build-win.sh` kopieren die Web-App-Dateien einzeln; `mixcheck.js` fehlte dort. Ohne den Fix hätte der nächste Mac-/Windows-Build den Übergangs-Check nicht enthalten.
 - Stand: Mac- und Windows-Version sind weiterhin 1.5.0 (ohne Übergangs-Check). Sie bekommen die Neuerungen erst mit dem nächsten Release, das Finn freigibt.
+
+### 2026-12-04 – Auto-Update für Mac & Windows, Update-Symbol, Build-Workflow (Branch `claude/2026-12-03-release-1.6.0`)
+- `tools/build-version.py` schreibt `app/version.json` (Web-Version aus `sw.js`, `minShell`, Dateien mit Größe + SHA-256) und kopiert für die Build-Skripte die Dateien (eine Liste für alles).
+- Windows (`win/Setwerk/WebUpdater.cs`, `Program.cs`) und Mac (`WebUpdater` in `mac/Setwerk.swift`): online `version.json` laden, neuere Version komplett laden + prüfen, erst dann aktivieren (`WebUpdates/vN` + Zeiger `current`). Offline: zuletzt geladene oder eingebaute Version. Nur Abruf von setwerk-app.github.io, keine Daten raus. Test-Adresse: Windows `SETWERK_UPDATE_URL`, Mac `defaults write io.github.setwerk UpdateURL …` (auch `file://`).
+- App-Seite: Update-Symbol in der Kopfzeile („Update bereit“ → Klick lädt neu; „Neue Version“ → Installer nötig), Toast nach dem Update.
+- `.github/workflows/build.yml`: baut Mac (macos-latest) und Windows, testet Auto-Update (laden, Neustart offline, manipulierte Datei abgelehnt), legt per Hand gestartet einen Release-Entwurf an.
+- Windows-Build lokal geprüft (kompiliert, Installer 672 KB). Mac-Build nur über den Workflow bzw. auf Finns Mac.
 
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.

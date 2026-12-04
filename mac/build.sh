@@ -13,17 +13,16 @@ rm -rf "$OUT"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web/icons
 
 echo "▸ Kompiliere (arm64 + x86_64) …"
 for ARCH in arm64 x86_64; do
-  swiftc -O -target "$ARCH-apple-macos$MIN_MACOS" -framework Cocoa -framework WebKit \
+  swiftc -O -target "$ARCH-apple-macos$MIN_MACOS" -framework Cocoa -framework WebKit -framework CryptoKit \
     Setwerk.swift -o "$OUT/Setwerk-$ARCH"
 done
 lipo -create "$OUT/Setwerk-arm64" "$OUT/Setwerk-x86_64" -output "$APP/Contents/MacOS/Setwerk"
 rm "$OUT"/Setwerk-arm64 "$OUT"/Setwerk-x86_64
 
 echo "▸ Ressourcen …"
-cp "$ROOT/app/index.html" "$ROOT/app/extra.js" "$ROOT/app/account.js" "$ROOT/app/player.js" "$ROOT/app/history.js" "$ROOT/app/mixcheck.js" "$ROOT/app/i18n.js" "$ROOT/app/manifest.webmanifest" "$APP/Contents/Resources/web/"
-cp "$ROOT"/icons/*.png "$APP/Contents/Resources/web/icons/"
-cp "$ROOT/config.js" "$APP/Contents/Resources/web/"
-mkdir -p "$APP/Contents/Resources/web/vendor" && cp "$ROOT"/app/vendor/*.js "$APP/Contents/Resources/web/vendor/"
+# Web-App: Dateiliste und version.json kommen aus tools/build-version.py (dieselbe Liste wie beim Auto-Update)
+python3 "$ROOT/tools/build-version.py" --check
+python3 "$ROOT/tools/build-version.py" --copy-to "$APP/Contents/Resources/web"
 cp Setwerk.icns "$APP/Contents/Resources/"
 
 cat > "$APP/Contents/Info.plist" <<PLIST

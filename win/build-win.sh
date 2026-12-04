@@ -14,9 +14,8 @@ for d in runtimes x86 x64 arm64; do [ -d "build/bin/$d" ] && cp -R "build/bin/$d
 # WebView2Loader.dll zusätzlich nach x86/x64/arm64 (Suchpfad älterer WebView2-Versionen unter .NET Framework)
 for a in x86 x64 arm64; do mkdir -p "build/app/$a"; cp "build/app/runtimes/win-$a/native/WebView2Loader.dll" "build/app/$a/"; done
 # Web-App
-cp "$ROOT/app/index.html" "$ROOT/app/extra.js" "$ROOT/app/account.js" "$ROOT/app/player.js" "$ROOT/app/history.js" "$ROOT/app/mixcheck.js" "$ROOT/app/i18n.js" "$ROOT/app/manifest.webmanifest" build/app/web/
-cp "$ROOT/config.js" build/app/web/
-mkdir -p build/app/web/vendor && cp "$ROOT"/app/vendor/*.js build/app/web/vendor/
-cp "$ROOT"/icons/*.png build/app/web/icons/
+# Dateiliste und version.json kommen aus tools/build-version.py (dieselbe Liste wie beim Auto-Update)
+python3 "$ROOT/tools/build-version.py" --check
+python3 "$ROOT/tools/build-version.py" --copy-to build/app/web
 LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 makensis -V2 -INPUTCHARSET UTF8 -DVERSION="$VERSION" setwerk.nsi
 echo "✓ $(pwd)/build/Setwerk-Windows-Setup.exe ($(du -h build/Setwerk-Windows-Setup.exe | cut -f1))"

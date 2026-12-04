@@ -102,6 +102,7 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\x86"
   RMDir /r "$INSTDIR\x64"
   RMDir /r "$INSTDIR\arm64"
+  RMDir /r "$LOCALAPPDATA\Setwerk\WebUpdates" ; automatisch geladene Web-App-Versionen (Bibliothek & Sets bleiben)
   Delete "$INSTDIR\Deinstallieren.exe"
   RMDir "$INSTDIR"
   DeleteRegKey HKCU "${UNINST}"

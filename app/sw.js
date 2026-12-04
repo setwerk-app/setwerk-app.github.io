@@ -1,5 +1,7 @@
 // Setwerk service worker: makes the app installable and fully usable offline.
-const VERSION = 'setwerk-app-v9';
+const VERSION = 'setwerk-app-v10';
+// Adressen, die auf setwerk-app.de umziehen (siehe Navigation unten)
+const MOVED_FROM = ['setwerk-app.github.io'];
 const SHELL = [
   './',
   './index.html',
@@ -11,6 +13,7 @@ const SHELL = [
   './mixcheck.js',
   './mixplay.js',
   './backup.js',
+  './umzug.js',
   './version.json',
   './vendor/jspdf.umd.min.js',
   './vendor/supabase.min.js',
@@ -43,12 +46,21 @@ self.addEventListener('fetch', (e) => {
   const isPage = req.mode === 'navigate';
   const ours = url.origin === self.location.origin;
   if (!ours) return;
+  if (url.search === '?umzug-check') return; // Umzugs-Prüfung (umzug.js) immer direkt übers Netz, nie aus dem Cache
 
   // App page: network first (so updates arrive), cache as fallback when offline.
   if (isPage) {
     e.respondWith((async () => {
       try {
         const res = await fetch(req);
+        // Umzug auf setwerk-app.de: Leitet GitHub die alte Adresse um, zeigen wir hier trotzdem die gespeicherte
+        // App – sonst wären Bibliothek und Sets (pro Adresse gespeichert) nicht mehr erreichbar. Die App bietet
+        // dann „Daten mitnehmen“ an (umzug.js).
+        if (MOVED_FROM.includes(self.location.hostname) && (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400))) {
+          const old = await caches.match('./index.html');
+          if (old) return old;
+          return res;
+        }
         const c = await caches.open(VERSION);
         c.put('./index.html', res.clone());
         return res;

@@ -25,9 +25,13 @@ function summary(data){
 async function restoreFrom(file){
   let b;try{b=JSON.parse(await file.text())}catch(_){return toast('Diese Datei ist keine Setwerk-Sicherung')}
   if(!b||b.setwerk!=='backup'||!b.data||typeof b.data!=='object')return toast('Diese Datei ist keine Setwerk-Sicherung');
+  showRestore(b);
+}
+// Vorschau + Bestätigung; auch für den Umzug von der alten Adresse (umzug.js)
+function showRestore(b,title='📥 Sicherung wiederherstellen?'){
   const s=summary(b.data),when=b.created?new Date(b.created).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'';
   const m=document.createElement('div');m.className='modal';
-  m.innerHTML=`<div class="card" style="max-width:460px"><h2>📥 Sicherung wiederherstellen?</h2>
+  m.innerHTML=`<div class="card" style="max-width:460px"><h2>${esc(title)}</h2>
     <p class="sub">Sicherung vom <b>${esc(when)}</b></p>
     <div class="stats" style="grid-template-columns:repeat(4,1fr);margin:10px 0">
       <div class="stat"><div class="v">${s.tracks}</div><div class="l">Tracks</div></div><div class="stat"><div class="v">${s.sets}</div><div class="l">Sets</div></div>
@@ -61,5 +65,5 @@ const audio=$('#audioBox');
 if(audio&&!$('#backupBox')){const d=document.createElement('div');d.id='backupBox';d.style.marginTop='12px';audio.after(d)}
 renderBackupBox();
 try{if(localStorage.getItem('setwerk.restored')){localStorage.removeItem('setwerk.restored');setTimeout(()=>toast('✅ Sicherung wiederhergestellt'),700)}}catch(_){}
-window.setwerkBackup=backupNow;window.renderBackupBox=renderBackupBox;
+window.setwerkBackup=backupNow;window.setwerkBackupData=collect;window.setwerkShowRestore=showRestore;window.renderBackupBox=renderBackupBox;
 })();

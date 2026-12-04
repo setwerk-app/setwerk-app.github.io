@@ -18,7 +18,7 @@ import argparse, glob, hashlib, json, os, re, shutil, sys
 # Pfad in der Desktop-App  ←  Pfad auf der Website (relativ zum Hauptordner)
 def file_list(root):
     files = [(n, 'app/' + n) for n in ('index.html', 'extra.js', 'account.js', 'player.js', 'history.js',
-                                       'mixcheck.js', 'mixplay.js', 'backup.js', 'i18n.js', 'manifest.webmanifest')]
+                                       'mixcheck.js', 'mixplay.js', 'backup.js', 'umzug.js', 'i18n.js', 'manifest.webmanifest')]
     files.append(('config.js', 'config.js'))
     files += [('vendor/' + os.path.basename(p), 'app/vendor/' + os.path.basename(p))
               for p in sorted(glob.glob(os.path.join(root, 'app', 'vendor', '*.js')))]

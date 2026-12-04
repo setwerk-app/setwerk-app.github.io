@@ -263,6 +263,15 @@ const D=new Map(Object.entries({
 'Tausche Tracks mit rot markiertem Key-Clash über ⇄ gegen eine der Alternativen.':'Swap tracks with a red key clash for one of the alternatives via ⇄.',
 'Große BPM-Sprünge glätten – oder Start-BPM setzen und Quelle auf ein Genre eingrenzen.':'Smooth out big BPM jumps – or set a start BPM and narrow the source to one genre.',
 'Die Energie folgt der Kurve nicht ganz – andere Energiekurve wählen oder die Energie-Werte in der Bibliothek prüfen.':'The energy doesn’t quite follow the curve – pick another energy curve or check the energy values in your library.',
+// Umzug auf setwerk-app.de
+'🏠 Setwerk ist umgezogen:':'🏠 Setwerk has moved:','✅ Deine Daten sind übertragen. Öffne Setwerk ab jetzt unter der neuen Adresse.':'✅ Your data has been transferred. From now on, open Setwerk at the new address.',
+'Nimm deine Bibliothek, Sets und Gigs mit einem Klick mit. Die Daten gehen direkt in deinem Browser rüber, nichts wird hochgeladen.':'Take your library, sets and gigs with you in one click. The data moves directly inside your browser, nothing is uploaded.',
+'Zu setwerk-app.de':'Go to setwerk-app.de','📦 Daten mitnehmen':'📦 Take my data along','📦 Daten werden übertragen …':'📦 Transferring data …',
+'Dieses Fenster schließt sich gleich von selbst.':'This window will close by itself in a moment.','📦 Schon mal Setwerk benutzt?':'📦 Used Setwerk before?',
+'Setwerk hat jetzt eine eigene Adresse. Wenn du es vorher unter setwerk-app.github.io benutzt hast, hol deine Bibliothek, Sets und Gigs mit einem Klick hierher.':'Setwerk now has its own address. If you used it before at setwerk-app.github.io, bring your library, sets and gigs over here in one click.',
+'📦 Daten holen':'📦 Get my data','Nein danke':'No thanks','Verbinde mit der alten Adresse …':'Connecting to the old address …',
+'Keine alten Daten gefunden. Falls du eine Sicherungsdatei hast: Bibliothek → Daten sichern → Wiederherstellen.':'No old data found. If you have a backup file: Library → Back up data → Restore.',
+'📦 Daten von der alten Adresse übernehmen?':'📦 Take over data from the old address?',
 // Daten sichern
 '💾 Daten sichern':'💾 Back up data','– Bibliothek, Sets, Gigs & Crates als Datei':'– library, sets, gigs & crates as a file',
 'Zum Umziehen auf ein anderes Gerät oder als Sicherheitskopie. Die Datei bleibt bei dir. Musikdateien sind nicht enthalten.':'To move to another device or as a safety copy. The file stays with you. Music files are not included.',

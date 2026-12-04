@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v8`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v9`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -46,6 +46,19 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Modus über den Player-Knopf: „Ganzer Song“ (Übergang am Outro) oder „Vorschau“ (ca. 45 s pro Track). Player-Knöpfe (Pause/Weiter/Schließen, Leertaste) steuern den Mix. Tracks ohne Datei werden übersprungen.
 - Getestet mit künstlichen WAV-Dateien in Chromium: Übergang, Bass-Swap, Rück-Pitch, keine Fehler.
 - Nebenbei: 3 fehlende englische Tipps unter dem Flow-Score ergänzt.
+
+### 2026-12-04 – Daten sichern & wiederherstellen (Branch `claude/2026-12-04-daten-sichern`, baut auf PR #3 auf)
+- Neue Datei `app/backup.js`: Karte „💾 Daten sichern“ in der Bibliothek. Sichert alle `setwerk.*`-Einträge (Bibliothek, Crates, Sets, Gigs, Kapitel, Verlauf, DJ-Schule, Sprache) als `setwerk-backup-JJJJ-MM-TT.json`; Wiederherstellen mit Vorschau (Anzahl Tracks/Sets/Gigs/Crates) und Bestätigung. Nicht enthalten: Anmeldung, Musikdateien.
+- Getestet (DE+EN): sichern → Daten löschen → wiederherstellen → alles wieder da; falsche Datei wird abgelehnt.
+
+## Übergabe für die nächste Sitzung (Stand 2026-12-04)
+- **PR #3** (1.6.0: Auto-Update Mac/Windows, Mix-Vorschau, Update-Symbol, Build-Workflow) – alle Checks grün, wartet auf Finns Merge. Danach: Actions → „Mac & Windows bauen“ → Run workflow mit Haken „Release-Entwurf“ → Entwurf prüfen → Publish.
+- **PR „Daten sichern“** baut auf PR #3 auf → erst PR #3 mergen.
+- **Eigene Domain (one.com):** Finn hat eine Domain bei one.com gekauft, Name noch nicht genannt. Plan:
+  1. Finn: bei one.com DNS – Standard-A-Eintrag löschen, 4 A-Einträge `@` → 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME `www` → `setwerk-app.github.io`. MX nicht anfassen. Finn braucht dabei Hilfe Schritt für Schritt (Screenshots) oder per „Claude in Chrome“ am Mac.
+  2. Vor dem Umschalten: Hinweis-Banner in der Web-App „Setwerk zieht um – Daten sichern“ (nutzt `backup.js`), weil localStorage pro Adresse getrennt ist. Desktop-Apps sind nicht betroffen (eigene Herkunft); Auto-Update-Feed folgt der Weiterleitung.
+  3. Dann `CNAME`-Datei, GitHub Pages Custom Domain + HTTPS, Links in index.html/README/docs anpassen (`tools/build-en.py`!). `WebUpdater.defaultFeed` (Mac/Win) erst mit einem späteren Installer umstellen – Weiterleitung reicht.
+  4. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.

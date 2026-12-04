@@ -1,0 +1,103 @@
+{
+ "web": 8,
+ "app": "1.6.0",
+ "minShell": "1.6.0",
+ "files": [
+  {
+   "path": "index.html",
+   "url": "app/index.html",
+   "size": 96375,
+   "sha256": "2e342ddedd253dd3df3d120f55a95cb3494bf70c8ba82942d00c3aba602b1519"
+  },
+  {
+   "path": "extra.js",
+   "url": "app/extra.js",
+   "size": 59241,
+   "sha256": "9e974c5985eea1050e620815d36d860b5c4b33e6be970c8852e9a7cfb3e0abe3"
+  },
+  {
+   "path": "account.js",
+   "url": "app/account.js",
+   "size": 23148,
+   "sha256": "2488440bb37804eb7a0e0a92879fc516e54c21405166d01684327cec91c8dcd9"
+  },
+  {
+   "path": "player.js",
+   "url": "app/player.js",
+   "size": 9364,
+   "sha256": "e5ea7a8163e58308c191300c691a68ffe1e1bd1966019f0793c42e13a3241912"
+  },
+  {
+   "path": "history.js",
+   "url": "app/history.js",
+   "size": 12328,
+   "sha256": "28c2d845bf0c19c97ce4d812f999204dff0db698aa83b75a690001f6bdb8d771"
+  },
+  {
+   "path": "mixcheck.js",
+   "url": "app/mixcheck.js",
+   "size": 9912,
+   "sha256": "9cd49f2a8055b20726c46f677216aab1c3ce262b679257d4567342c0bad917d8"
+  },
+  {
+   "path": "mixplay.js",
+   "url": "app/mixplay.js",
+   "size": 8308,
+   "sha256": "d1a575ed6dce7eb67f4ebe2875c17cb2d6a565b4ed145c52e467ca41a4d9229f"
+  },
+  {
+   "path": "i18n.js",
+   "url": "app/i18n.js",
+   "size": 56240,
+   "sha256": "1aff99ea3aa14d50cf52d27ae97dcb34c143201dc9fe5ea235f2281e66b562c2"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "url": "app/manifest.webmanifest",
+   "size": 1381,
+   "sha256": "47036b7dc7d2fac02c6511ca2c3d68802691a11f472f29ffafca06b9fbfdc433"
+  },
+  {
+   "path": "config.js",
+   "url": "config.js",
+   "size": 1354,
+   "sha256": "aad38692aa9cc7911e1759495b7cb35cf22caac2b1fd2500c8c4cb9625729fe8"
+  },
+  {
+   "path": "vendor/jspdf.umd.min.js",
+   "url": "app/vendor/jspdf.umd.min.js",
+   "size": 364463,
+   "sha256": "98ccf17aa10c20bb1301762618fcc9b6ab3a4e7f26b6071d64d0b41154df3875"
+  },
+  {
+   "path": "vendor/supabase.min.js",
+   "url": "app/vendor/supabase.min.js",
+   "size": 111226,
+   "sha256": "4935e4c47f934de812bb45bfe0e04762d8612cc51d27eaf359b4b1717638a67a"
+  },
+  {
+   "path": "icons/apple-touch-icon.png",
+   "url": "icons/apple-touch-icon.png",
+   "size": 3572,
+   "sha256": "98a5544ee4e34d45792d833c27ef2a2b943edeba4cc3811d833b061157342633"
+  },
+  {
+   "path": "icons/icon-192.png",
+   "url": "icons/icon-192.png",
+   "size": 5166,
+   "sha256": "c48ca211ea845e11367a5c9ee21a803717620d639749f41f145dc4fdaa9f8274"
+  },
+  {
+   "path": "icons/icon-512.png",
+   "url": "icons/icon-512.png",
+   "size": 15369,
+   "sha256": "ab9647754544a9a9a580c109b2107f5eeb007287759fabf9546b3154804f1dfd"
+  },
+  {
+   "path": "icons/icon-maskable-512.png",
+   "url": "icons/icon-maskable-512.png",
+   "size": 10171,
+   "sha256": "2295d1c1b24831295a4dd51ec7479b974a4ac1db84a03b562cc6dfd0520bd764"
+  }
+ ]
+}

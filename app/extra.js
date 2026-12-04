@@ -473,10 +473,11 @@ $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[da
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.6.0';
 const SITE_URL='https://setwerk-app.github.io/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
+  '1.6.0':['🔀 Übergangs-Check im Live-Tab: zwei beliebige Tracks prüfen – mit Bewertung, Mix-Tipp und Hörprobe','🌉 Brücken-Tracks: Setwerk findet Tracks, die zwischen zwei schwer mixbaren Tracks vermitteln','🎧 Als Mix anhören: das ganze Set am Stück – mit Übergängen und Bass-Swap wie im Mix-Coach','🔄 Mac & Windows aktualisieren sich jetzt automatisch, sobald du online bist','♿ Bessere Bedienung mit Tastatur und Screenreader'],
   '1.5.0':['🕘 Gespielt-Verlauf: Serato- und Traktor-Verlauf importieren, meistgespielte Tracks und vergessene Favoriten','🔁 Set-Builder kann zuletzt gespielte Tracks meiden','🇬🇧 Setwerk gibt es jetzt auch auf Englisch'],
   '1.4.1':['🗑️ Konto jederzeit selbst löschen (unter „Konto“)','🔒 Mehr Datenschutz: alle Bibliotheken kommen jetzt direkt von Setwerk statt von fremden Servern','📄 Neue Nutzungsbedingungen und überarbeitete Datenschutzerklärung'],
   '1.4.0':['🎵 Musik-Player: ganze Songs anhören – mit Play/Pause, Zurück/Weiter, Zeitleiste und Lautstärke','▶ „Set abspielen“ spielt dein ganzes Set in Reihenfolge (ganzer Song oder 40-s-Vorschau)','⌨️ Medientasten und Leertaste steuern den Player','📬 Newsletter-Anmeldung in der App'],
@@ -510,9 +511,22 @@ async function checkForUpdate(){
   try{
     const cache=JSON.parse(lsGet('setwerk.update')||'null');let tag,url;
     if(cache&&Date.now()-cache.t<6*36e5){tag=cache.tag}else{const r=await fetch(RELEASES_API);if(!r.ok)return;const j=await r.json();tag=j.tag_name;lsSet('setwerk.update',JSON.stringify({t:Date.now(),tag}))}
-    if(vNum(tag)>vNum(cur)){updateInfo={tag};if($('nav button.on')?.dataset.tab==='home')renderHome()}
+    if(vNum(tag)>vNum(cur)){updateInfo={tag};renderUpdBtn();if($('nav button.on')?.dataset.tab==='home')renderHome()}
   }catch(_){}
 }
+/* Auto-Update der Mac-/Windows-App: Die App lädt neue Web-Versionen online selbst und meldet sich hier.
+   Das Update-Symbol oben zeigt: „Update bereit“ (geladen, Klick = neu laden) oder „Neue Version“ (neuer Installer nötig). */
+const UPD_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>';
+let webUpdateReady=0;
+window.setwerkUpdateReady=v=>{const first=!webUpdateReady;webUpdateReady=v;renderUpdBtn();if(first)toast('Update geladen – oben auf „Update bereit“ klicken')};
+function applyWebUpdate(){lsSet('setwerk.justUpdated','1');try{if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.setwerk)window.webkit.messageHandlers.setwerk.postMessage('applyUpdate');else if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage('applyUpdate')}catch(_){}}
+function renderUpdBtn(){
+  const b=$('#updBtn');if(!b)return;
+  if(webUpdateReady){b.hidden=false;b.classList.add('pulse');b.innerHTML=UPD_ICON+'<span>Update bereit</span>';b.title='Neue Version ist geladen – klicken zum Neuladen. Deine Daten bleiben erhalten.';b.onclick=applyWebUpdate}
+  else if(updateInfo){b.hidden=false;b.classList.remove('pulse');b.innerHTML=UPD_ICON+'<span>Neue Version</span>';b.title='Neue Setwerk-Version zum Herunterladen';b.onclick=()=>open(SITE_URL+(/Windows/.test(navigator.userAgent)?'#win':'#pkg'),'_blank')}
+  else b.hidden=true;
+}
+if(lsGet('setwerk.justUpdated')){try{localStorage.removeItem('setwerk.justUpdated')}catch(_){}setTimeout(()=>toast('✨ Setwerk ist jetzt auf dem neuesten Stand'),900)}
 function updateBannerHtml(){
   if(!updateInfo)return'';
   const dl=SITE_URL+(/Windows/.test(navigator.userAgent)?'#win':'#pkg');

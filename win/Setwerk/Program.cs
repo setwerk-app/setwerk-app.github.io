@@ -1,6 +1,7 @@
 // Setwerk für Windows – WinForms-Fenster mit WebView2 (Edge-Engine).
 // Die Web-App liegt im Ordner "web" neben der exe und wird über https://setwerk.app/ geladen
 // (feste Herkunft → Bibliothek, Crates und Sets bleiben dauerhaft gespeichert).
+// Online holt sich die App neuere Web-App-Versionen automatisch (WebUpdater.cs), offline läuft die zuletzt geladene.
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -29,6 +30,10 @@ namespace Setwerk
         const string Host = "setwerk.app";
         const string WebView2Download = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
         readonly WebView2 web = new WebView2 { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(13, 15, 20) };
+        WebUpdater updater;
+        string activeRoot, pendingRoot;
+        int activeWeb, pendingWeb;
+        readonly Timer updateTimer = new Timer { Interval = 6 * 60 * 60 * 1000 }; // zusätzlich alle 6 Stunden prüfen
 
         [DllImport("dwmapi.dll")]
         static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
@@ -71,12 +76,25 @@ namespace Setwerk
             }
 
             CoreWebView2 core = web.CoreWebView2;
-            string root = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web");
-            core.SetVirtualHostNameToFolderMapping(Host, root, CoreWebView2HostResourceAccessKind.Allow);
+            string ver = Application.ProductVersion; int plus = ver.IndexOf('+'); if (plus > 0) ver = ver.Substring(0, plus);
+            updater = new WebUpdater(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web"), ver);
+            activeRoot = updater.ActiveRoot();
+            activeWeb = WebOf(activeRoot);
+            updater.Cleanup(activeRoot);
+            core.SetVirtualHostNameToFolderMapping(Host, activeRoot, CoreWebView2HostResourceAccessKind.Allow);
             core.Settings.IsStatusBarEnabled = false;
             core.Settings.AreDevToolsEnabled = true;
-            string ver = Application.ProductVersion; int plus = ver.IndexOf('+'); if (plus > 0) ver = ver.Substring(0, plus);
-            await core.AddScriptToExecuteOnDocumentCreatedAsync("window.__SETWERK_NATIVE__=true;window.__SETWERK_VERSION__='" + ver + "';");
+            await core.AddScriptToExecuteOnDocumentCreatedAsync("window.__SETWERK_NATIVE__=true;window.__SETWERK_VERSION__='" + ver + "';window.__SETWERK_AUTOUPDATE__=true;");
+
+            // Auto-Update: Seite meldet „applyUpdate“ → neue Version laden; nach jedem Laden ggf. Hinweis zeigen
+            core.WebMessageReceived += (s, e) =>
+            {
+                string msg = null; try { msg = e.TryGetWebMessageAsString(); } catch { }
+                if (msg == "applyUpdate") ApplyUpdate();
+            };
+            core.NavigationCompleted += (s, e) => NotifyPage();
+            updateTimer.Tick += async (s, e) => await CheckForWebUpdateAsync();
+            updateTimer.Start();
 
             // Externe Links im Standardbrowser öffnen
             core.NewWindowRequested += (s, e) => { e.Handled = true; OpenExternal(e.Uri); };
@@ -113,6 +131,42 @@ namespace Setwerk
                 }));
             };
 
+            core.Navigate("https://" + Host + "/index.html");
+            await CheckForWebUpdateAsync();
+        }
+
+        static int WebOf(string dir)
+        {
+            try
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(dir, "version.json")), "\"web\"\\s*:\\s*(\\d+)");
+                return m.Success ? int.Parse(m.Groups[1].Value) : 0;
+            }
+            catch { return 0; }
+        }
+
+        async Task CheckForWebUpdateAsync()
+        {
+            int have = Math.Max(activeWeb, pendingWeb);
+            string dir = await Task.Run(() => updater.CheckAndDownloadAsync(have));
+            if (dir == null || IsDisposed) return;
+            pendingRoot = dir; pendingWeb = WebOf(dir);
+            NotifyPage();
+        }
+
+        void NotifyPage()
+        {
+            if (pendingRoot == null || web.CoreWebView2 == null) return;
+            web.CoreWebView2.ExecuteScriptAsync("window.setwerkUpdateReady&&window.setwerkUpdateReady(" + pendingWeb + ")");
+        }
+
+        void ApplyUpdate()
+        {
+            if (pendingRoot == null) return;
+            var core = web.CoreWebView2;
+            core.ClearVirtualHostNameToFolderMapping(Host);
+            core.SetVirtualHostNameToFolderMapping(Host, pendingRoot, CoreWebView2HostResourceAccessKind.Allow);
+            activeRoot = pendingRoot; activeWeb = pendingWeb; pendingRoot = null; pendingWeb = 0;
             core.Navigate("https://" + Host + "/index.html");
         }
 

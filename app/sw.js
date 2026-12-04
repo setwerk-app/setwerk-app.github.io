@@ -9,6 +9,8 @@ const SHELL = [
   './history.js',
   './i18n.js',
   './mixcheck.js',
+  './mixplay.js',
+  './version.json',
   './vendor/jspdf.umd.min.js',
   './vendor/supabase.min.js',
   './manifest.webmanifest',

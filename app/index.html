@@ -871,7 +871,7 @@ function renderSet(){
     ${chartSvg(ev)}
     <div class="row" style="margin:16px 0 8px;justify-content:space-between">
       <h3 style="margin:0">Trackliste</h3>
-      <div class="row" style="gap:6px"><button class="btn sm" id="undo" ${undoStack.length?'':'disabled'}>↶ Rückgängig</button><button class="btn sm" id="playSet">▶ Set abspielen</button><button class="btn sm ${S.savedId?'':'pri'}" id="saveSet">${S.savedId?'💾 Änderungen speichern':'💾 Set speichern'}</button><button class="btn sm" id="reroll">🎲 Neu würfeln</button></div>
+      <div class="row" style="gap:6px"><button class="btn sm" id="undo" ${undoStack.length?'':'disabled'}>↶ Rückgängig</button><button class="btn sm" id="playSet">▶ Set abspielen</button><button class="btn sm ${anyAudio?'':'dim'}" id="mixSet" title="Das ganze Set als durchgehenden Mix anhören – mit Übergängen wie im Mix-Coach">🎧 Als Mix anhören</button><button class="btn sm ${S.savedId?'':'pri'}" id="saveSet">${S.savedId?'💾 Änderungen speichern':'💾 Set speichern'}</button><button class="btn sm" id="reroll">🎲 Neu würfeln</button></div>
     </div><div>`;
   ev.tracks.forEach((t,i)=>{
     if(chAt&&chAt.has(i)){const[c,ci]=chAt.get(i);h+=`<div class="chap">Kapitel ${ci+1}${c.label?': '+esc(c.label):''} <span class="muted small" style="font-weight:500">· ${(MOODS.find(m=>m.id===c.mood)||{}).name||''} · ${(CURVES.find(x=>x.id===c.curve)||{}).name||''} · ${fmtTime(i*S.ppt*60)}</span></div>`}
@@ -927,6 +927,7 @@ $('#result').addEventListener('click',e=>{
   if(b.id==='saveSet')return saveCurrentSet();
   if(b.id==='undo'){if(undoStack.length){state.set.ids=undoStack.pop();openAlt=-1;save();renderSet()}return}
   if(b.id==='playSet')return playSetFrom(0);
+  if(b.id==='mixSet')return playMix(0);
   if(d.play)return playTrack(d.play);
   if(d.blend)return playBlend(+d.blend);
   if(d.alt!=null){const i=+d.alt;openAlt=openAlt===i?-1:i;return renderSet()}
@@ -1046,5 +1047,6 @@ const openHash=()=>{const t=location.hash.slice(1);const b=$(`nav button[data-ta
 <script src="player.js"></script>
 <script src="history.js"></script>
 <script src="mixcheck.js"></script>
+<script src="mixplay.js"></script>
 </body>
 </html>

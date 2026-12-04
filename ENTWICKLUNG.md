@@ -41,6 +41,12 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `.github/workflows/build.yml`: baut Mac (macos-latest) und Windows, testet Auto-Update (laden, Neustart offline, manipulierte Datei abgelehnt), legt per Hand gestartet einen Release-Entwurf an.
 - Windows-Build lokal geprüft (kompiliert, Installer 672 KB). Mac-Build nur über den Workflow bzw. auf Finns Mac.
 
+### 2026-12-04 – Mix-Vorschau („🎧 Als Mix anhören“)
+- Neue Datei `app/mixplay.js`: spielt das ganze Set als durchgehenden Mix (Web Audio). Übergänge nach `mixTip()`: B startet tempo-angepasst, Lautstärke rein, Bass-Swap in der Mitte, A raus; danach pitcht B über 16 Takte aufs Originaltempo zurück. Jeder Track läuft mind. 16 Takte allein.
+- Modus über den Player-Knopf: „Ganzer Song“ (Übergang am Outro) oder „Vorschau“ (ca. 45 s pro Track). Player-Knöpfe (Pause/Weiter/Schließen, Leertaste) steuern den Mix. Tracks ohne Datei werden übersprungen.
+- Getestet mit künstlichen WAV-Dateien in Chromium: Übergang, Bass-Swap, Rück-Pitch, keine Fehler.
+- Nebenbei: 3 fehlende englische Tipps unter dem Flow-Score ergänzt.
+
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
 - **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).

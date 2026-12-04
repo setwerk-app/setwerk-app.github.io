@@ -258,6 +258,18 @@ const D=new Map(Object.entries({
 '🎚️ A im Live-Assistenten starten':'🎚️ Start A in the live assistant','🔁 Andere Partner für A':'🔁 Other partners for A',
 'Tipp: Wähle nur Track A – dann schlägt dir Setwerk die besten Partner vor.':'Tip: Pick only track A – Setwerk will suggest the best partners.',
 'Track A läuft jetzt im Live-Assistenten':'Track A is now playing in the live assistant',
+// Tipps unter dem Flow-Score
+'Tausche Tracks mit rot markiertem Key-Clash über ⇄ gegen eine der Alternativen.':'Swap tracks with a red key clash for one of the alternatives via ⇄.',
+'Große BPM-Sprünge glätten – oder Start-BPM setzen und Quelle auf ein Genre eingrenzen.':'Smooth out big BPM jumps – or set a start BPM and narrow the source to one genre.',
+'Die Energie folgt der Kurve nicht ganz – andere Energiekurve wählen oder die Energie-Werte in der Bibliothek prüfen.':'The energy doesn’t quite follow the curve – pick another energy curve or check the energy values in your library.',
+// Mix-Vorschau
+'🎧 Als Mix anhören: das ganze Set am Stück – mit Übergängen und Bass-Swap wie im Mix-Coach':'🎧 Listen as a mix: the whole set in one go – with transitions and bass swaps like in the mix coach',
+'🔄 Mac & Windows aktualisieren sich jetzt automatisch, sobald du online bist':'🔄 Mac & Windows now update automatically whenever you’re online',
+'🎧 Als Mix anhören':'🎧 Listen as a mix','Das ganze Set als durchgehenden Mix anhören – mit Übergängen wie im Mix-Coach':'Listen to the whole set as a continuous mix – with transitions like in the mix coach',
+'Mix-Vorschau':'Mix preview','Bass getauscht':'Bass swapped','Bass-Swap kommt':'Bass swap coming','nächster Übergang in {n}:{n}':'next transition in {n}:{n}',
+'{n} Takte':'{n} bars','🎧 Mix-Vorschau zu Ende':'🎧 Mix preview finished','Modus gilt ab der nächsten Mix-Vorschau':'Mode applies from the next mix preview',
+'🎧 Mix-Vorschau: {n} Tracks':'🎧 Mix preview: {n} tracks','ca. {n} min':'approx. {n} min','{n} ohne Datei übersprungen':'{n} without a file skipped',
+'Übergang':'Transition',
 // Auto-Update
 'Update bereit':'Update ready','Neue Version':'New version','Neue Version ist geladen – klicken zum Neuladen. Deine Daten bleiben erhalten.':'New version downloaded – click to reload. Your data stays.',
 'Neue Setwerk-Version zum Herunterladen':'New Setwerk version to download','Update geladen – oben auf „Update bereit“ klicken':'Update downloaded – click “Update ready” at the top',

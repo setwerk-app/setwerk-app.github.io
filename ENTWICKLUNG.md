@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v10`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v11`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -60,6 +60,11 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `app/sw.js`: Leitet GitHub die alte Adresse um, liefert der Service Worker dort weiter die gespeicherte App aus (sonst wären die Daten unerreichbar). Wirkt nur bei Geräten, die vor dem Umschalten einmal die neue Version geladen haben → **nach dem Merge ein paar Tage warten, dann umschalten**.
 - Getestet mit lokalem HTTPS-Nachbau beider Adressen (Chromium, Host-Mapping, Umleitung per Schalter): alle drei Wege (mitnehmen, holen, nichts da) + DE/EN + Handy, keine Konsolenfehler; Regressionstest (Set, 4 Exporte, Live, Übergangs-Check) unverändert.
 - Tipp für Tests: Playwright mit `--host-resolver-rules` braucht `env -u HTTPS_PROXY …`, sonst geht der Browser über den Proxy ins echte Netz.
+
+### 2026-12-11 – Links auf setwerk-app.de (Branch `claude/2026-12-11-links-setwerk-app-de`)
+- Domain ist live (CNAME von Finn gesetzt, alte Adresse leitet um). Umgestellt: Website DE/EN (og:image, hreflang), `SITE_URL` in `app/extra.js`, Mac-Download-Link in `app/index.html`, README, Anleitung (HTML), `download/`, Admin-Seite + Mac-Admin-App, Windows-Installer (Link auf der Fertig-Seite, „Info“-Adresse).
+- Bewusst **nicht** umgestellt: Auto-Update-Feed der Mac-/Windows-App (`defaultFeed`/`DefaultFeed`, bleibt `setwerk-app.github.io` – funktioniert über die Umleitung und auch dann noch, falls die Domain einmal ausläuft), Umzugs-Code (`umzug.js`, `sw.js`), GitHub-Repo-/API-Adressen, Ordnerbaum in der Anleitung.
+- Offen: `docs/Setwerk-Anleitung.pdf` ist noch Stand 1.4.1 mit alter Adresse – beim nächsten Anleitungs-Update neu erzeugen. Supabase: `https://setwerk-app.de/**` als Redirect-URL (Finn).
 
 ## Übergabe für die nächste Sitzung (Stand 2026-12-04)
 - **PR #3** (1.6.0: Auto-Update Mac/Windows, Mix-Vorschau, Update-Symbol, Build-Workflow) – alle Checks grün, wartet auf Finns Merge. Danach: Actions → „Mac & Windows bauen“ → Run workflow mit Haken „Release-Entwurf“ → Entwurf prüfen → Publish.

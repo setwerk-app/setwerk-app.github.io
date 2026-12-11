@@ -35,7 +35,7 @@ th{background:#f6f7f9;font-weight:700}
   <img src="../icons/icon-512.png" style="width:34mm;height:34mm;border-radius:8mm">
   <h1>Setwerk<br><span class="g">Anleitung &amp; Technik</span></h1>
   <p>Teil A: So benutzt du die App – Schritt für Schritt.<br>Teil B: So ist Setwerk gebaut – Architektur, Algorithmen, Dateiformate, Apps, Konto, Veröffentlichung.</p>
-  <p style="margin-top:14mm;font-size:10pt;color:#7d8799">Version 1.4.1 · Stand 29. November 2026 · setwerk-app.github.io<br>Finn Kühn</p>
+  <p style="margin-top:14mm;font-size:10pt;color:#7d8799">Version 1.4.1 · Stand 29. November 2026 · setwerk-app.de<br>Finn Kühn</p>
 </section>
 
 <h1 class="part">Inhalt</h1>
@@ -69,8 +69,8 @@ th{background:#f6f7f9;font-weight:700}
 <tr><th style="width:24%">Gerät</th><th>So geht’s</th></tr>
 <tr><td><b>Mac</b> (macOS 13+, Apple Silicon &amp; Intel)</td><td><code>Setwerk-macOS.pkg</code> von der Website laden → Rechtsklick → <i>Öffnen</i> (die App ist nicht von Apple signiert, deshalb fragt macOS einmal nach) → Installer durchklicken. Alternativ die <code>.dmg</code> öffnen und Setwerk in „Programme“ ziehen. Falls macOS blockiert: <i>Systemeinstellungen → Datenschutz &amp; Sicherheit → Trotzdem öffnen</i>.</td></tr>
 <tr><td><b>Windows</b> 10/11</td><td><code>Setwerk-Windows-Setup.exe</code> laden und starten. Bei „Der Computer wurde durch Windows geschützt“ auf <i>Weitere Informationen → Trotzdem ausführen</i>. Installation ohne Admin-Rechte nach <code>%LOCALAPPDATA%\Programs\Setwerk</code>. Deinstallieren über die Windows-Einstellungen.</td></tr>
-<tr><td><b>iPhone / iPad</b></td><td>In Safari <code>setwerk-app.github.io/app/</code> öffnen → Teilen → <i>Zum Home-Bildschirm</i>. Läuft dann wie eine App, auch offline.</td></tr>
-<tr><td><b>Browser</b></td><td>Einfach <code>setwerk-app.github.io/app/</code> öffnen. In Chrome/Edge kann man sie oben rechts als App installieren.</td></tr>
+<tr><td><b>iPhone / iPad</b></td><td>In Safari <code>setwerk-app.de/app/</code> öffnen → Teilen → <i>Zum Home-Bildschirm</i>. Läuft dann wie eine App, auch offline.</td></tr>
+<tr><td><b>Browser</b></td><td>Einfach <code>setwerk-app.de/app/</code> öffnen. In Chrome/Edge kann man sie oben rechts als App installieren.</td></tr>
 </table>
 <div class="box blue">Die Apps prüfen beim Start, ob es eine neue Version gibt, und zeigen dann einen Hinweis. Nach einem Update erscheint einmal „Neu in Setwerk …“.</div>
 
@@ -413,5 +413,5 @@ gh workflow run windows-test.yml -f tag=v1.4.1</pre>
 <tr><td>neue Datei in der App</td><td>einbinden in app/index.html, in <code>SHELL</code> (sw.js) und in <code>build.sh</code>/<code>build-win.sh</code> kopieren</td></tr>
 <tr><td>mehr Daten synchronisieren</td><td><code>syncPayload()</code> und <code>applyPayload()</code> in account.js (+ Datenschutzerklärung!)</td></tr>
 <tr><td>eine neue Version</td><td>Ablauf aus B18</td></tr></table>
-<p class="muted" style="margin-top:8mm">Setwerk · setwerk-app.github.io · Impressum und Datenschutz auf der Website.</p>
+<p class="muted" style="margin-top:8mm">Setwerk · setwerk-app.de · Impressum und Datenschutz auf der Website.</p>
 </body></html>

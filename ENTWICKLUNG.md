@@ -61,6 +61,11 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Getestet mit lokalem HTTPS-Nachbau beider Adressen (Chromium, Host-Mapping, Umleitung per Schalter): alle drei Wege (mitnehmen, holen, nichts da) + DE/EN + Handy, keine Konsolenfehler; Regressionstest (Set, 4 Exporte, Live, Übergangs-Check) unverändert.
 - Tipp für Tests: Playwright mit `--host-resolver-rules` braucht `env -u HTTPS_PROXY …`, sonst geht der Browser über den Proxy ins echte Netz.
 
+### 2026-12-11 – Fünf neue Reels für Instagram/TikTok (Branch `claude/2026-12-11-insta-reels`)
+- `marketing/reels/`: 1 Übergangs-Check, 2 Als Mix anhören, 3 Camelot in 15 Sekunden (Tipp), 4 Bass-Swap in 3 Schritten (Tipp), 5 Kostenlos & privat. Szenen als HTML mit `render(t)` (wie `marketing/video.html`), gemeinsame Optik in `common.css`/`common.js`, Abschluss-Szene mit setwerk-app.de.
+- `marketing/reels/render.js`: rendert alle (oder einzelne) Reels per Playwright + ffmpeg zu MP4 1080×1920, 30 fps; `--preview 1,5,9` für Standbilder. Videos landen in `marketing/reels/video/` (nicht im Git).
+- Captions + Hashtags + Reihenfolge in `marketing/TEXTE.md`; Links dort auf setwerk-app.de umgestellt.
+
 ## Übergabe für die nächste Sitzung (Stand 2026-12-04)
 - **PR #3** (1.6.0: Auto-Update Mac/Windows, Mix-Vorschau, Update-Symbol, Build-Workflow) – alle Checks grün, wartet auf Finns Merge. Danach: Actions → „Mac & Windows bauen“ → Run workflow mit Haken „Release-Entwurf“ → Entwurf prüfen → Publish.
 - **PR „Daten sichern“** baut auf PR #3 auf → erst PR #3 mergen.

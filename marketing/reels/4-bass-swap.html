@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 4 – Bass-Swap in 3 Schritten</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.mixer{position:absolute;left:60px;right:60px;top:110px;height:330px;padding:16px 22px;display:flex;justify-content:space-around}
+.ch{display:flex;flex-direction:column;align-items:center;gap:10px;width:150px}
+.ch .nm{font-weight:900;font-size:18px;letter-spacing:.1em}
+.knob{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a4256,#1a1e28);border:2px solid #2a3040;position:relative}
+.knob i{position:absolute;left:50%;top:6px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:#ffb238;transform-origin:2px 29px}
+.kl{font-size:13px;font-weight:800;color:#9aa2b5}.kv{font-size:14px;font-weight:850}
+.fader{width:16px;height:150px;border-radius:8px;background:#0d0f14;border:1px solid #2a3040;position:relative}
+.fader b{position:absolute;left:-14px;width:44px;height:22px;border-radius:6px;background:linear-gradient(#e8ebf2,#9aa2b5);box-shadow:0 4px 10px #000a}
+.tl{position:absolute;left:28px;right:28px;top:470px;height:30px}
+.tl .bar{position:absolute;left:0;right:0;top:10px;height:10px;border-radius:5px;background:#ffffff14;overflow:hidden}.tl .bar i{display:block;height:100%;background:linear-gradient(90deg,#4ea9ec,#ffb238,#ff5c39)}
+.tl .mk{position:absolute;top:-18px;font-size:13px;font-weight:800;color:#9aa2b5;transform:translateX(-50%)}
+.tl .tk{position:absolute;right:0;top:32px;font-weight:900;font-size:22px}
+.steps{position:absolute;left:28px;right:28px;top:540px}
+.st{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:16px;border:1px solid #2a3040;background:#151922;margin-bottom:10px;opacity:.35}
+.st .n{flex:none;width:34px;height:34px;border-radius:50%;background:#2a3040;display:flex;align-items:center;justify-content:center;font-weight:900}
+.st b{font-size:19px}.st div div{font-size:15px;color:#9aa2b5;margin-top:3px}
+.st.on{opacity:1;border-color:#ffb238;background:#231d15}.st.on .n{background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05}
+</style></head><body><div id="s">
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:54px" id="h1a">Dein Übergang<br>klingt matschig?</h1>
+    <h1 style="font-size:54px;margin-top:6px" id="h1b"><span class="g">Zwei Bässe</span> 😵‍💫</h1>
+    <div class="sub" style="font-size:21px;margin-top:18px" id="h1c">So geht der Bass-Swap richtig – in 3 Schritten:</div>
+  </div>
+  <div class="l" id="L2">
+    <div class="card mixer" id="mx">
+      <div class="ch"><span class="nm" style="color:#4ea9ec">DECK A</span><span class="kl">LOW</span><div class="knob"><i id="kA"></i></div><span class="kv" id="vA">0 dB</span><div class="fader"><b id="fA"></b></div></div>
+      <div class="ch"><span class="nm" style="color:#ffb238">DECK B</span><span class="kl">LOW</span><div class="knob"><i id="kB"></i></div><span class="kv" id="vB">0 dB</span><div class="fader"><b id="fB"></b></div></div>
+    </div>
+    <div class="tl" id="tl"><div class="mk" style="left:0">1</div><div class="mk" style="left:50%">17</div><div class="mk" style="left:100%">32</div><div class="bar"><i id="tb"></i></div><div class="tk" id="tk">Takt 1</div></div>
+    <div class="steps">
+      <div class="st" id="st0"><span class="n">1</span><div><b>Takt 1: B rein – ohne Bass</b><div>Low-EQ von B ganz zu, Fader langsam hoch.</div></div></div>
+      <div class="st" id="st1"><span class="n">2</span><div><b>Takt 17: Bass-Swap</b><div>Auf der Eins: Bass von A raus, Bass von B rein.</div></div></div>
+      <div class="st" id="st2"><span class="n">3</span><div><b>Takt 25–32: A raus</b><div>Fader von A runter – fertig.</div></div></div>
+    </div>
+  </div>
+  <div class="l" id="L3" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:48px" id="l3a">❌ Nie zwei Bässe<br>gleichzeitig.</h1>
+    <h1 style="font-size:40px;margin-top:20px" id="l3b"><span class="g">Setwerk sagt dir bei jedem Übergang, wann der Swap kommt.</span></h1>
+    <div class="sub" style="font-size:19px;margin-top:16px" id="l3c">Mit Startpunkt, Pitch und Takt – im Mix-Coach.</div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=18;
+const knob=(id,v,db)=>{$(id).style.transform=`rotate(${-135+135*v}deg)`;$(db).textContent=v>.98?'0 dB':v<.02?'−∞':'−'+Math.round((1-v)*26)+' dB';$(db).style.color=v<.02?'#ff5470':'#3ddc97'};
+const fader=(id,v)=>{$(id).style.top=(128-128*v)+'px'};
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){appear('h1a',0,lt);appear('h1b',.4,lt);appear('h1c',.9,lt)}
+  lt=scene('L2',3,13.4,t);
+  if(lt>=0){
+    appear('mx',0,lt);appear('tl',.3,lt,10);
+    const p=clamp((lt-1.2)/8.4),takt=1+Math.floor(p*31.999);
+    $('tb').style.width=p*100+'%';$('tk').textContent='Takt '+takt;
+    const swap=clamp((p-.5)/.008);              // Swap genau auf Takt 17
+    knob('kA',1-swap,'vA');knob('kB',swap,'vB');
+    fader('fA',1-clamp((p-.78)/.22));fader('fB',clamp(p/.33));
+    const cur=p<.5?0:p<.78?1:2;
+    for(let i=0;i<3;i++){const el=$('st'+i),on=lt>1.2&&i===cur;el.classList.toggle('on',on);const e=slide(el,.4+i*.12,lt,-40);el.style.opacity=e*(on?1:.4)}
+  }
+  lt=scene('L3',13.4,15.4,t);
+  if(lt>=0){pop('l3a',0,lt);appear('l3b',.4,lt);appear('l3c',.8,lt)}
+  renderCta(t,15.4,TOTAL,'Mix-Coach für jeden Übergang: wann B startet, wie weit pitchen, wann der Bass-Swap kommt.');
+}
+</script></body></html>

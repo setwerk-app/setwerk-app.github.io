@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 5 – Kostenlos & privat</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.it{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:880;letter-spacing:-.03em;padding:12px 18px;border-radius:18px;background:#151922;border:1px solid #2a3040;margin-bottom:12px;width:fit-content}
+.it i{font-style:normal;flex:none}
+.phone{position:absolute;border-radius:34px;overflow:hidden;border:7px solid #1c212d;box-shadow:0 30px 80px #000e;background:#0d0f14}.phone img{display:block;width:100%}
+</style></head><body><div id="s">
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:52px" id="h1a">Die DJ-App,</h1>
+    <h1 style="font-size:52px" id="h1b"><span class="g">die nichts von dir will.</span></h1>
+  </div>
+  <div class="l" id="L2">
+    <div id="list" style="position:absolute;left:28px;right:28px;top:110px"></div>
+  </div>
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;right:28px;top:100px"><h1 style="font-size:46px" id="l3a">Auf allem,<br><span class="g">was du hast.</span></h1>
+      <div id="l3c" style="margin-top:16px;margin-left:-5px"><span class="chip">🍎 Mac</span><span class="chip">🪟 Windows</span><span class="chip">🌐 Web</span><span class="chip">📱 iPhone</span></div></div>
+    <div class="phone" id="ph" style="left:150px;top:350px;width:240px"><img src="../../assets/screens/mobile-home.jpg"></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=16;
+const ITEMS=[['❌','Kein Abo'],['❌','Kein Tracking'],['❌','Keine Werbung'],['✅','Musik bleibt auf deinem Gerät'],['✅','Läuft auch offline'],['✅','Serato · Rekordbox · Traktor'],['✅','100 % kostenlos']];
+$('list').innerHTML=ITEMS.map((x,i)=>`<div class="it" id="i${i}"><i>${x[0]}</i><span>${x[1]}</span></div>`).join('');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,2.4,t);
+  if(lt>=0){appear('h1a',0,lt);appear('h1b',.35,lt)}
+  lt=scene('L2',2.4,9.6,t);
+  if(lt>=0)ITEMS.forEach((_,i)=>{const e=pop('i'+i,.15+i*.9,lt,.4);$('i'+i).style.transformOrigin='left center';
+    $('i'+i).style.borderColor=lt>=.15+i*.9&&lt<1.05+i*.9?(i<3?'#ff5470':'#3ddc97'):''});
+  lt=scene('L3',9.6,12.6,t);
+  if(lt>=0){appear('l3a',0,lt);$('l3c').querySelectorAll('.chip').forEach((c,i)=>pop(c,.3+i*.15,lt));
+    const e=ease((lt-.5)/.7);$('ph').style.transform=`translateY(${(1-e)*320}px) rotate(${4-4*e+2}deg)`}
+  renderCta(t,12.6,TOTAL,'Sets planen nach echter Mix-Theorie. Kostenlos. Ohne Anmeldung für den Set-Builder.');
+}
+</script></body></html>

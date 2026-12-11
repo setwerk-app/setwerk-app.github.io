@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 1 – Passen diese zwei Tracks?</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.tr{position:absolute;left:28px;right:28px;padding:16px 18px}
+.tr .lab{font-size:12px;letter-spacing:.12em;color:#9aa2b5;font-weight:700}
+.tr .ti{font-size:24px;font-weight:850;letter-spacing:-.02em;margin-top:4px}
+.tr .meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:800;font-size:18px}
+.score{position:absolute;width:150px;height:150px;border-radius:28px;border:4px solid #3ddc97;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0f14}
+.score b{font-size:64px;font-weight:900;line-height:1}.score span{font-weight:800;font-size:20px;color:#9aa2b5;margin-top:4px}
+.verd{position:absolute;font-size:22px;font-weight:850;letter-spacing:-.02em;line-height:1.2}
+.pills{position:absolute;display:flex;flex-wrap:wrap;gap:8px}
+.arrow{position:absolute;left:50%;font-size:30px;transform:translateX(-50%);color:#9aa2b5}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:60px" id="h1a">Passen diese<br>zwei Tracks</h1>
+    <h1 style="font-size:60px" id="h1b"><span class="g">zusammen?</span> 🤔</h1>
+    <div class="sub" style="font-size:20px;margin-top:18px" id="h1c">Setwerk sagt es dir in einer Sekunde.</div>
+  </div>
+  <!-- 2 Gutes Paar -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Übergangs-Check</span></div>
+    <div class="card tr" id="a2" style="top:150px;border-color:#ff5c3988"><div class="lab">TRACK A · LÄUFT</div><div class="ti">Lost Pulse (Extended Mix)</div><div class="sub" style="font-size:15px">Rhodo · Afro House</div><div class="meta">121 BPM <script>document.write(keyHtml('8A'))</script></div></div>
+    <div class="arrow" style="top:300px" id="ar2">↓</div>
+    <div class="card tr" id="b2" style="top:340px;border-color:#ff5c3988"><div class="lab">TRACK B · KOMMT</div><div class="ti">Golden Tides (Original Mix)</div><div class="sub" style="font-size:15px">Velven · Afro House</div><div class="meta">122 BPM <script>document.write(keyHtml('8A'))</script></div></div>
+    <div class="score" id="sc2" style="left:28px;top:540px"><b class="good" id="n2">0</b><span id="g2">A+</span></div>
+    <div class="verd" id="v2" style="left:196px;top:552px;right:28px">✅ Passt hervor&shy;ragend –<br>du kannst lange überblenden.</div>
+    <div class="pills" id="p2" style="left:28px;right:28px;top:712px"><span class="pill">🔑 8A → 8A · Perfekt</span><span class="pill">⏱ BPM +0,8 %</span><span class="pill">⚡ Energie 5→6</span></div>
+  </div>
+  <!-- 3 Schwieriges Paar + Brücke -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Und wenn nicht?</span></div>
+    <div class="card tr" id="a3" style="top:150px"><div class="lab">TRACK A</div><div class="ti">Crystal Motion (Remix)</div><div class="meta">112 BPM <script>document.write(keyHtml('11A'))</script></div></div>
+    <div class="card tr" id="br3" style="top:296px;border:2px solid #ffb238;background:#1d1a14"><div class="lab" style="color:#ffb238">🌉 BRÜCKEN-TRACK</div><div class="ti">Neon Machine (Dub)</div><div class="meta">120 BPM <script>document.write(keyHtml('11A'))</script><span class="sub" style="font-size:15px">passt zu A und B</span></div></div>
+    <div class="card tr" id="b3" style="top:296px"><div class="lab">TRACK B</div><div class="ti">Neon Ritual (Original Mix)</div><div class="meta">120 BPM <script>document.write(keyHtml('3A'))</script></div></div>
+    <div class="score" id="sc3" style="left:28px;top:470px;border-color:#ff5470"><b class="bad" id="n3">0</b><span>D</span></div>
+    <div class="verd" id="v3" style="left:196px;top:478px;right:28px">⚠️ Key-Clash +<br>7 % Tempo-Sprung</div>
+    <div class="pills" id="p3" style="left:196px;right:28px;top:560px"><span class="pill" style="border-color:#ff5470">🔑 11A → 3A</span><span class="pill" style="border-color:#ff5470">⏱ +7,1 %</span></div>
+    <div class="verd" id="fix3" style="left:28px;right:28px;top:470px;font-size:30px"><span class="g">Setwerk findet den Track,<br>der dazwischen passt.</span></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=16;
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,2.8,t);
+  if(lt>=0){appear('h1a',0,lt);appear('h1b',.35,lt);appear('h1c',.8,lt)}
+  lt=scene('L2',2.8,7.6,t);
+  if(lt>=0){slide('a2',0,lt,-80);appear('ar2',.3,lt,10);slide('b2',.35,lt,80);
+    pop('sc2',.8,lt);$('n2').textContent=Math.max(0,count(lt,.8,1.1,100));
+    appear('v2',1.6,lt);$('p2').querySelectorAll('.pill').forEach((p,i)=>pop(p,2.1+i*.18,lt))}
+  lt=scene('L3',7.6,12.6,t);
+  if(lt>=0){slide('a3',0,lt,-80);
+    // B rutscht nach unten, sobald die Brücke kommt
+    const m=inout((lt-2.6)/.6);slide('b3',.3,lt,80);$('b3').style.top=(296+m*146)+'px';
+    pop('sc3',.7,lt);$('n3').textContent=Math.max(0,count(lt,.7,.8,45));appear('v3',1.2,lt);$('p3').querySelectorAll('.pill').forEach((p,i)=>pop(p,1.5+i*.15,lt));
+    // Ergebnis verschwindet, Brücke + Satz kommen
+    const out=1-clamp((lt-2.4)/.3);['sc3','v3','p3'].forEach(id=>{if(lt>2.4)$(id).style.opacity=out});
+    const e=ease((lt-3)/.5);$('br3').style.opacity=e;$('br3').style.transform=`scale(${.85+.15*back((lt-3)/.5)})`;
+    $('fix3').style.top='620px';appear('fix3',3.5,lt)}
+  renderCta(t,12.6,TOTAL,'Übergangs-Check, Mix-Tipp & Brücken-Tracks – für deine eigene Bibliothek.');
+}
+</script></body></html>

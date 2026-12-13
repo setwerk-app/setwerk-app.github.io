@@ -15,6 +15,36 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Setwerk Pro
+'✨ Setwerk Pro':'✨ Setwerk Pro','🩺 Set-Doktor':'🩺 Set Doctor','🎛️ Booth-Modus':'🎛️ Booth mode','📸 Set-Story':'📸 Set story',
+'Set-Doktor':'Set Doctor','Booth-Modus':'Booth mode','Set-Story':'Set story',
+'Kostenlos mit Konto – Anmeldung per Code aus der E-Mail, kein Passwort.':'Free with an account – sign in with a code from your email, no password.',
+'Freigeschaltet mit deinem Konto. Alles läuft lokal auf deinem Gerät.':'Unlocked with your account. Everything runs locally on your device.',
+'Optimiert dein Set mit einem Klick: bessere Reihenfolge, schwache Übergänge ersetzt, Flow-Score rauf.':'Optimises your set in one click: better order, weak transitions replaced, flow score up.',
+'Die Großansicht fürs DJ-Pult: was läuft, was kommt, wie du mixt – gut lesbar im dunklen Club.':'The big view for the DJ booth: what is playing, what comes next, how to mix – easy to read in a dark club.',
+'Dein Set als Bild für Instagram & Co.: Energiekurve, Trackliste, Flow-Score.':'Your set as an image for Instagram & co.: energy curve, tracklist, flow score.',
+'ist Teil von Setwerk Pro':'is part of Setwerk Pro',
+'✓ Kostenlos – du brauchst nur ein Konto':'✓ Free – all you need is an account',
+'✓ Anmeldung per Code aus der E-Mail, kein Passwort':'✓ Sign in with a code from your email, no password',
+'✓ Deine Bibliothek und Musik bleiben auf deinem Gerät':'✓ Your library and music stay on your device',
+'👤 Kostenlos anmelden':'👤 Sign in for free','Später':'Later',
+'Setwerk sucht die beste Reihenfolge für dein Set und ersetzt schwache Übergänge durch passendere Tracks aus deiner Quelle. Die Energiekurve bleibt, Kapitel bleiben getrennt.':'Setwerk finds the best order for your set and replaces weak transitions with better-fitting tracks from your source. The energy curve stays, chapters stay separate.',
+'Reihenfolge optimieren':'Optimise order','Schwache Übergänge durch bessere Tracks ersetzen':'Replace weak transitions with better tracks','Ersten und letzten Track behalten':'Keep first and last track',
+'🩺 Set untersuchen':'🩺 Examine set','🩺 Nochmal untersuchen':'🩺 Examine again','✅ Übernehmen':'✅ Apply','⏳ Untersuche …':'⏳ Examining …',
+'✅ Dein Set ist schon top – der Set-Doktor hat nichts Besseres gefunden.':'✅ Your set is already great – the Set Doctor found nothing better.',
+'{n} Tracks umgestellt':'{n} tracks reordered','{n} Tracks ersetzt':'{n} tracks replaced','Tracks umgestellt':'tracks reordered','Tracks ersetzt':'tracks replaced',
+'🔑 Key-Clashes: {n} →':'🔑 Key clashes: {n} →','⏱ Große Tempo-Sprünge: {n} →':'⏱ Big tempo jumps: {n} →',
+'🩺 Set-Doktor: Flow-Score {n} → {n} · mit ↶ Rückgängig zurück':'🩺 Set Doctor: flow score {n} → {n} · ↶ Undo reverts it',
+'LÄUFT GERADE':'NOW PLAYING','ALS NÄCHSTES':'UP NEXT','DANACH':'AFTER THAT','Nächster Track ▶':'Next track ▶','◀ Zurück':'◀ Back',
+'🏁 Letzter Track – gleich ist Schluss.':'🏁 Last track – almost done.','Set-Uhr starten':'Start set clock','Booth-Modus beenden':'Exit booth mode',
+'{n} Takte':'{n} bars','überblenden · Bass-Swap nach {n} Takten':'blend · bass swap after {n} bars',
+'Gleiches Tempo – nur Beats übereinanderlegen':'Same tempo – just line up the beats',
+'Leertaste / → = nächster Track · ← = zurück · Esc = beenden · Bildschirm bleibt an':'Space / → = next track · ← = back · Esc = exit · screen stays on',
+'Dein Set als Bild im Story-Format (1080×1920) – für Instagram, TikTok oder WhatsApp. Wird auf deinem Gerät erzeugt.':'Your set as an image in story format (1080×1920) – for Instagram, TikTok or WhatsApp. Created on your device.',
+'Trackliste zeigen':'Show tracklist','Aus, wenn du deine Track-IDs nicht verraten willst.':'Turn off if you do not want to give away your track IDs.',
+'DJ-Name, Event und Akzentfarbe kommen aus „Branding für PDF“ unter dem Set.':'DJ name, event and accent colour come from “Branding for PDF” below the set.',
+'⬇ Bild speichern':'⬇ Save image','📤 Teilen':'📤 Share','📸 Set-Story gespeichert':'📸 Set story saved','Vorschau der Set-Story':'Set story preview',
+'MEIN SET':'MY SET','Mein Set':'My set','ENERGIEKURVE':'ENERGY CURVE','TRACKLISTE':'TRACKLIST','weitere Tracks':'more tracks','Geplant mit Setwerk':'Planned with Setwerk',
 // Kopf & Navigation
 'Setwerk – DJ-Set-Planer':'Setwerk – DJ set planner',
 'Sets, in denen jeder Übergang sitzt.':'Sets where every transition lands.',
@@ -301,6 +331,9 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^🔒 (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'🔒 '+x}],
+ [/^Track (\d+)\/(\d+) · noch ca\. (.+)$/,m=>`Track ${m[1]}/${m[2]} · approx. ${m[3]} left`],
+ [/^(.+) ist Teil von Setwerk Pro$/,m=>`${T(m[1])} is part of Setwerk Pro`],
  [/^· (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'· '+x}],
  [/^(\d+[AB]→\d+[AB]) (.+)$/,m=>{const x=T(m[2]);return x===m[2]?null:`${m[1]} ${x}`}],
  [/^Kapitel (\d+): (.+)$/,m=>`Chapter ${m[1]}: ${T(m[2])}`],

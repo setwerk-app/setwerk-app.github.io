@@ -1018,7 +1018,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone;
 let deferredInstall=null;const ib=$('#installBtn');
 const isMac=/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints<2;
-const MAC_DL='<br><br>Oder lade die <b>native Mac-App</b>: <a href="https://setwerk-app.github.io/#pkg" target="_blank" style="color:var(--accent2)">Download & Anleitung</a>';
+const MAC_DL='<br><br>Oder lade die <b>native Mac-App</b>: <a href="https://setwerk-app.de/#pkg" target="_blank" style="color:var(--accent2)">Download & Anleitung</a>';
 
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;ib.hidden=false});
 addEventListener('appinstalled',()=>{ib.hidden=true;deferredInstall=null;toast('Setwerk ist installiert 🎉')});

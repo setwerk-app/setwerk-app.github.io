@@ -474,7 +474,7 @@ $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.bran
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
 const APP_VERSION='1.6.0';
-const SITE_URL='https://setwerk-app.github.io/';
+const SITE_URL='https://setwerk-app.de/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
   '1.6.0':['🔀 Übergangs-Check im Live-Tab: zwei beliebige Tracks prüfen – mit Bewertung, Mix-Tipp und Hörprobe','🌉 Brücken-Tracks: Setwerk findet Tracks, die zwischen zwei schwer mixbaren Tracks vermitteln','🎧 Als Mix anhören: das ganze Set am Stück – mit Übergängen und Bass-Swap wie im Mix-Coach','🔄 Mac & Windows aktualisieren sich jetzt automatisch, sobald du online bist','💾 Daten sichern & wiederherstellen: Bibliothek, Sets und Gigs als Datei (Bibliothek → Daten sichern)','♿ Bessere Bedienung mit Tastatur und Screenreader'],

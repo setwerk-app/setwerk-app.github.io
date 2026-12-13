@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 7 – Großer Tempo-Sprung: so kommst du rüber</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.bpm{position:absolute;top:0;width:200px;padding:16px;text-align:center}
+.bpm .lab{font-size:13px;letter-spacing:.12em;color:#9aa2b5;font-weight:800}
+.bpm b{display:block;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.bpm span{font-weight:800;color:#9aa2b5}
+.gauge{position:absolute;left:28px;right:28px;top:330px;height:230px;padding:22px 22px}
+.gbar{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#3ddc97 0 30%,#ffb238 30% 60%,#ff5470 60% 100%);margin-top:52px}
+.gbar .tk{position:absolute;top:30px;white-space:nowrap;font-size:14px;font-weight:800;color:#9aa2b5;transform:translateX(-50%)}
+.needle{position:absolute;top:-46px;white-space:nowrap;transform:translateX(-50%);text-align:center}
+.needle b{display:inline-block;background:#e8ebf2;color:#10131a;font-weight:900;font-size:20px;border-radius:10px;padding:4px 10px}
+.needle i{display:block;width:4px;height:22px;background:#e8ebf2;margin:2px auto 0;border-radius:2px}
+.zl{display:flex;justify-content:space-between;margin-top:46px;font-size:16px;font-weight:800}
+.zl div{width:32%}
+.way{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid #2a3040;background:#151922;margin-bottom:12px}
+.way .n{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.way b{font-size:22px}.way div div{font-size:17px;color:#9aa2b5;margin-top:4px;line-height:1.3}
+.tip{position:absolute;left:28px;right:28px;top:300px;padding:20px 22px}
+.tip .lab{font-size:13px;letter-spacing:.12em;color:#ffb238;font-weight:850}
+.tip p{margin:10px 0 0;font-size:21px;line-height:1.38;color:#d5dae5}
+.tip p b{color:#fff}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:96px" id="h1a"><span class="g">124 → 136</span></h1>
+    <h1 style="font-size:52px;margin-top:10px" id="h1b">Wie kommst du da<br>sauber rüber? 🤔</h1>
+    <div class="sub" style="font-size:21px;margin-top:18px" id="h1c">Die Faustregel für Tempo-Sprünge:</div>
+  </div>
+  <!-- 2 Faustregel -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Faustregel</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:146px;height:160px" id="decks">
+      <div class="card bpm" style="left:0"><div class="lab">TRACK A</div><b id="bA">124</b><span>BPM</span></div>
+      <div style="position:absolute;left:50%;top:60px;transform:translateX(-50%);font-size:34px;color:#9aa2b5">→</div>
+      <div class="card bpm" style="right:0"><div class="lab">TRACK B</div><b id="bB">126</b><span>BPM</span></div>
+    </div>
+    <div class="card gauge" id="gg">
+      <div style="font-size:15px;font-weight:800;color:#9aa2b5;letter-spacing:.1em">TEMPO-UNTERSCHIED</div>
+      <div class="gbar"><div class="needle" id="nd"><b id="ndv">1,6 %</b><i></i></div>
+        <span class="tk" style="left:0">0</span><span class="tk" style="left:30%">3 %</span><span class="tk" style="left:60%">6 %</span><span class="tk" style="left:96%">10 %</span></div>
+      <div class="zl"><div class="good">Einfach<br>pitchen</div><div class="mid">Geht – aber<br>man hört's</div><div class="bad">Zu viel für<br>einen Übergang</div></div>
+    </div>
+    <div style="position:absolute;left:28px;right:28px;top:590px;font-size:26px;font-weight:850;letter-spacing:-.02em;line-height:1.25" id="v2"></div>
+  </div>
+  <!-- 3 Drei Wege -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;right:28px;top:96px"><span class="tag">Über 6 %? Drei Wege</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:150px">
+      <div class="way" id="w0"><span class="n">1</span><div><b>Schrittweise</b><div>Track A über ein paar Takte langsam hochpitchen – keiner merkt's.</div></div></div>
+      <div class="way" id="w1"><span class="n">2</span><div><b>Echo-Out</b><div>A mit Echo/Delay ausklingen lassen, B frisch auf der Eins starten.</div></div></div>
+      <div class="way" id="w2"><span class="n">3</span><div><b>Halftime / Double-Time</b><div>70 und 140 BPM passen im Verhältnis 1 : 2 zusammen.</div></div></div>
+    </div>
+  </div>
+  <!-- 4 Setwerk -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:40px" id="h4"><span class="g">Setwerk rechnet das<br>für dich aus.</span></h1>
+      <div class="sub" style="font-size:18px;margin-top:10px" id="s4">Bei jedem Übergang im Mix-Tipp:</div>
+    </div>
+    <div class="card tip" id="tp"><div class="lab">🎧 MIX-TIPP · TEMPO</div>
+      <p>Track B von 136.0 auf <b>124.0 BPM</b> pitchen (<b class="bad">-8.8 %</b>). Das ist viel – lieber Track A über ein paar Takte langsam angleichen oder per <b>Echo-Out</b> wechseln.</p></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=19;
+const de=v=>v.toFixed(1).replace('.',',');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){pop('h1a',0,lt);appear('h1b',.5,lt);appear('h1c',1.1,lt)}
+  lt=scene('L2',3,9.4,t);
+  if(lt>=0){
+    appear('decks',0,lt);appear('gg',.25,lt);
+    // drei Stationen: 126 (1,6 %), 129 (4,0 %), 136 (9,7 %)
+    const st=[[126,0],[129,2],[136,4]];let b=126;
+    for(const[v,t0] of st)if(lt>=t0+.6)b=v;
+    const prevB=lt<2.6?124:lt<4.6?126:129,tr=lt<2.6?clamp((lt-.6)/.5):lt<4.6?clamp((lt-2.6)/.5):clamp((lt-4.6)/.5);
+    const target=lt<2.6?126:lt<4.6?129:136,cur=prevB+(target-prevB)*inout(tr);
+    $('bB').textContent=Math.round(cur);
+    const pct=(cur/124-1)*100;$('ndv').textContent=de(pct)+' %';$('nd').style.left=Math.min(92,pct*10)+'%';
+    $('bB').className=pct<=3?'good':pct<=6?'mid':'bad';
+    $('v2').innerHTML=pct<=3?'✅ Bis 3 %: einfach pitchen.<br><span class="sub" style="font-size:20px;font-weight:600">Fällt auf der Tanzfläche kaum auf.</span>':pct<=6?'⚠️ 3–6 %: geht,<br><span class="sub" style="font-size:20px;font-weight:600">aber Vocals klingen hörbar schneller.</span>':'❌ Fast 10 %: nicht in einem Rutsch!<br><span class="sub" style="font-size:20px;font-weight:600">Der Track klingt sonst wie auf Speed.</span>';
+    appear('v2',.6,lt);
+  }
+  lt=scene('L3',9.4,14.2,t);
+  if(lt>=0){for(let i=0;i<3;i++)slide('w'+i,.2+i*1.1,lt,-50)}
+  lt=scene('L4',14.2,16.6,t);
+  if(lt>=0){appear('h4',0,lt);appear('s4',.3,lt);appear('tp',.6,lt)}
+  renderCta(t,16.6,TOTAL,'Mix-Tipp für jeden Übergang: Pitch in Prozent, Startpunkt, Bass-Swap.');
+}
+</script></body></html>

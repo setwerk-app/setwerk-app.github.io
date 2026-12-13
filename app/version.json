@@ -1,19 +1,19 @@
 {
- "web": 10,
+ "web": 11,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 96442,
-   "sha256": "86079f367774ce85654c6adbc053f3a2039b9ffb4b0ee616b772cf0431c834ad"
+   "size": 96435,
+   "sha256": "67f09facc24305ccf8ecb62341ed9b806ae1cfc7fcbab1aa862ae4e9dc230e8b"
   },
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 59349,
-   "sha256": "bd499f047bd85db78f0ec9edddb57eae3fe1594d51bf6956c4612c884cfa4e3e"
+   "size": 59342,
+   "sha256": "db21f49e82e8defbf978967f730dccffa97816757ec22478387e64bd6c6b3a9c"
   },
   {
    "path": "account.js",

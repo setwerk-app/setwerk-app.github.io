@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="https://setwerk-app.github.io/"><img alt="Download" src="https://img.shields.io/badge/Download-macOS-ff5c39?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <a href="https://setwerk-app.github.io/app/"><img alt="Web-App" src="https://img.shields.io/badge/Web--App-öffnen-ffb238?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://setwerk-app.de/"><img alt="Download" src="https://img.shields.io/badge/Download-macOS-ff5c39?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://setwerk-app.de/app/"><img alt="Web-App" src="https://img.shields.io/badge/Web--App-öffnen-ffb238?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="https://github.com/setwerk-app/setwerk-app.github.io/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/setwerk-app/setwerk-app.github.io?style=for-the-badge&color=1c212d&label=Version"></a>
   <a href="https://github.com/setwerk-app/setwerk-app.github.io/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/setwerk-app/setwerk-app.github.io/total?style=for-the-badge&color=1c212d&label=Downloads"></a>
 </p>
 
 <h3 align="center">DJ-Sets nach echter Mix-Theorie – für Mac, Windows, Web und iPhone.</h3>
 
-<p align="center"><a href="https://setwerk-app.github.io/"><b>🌐 setwerk-app.github.io</b></a></p>
+<p align="center"><a href="https://setwerk-app.de/"><b>🌐 setwerk-app.de</b></a></p>
 
 <p align="center">
 Setwerk plant DJ-Sets aus deiner <b>Serato-, Rekordbox- oder Traktor-Bibliothek</b>: passende Tonarten, saubere Tempos und eine Energiekurve, die zum Abend passt.<br>
@@ -24,15 +24,15 @@ Mit <b>Mix-Coach</b> für jeden Übergang, <b>Live-Assistent</b> und <b>DJ-Schul
 
 ## ⬇️ Download & Installation
 
-> **Die ausführliche Anleitung mit Bildern findest du hier: [setwerk-app.github.io](https://setwerk-app.github.io/#download)**
+> **Die ausführliche Anleitung mit Bildern findest du hier: [setwerk-app.de](https://setwerk-app.de/#download)**
 
 | Gerät | Download | Kurz-Anleitung |
 |---|---|---|
 | 🍎 **Mac** (empfohlen) | [**Setwerk-macOS.pkg**](https://github.com/setwerk-app/setwerk-app.github.io/releases/latest/download/Setwerk-macOS.pkg) | Installer öffnen, durchklicken, fertig |
 | 🍎 Mac (Alternative) | [Setwerk-macOS.dmg](https://github.com/setwerk-app/setwerk-app.github.io/releases/latest/download/Setwerk-macOS.dmg) | Setwerk auf „Programme“ ziehen |
 | 🪟 **Windows 10/11** | [**Setwerk-Windows-Setup.exe**](https://github.com/setwerk-app/setwerk-app.github.io/releases/latest/download/Setwerk-Windows-Setup.exe) | Bei „Windows hat den PC geschützt“: *Weitere Informationen → Trotzdem ausführen* |
-| 📱 iPhone & iPad | [Web-App öffnen](https://setwerk-app.github.io/app/) | Safari → Teilen → „Zum Home-Bildschirm“ |
-| 🌐 Android, Linux, Browser | [Web-App öffnen](https://setwerk-app.github.io/app/) | In Chrome/Edge auf „App installieren“ |
+| 📱 iPhone & iPad | [Web-App öffnen](https://setwerk-app.de/app/) | Safari → Teilen → „Zum Home-Bildschirm“ |
+| 🌐 Android, Linux, Browser | [Web-App öffnen](https://setwerk-app.de/app/) | In Chrome/Edge auf „App installieren“ |
 
 ### 🍎 Mac in 4 Schritten
 
@@ -97,4 +97,4 @@ Erzeugt `Setwerk.app`, `Setwerk-macOS.dmg` und `Setwerk-macOS.pkg` (benötigt di
 
 ---
 
-<p align="center"><a href="https://setwerk-app.github.io/">Website</a> · <a href="https://setwerk-app.github.io/impressum/">Impressum</a> · <a href="https://setwerk-app.github.io/datenschutz/">Datenschutz</a> · <a href="https://setwerk-app.github.io/nutzungsbedingungen/">Nutzungsbedingungen</a></p>
+<p align="center"><a href="https://setwerk-app.de/">Website</a> · <a href="https://setwerk-app.de/impressum/">Impressum</a> · <a href="https://setwerk-app.de/datenschutz/">Datenschutz</a> · <a href="https://setwerk-app.de/nutzungsbedingungen/">Nutzungsbedingungen</a></p>

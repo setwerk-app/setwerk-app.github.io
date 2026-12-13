@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 3 – Camelot-Rad in 15 Sekunden</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+#wheel{position:absolute;left:50px;top:130px;width:440px;height:440px}
+#wheel text{font-family:Inter,sans-serif;font-weight:850;text-anchor:middle;dominant-baseline:central}
+.step{position:absolute;left:28px;right:28px;top:600px;text-align:center}
+.step h1{font-size:40px}.step .sub{font-size:19px;margin-top:10px}
+</style></head><body><div id="s">
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <div id="h1t"><span class="tag">DJ-Tipp</span></div>
+    <h1 style="font-size:56px;margin-top:18px" id="h1a">Das Camelot&#8209;Rad</h1>
+    <h1 style="font-size:56px" id="h1b"><span class="g">in 15 Sekunden.</span></h1>
+    <div class="sub" style="font-size:20px;margin-top:18px" id="h1c">Welche Tracks harmonisch zusammenpassen – ganz ohne Musiktheorie.</div>
+  </div>
+  <div class="l" id="L2">
+    <svg id="wheel" viewBox="-220 -220 440 440"></svg>
+    <div class="step" id="s0"><h1>Dein Track: <span class="g">8A</span></h1><div class="sub">Jede Tonart hat eine Zahl und einen Buchstaben.</div></div>
+    <div class="step" id="s1"><h1><span class="g">±1</span> passt immer</h1><div class="sub">7A und 9A – einfach weiterdrehen.</div></div>
+    <div class="step" id="s2"><h1><span class="g">A ↔ B</span> passt auch</h1><div class="sub">8B – gleiche Zahl, von Moll nach Dur.</div></div>
+    <div class="step" id="s3"><h1><span class="g">+2</span> = Energy-Boost ⚡</h1><div class="sub">10A hebt die Stimmung – sparsam einsetzen.</div></div>
+    <div class="step" id="s4"><h1>Der Rest: <span style="color:#ff5470">Key-Clash</span></h1><div class="sub">Dann nur über Drums wechseln, nicht über Melodien.</div></div>
+  </div>
+  <div class="l" id="L3" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:44px" id="l3a">Keine Lust, das<br>im Kopf zu rechnen?</h1>
+    <h1 style="font-size:44px;margin-top:14px" id="l3b"><span class="g">Setwerk prüft jeden<br>Übergang für dich.</span></h1>
+    <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px" id="l3c"><span class="pill" style="font-size:18px">🔑 8A → 9A · Passt</span><span class="pill" style="font-size:18px;border-color:#ff5470">🔑 11A → 3A · Key-Clash</span></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=18;
+// Rad aufbauen: außen B (Dur), innen A (Moll), 12 oben
+const svg=$('wheel');let h='';
+const arc=(r1,r2,a1,a2)=>{const p=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)];const[x1,y1]=p(r2,a1),[x2,y2]=p(r2,a2),[x3,y3]=p(r1,a2),[x4,y4]=p(r1,a1);return`M${x1},${y1}A${r2},${r2} 0 0 1 ${x2},${y2}L${x3},${y3}A${r1},${r1} 0 0 0 ${x4},${y4}Z`};
+for(let n=1;n<=12;n++){const a=((n%12)*30-15)*Math.PI/180,b=a+30*Math.PI/180,m=(a+b)/2;
+  for(const[ring,r1,r2]of[['B',150,215],['A',82,148]]){const id=n+ring,rm=(r1+r2)/2;
+    h+=`<g id="k${id}"><path d="${arc(r1,r2,a,b)}" fill="${KEYCOL[n]}" stroke="#0b0d11" stroke-width="3"/><text x="${rm*Math.sin(m)}" y="${-rm*Math.cos(m)}" font-size="${ring==='B'?20:18}" fill="#10131a">${id}</text></g>`}}
+h+='<circle r="78" fill="#0b0d11"/><text y="-10" font-size="18" fill="#9aa2b5">Moll = A</text><text y="16" font-size="18" fill="#9aa2b5">Dur = B</text>';
+svg.innerHTML=h;
+const ALL=[];for(let n=1;n<=12;n++)ALL.push(n+'A',n+'B');
+function light(on,lt,warn){ALL.forEach(k=>{const g=$('k'+k),i=on.indexOf(k);const act=i>=0;
+  g.style.opacity=act?1:(warn?.55:.18);g.querySelector('path').style.filter=warn&&!act?'grayscale(1)':'';
+  const s=act?1+.08*back((lt-.1*i)/.4)*(k==='8A'?1+.4*Math.max(0,Math.sin(lt*5))*.2:1):1;g.style.transformOrigin='0 0';g.style.transform=`scale(${act?Math.min(1.1,s):1})`})}
+const STEPS=[[0,['8A']],[2.2,['8A','7A','9A']],[4.4,['8A','8B']],[6.6,['8A','10A']],[8.8,['8A','7A','9A','8B']]];
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,2.8,t);
+  if(lt>=0){appear('h1t',0,lt);appear('h1a',.15,lt);appear('h1b',.45,lt);appear('h1c',.9,lt)}
+  lt=scene('L2',2.8,13.2,t);
+  if(lt>=0){
+    const wl=ease(lt/.7);svg.style.opacity=wl;svg.style.transform=`rotate(${(1-wl)*-90}deg) scale(${.8+.2*wl})`;
+    let cur=0;STEPS.forEach((s,i)=>{if(lt>=s[0]+.4)cur=i});
+    STEPS.forEach((s,i)=>{const el=$('s'+i);if(i===cur){appear(el,STEPS[i][0]+.4,lt,20,.4)}else{el.style.opacity=0}});
+    light(lt<.4?ALL:STEPS[cur][1],lt-STEPS[cur][0]-.4,cur===4);
+  }
+  lt=scene('L3',13.2,15.4,t);
+  if(lt>=0){appear('l3a',0,lt);appear('l3b',.4,lt);$('l3c').querySelectorAll('.pill').forEach((p,i)=>pop(p,.8+i*.2,lt))}
+  renderCta(t,15.4,TOTAL,'Sets nach Camelot, Tempo & Energie – automatisch aus deiner Bibliothek.');
+}
+</script></body></html>

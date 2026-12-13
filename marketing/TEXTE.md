@@ -1,6 +1,6 @@
 # Setwerk – Social-Media-Paket
 
-**Link für Bio und Posts:** https://setwerk-app.github.io
+**Link für Bio und Posts:** https://setwerk-app.de
 
 **Bio-Text (Instagram / TikTok):**
 > 🎛️ Setwerk – DJ-Sets nach echter Mix-Theorie
@@ -91,7 +91,7 @@ Reihenfolge für eine Story-Serie, auf jeder Story den **Link-Sticker** setzen:
 > Diese kostenlose App baut dein DJ-Set (Serato, Rekordbox, Traktor)
 
 **YouTube Shorts – Beschreibung:**
-> Setwerk plant DJ-Sets nach Mix-Theorie: Tonart (Camelot), BPM und Energiekurve, mit Mix-Coach, Live-Assistent und DJ-Schule. Kostenlos für Mac, Windows, Web und iPhone: https://setwerk-app.github.io
+> Setwerk plant DJ-Sets nach Mix-Theorie: Tonart (Camelot), BPM und Energiekurve, mit Mix-Coach, Live-Assistent und DJ-Schule. Kostenlos für Mac, Windows, Web und iPhone: https://setwerk-app.de
 
 **Weitere Video-Ideen (selbst filmen, Bildschirm aufnehmen):**
 1. *„Ich lasse eine App mein Set bauen – und spiele es live“*: Set bauen, dann am Controller abspielen.
@@ -101,16 +101,61 @@ Reihenfolge für eine Story-Serie, auf jeder Story den **Link-Sticker** setzen:
 
 ---
 
+## 🎬 Neue Reels (Dezember 2026, `marketing/reels/`)
+
+Fünf Reels im Format 9:16 (1080×1920, ohne Ton, je 16–18 s). **Ton:** beim Posten einen Sound aus der Instagram-/TikTok-Bibliothek wählen, am besten ein House- oder Techno-Instrumental, so wie beim Promo-Reel. **Cover:** das erste Bild (der Hook) ist gleich das Titelbild. Neu rendern: `node marketing/reels/render.js` (braucht Playwright + ffmpeg).
+
+**Reel 1 – Übergangs-Check** (`1-uebergangs-check.mp4`)
+> Passen diese zwei Tracks zusammen? 🤔
+> Der neue Übergangs-Check in Setwerk sagt es dir in einer Sekunde: Score, Tonart, Tempo, Energie und ein Mix-Tipp, wie du rüberkommst. Und wenn's nicht passt, findet Setwerk einen Brücken-Track aus deiner eigenen Bibliothek, der dazwischen passt. 🌉
+> Kostenlos 👉 Link in Bio
+>
+> #djtips #harmonicmixing #djlife #serato #rekordbox #traktor #djset #mixingtips #housemusic #afrohouse
+
+**Reel 2 – Als Mix anhören** (`2-mix-vorschau.mp4`)
+> Hör dir dein Set an, bevor du es spielst. 🎧
+> Setwerk mixt dein geplantes Set einmal komplett durch: Track B startet tempo-angepasst, Bass-Swap auf der Eins, A geht raus – Übergang für Übergang. Mit deinen eigenen Musikdateien, alles bleibt auf deinem Gerät.
+> 👉 Link in Bio
+>
+> #djset #djlife #djtools #mixing #bassswap #techno #housemusic #seratodj #rekordboxdj #djtok
+
+**Reel 3 – Camelot in 15 Sekunden** (`3-camelot.mp4`) · *Tipp-Video, gut zum Speichern*
+> Das Camelot-Rad in 15 Sekunden 🎡
+> ±1 passt immer, A↔B passt auch, +2 gibt einen Energy-Boost – alles andere ist ein Key-Clash.
+> 📌 Speichern für dein nächstes Set! Und wenn du's nicht im Kopf rechnen willst: Setwerk prüft jeden Übergang automatisch.
+>
+> #camelotwheel #harmonicmixing #djtips #djanfänger #djlernen #djbeginner #djschool #djtutorial
+
+**Reel 4 – Bass-Swap in 3 Schritten** (`4-bass-swap.mp4`) · *Tipp-Video*
+> Dein Übergang klingt matschig? Dann laufen zwei Bässe gleichzeitig. 😵‍💫
+> 1️⃣ Takt 1: B rein, Low-EQ zu
+> 2️⃣ Takt 17: Bass-Swap auf der Eins
+> 3️⃣ Takt 25–32: A raus
+> Setwerk sagt dir bei jedem Übergang genau, wann. 👉 Link in Bio
+>
+> #bassswap #djtips #eqmixing #djtutorial #djanfänger #djlernen #beatmatching #controllerdj #djlife
+
+**Reel 5 – Kostenlos & privat** (`5-kostenlos.mp4`)
+> Die DJ-App, die nichts von dir will. 🔒
+> Kein Abo, kein Tracking, keine Werbung. Deine Musik bleibt auf deinem Gerät, und Setwerk läuft auch offline. Für Mac, Windows, Web und iPhone – mit deiner Serato-, Rekordbox- oder Traktor-Bibliothek.
+> 👉 Link in Bio
+>
+> #djsoftware #djtools #serato #rekordbox #traktor #free #privacy #djlife #djequipment
+
+**Reihenfolge-Vorschlag:** Reel 3 (Camelot) und Reel 4 (Bass-Swap) sind Tipp-Videos – die werden am häufigsten gespeichert und geteilt, also gut als Einstieg. Dann Reel 1, Reel 2, Reel 5. Etwa alle 2–3 Tage eins, Do–Sa 18–21 Uhr. Bei TikTok und YouTube Shorts dieselben Videos hochladen (Caption kürzen, bei Shorts die Website-Adresse in die Beschreibung).
+
+---
+
 ## 👥 Facebook-Gruppen & Foren
 
 > Hi zusammen! 👋 Ich habe ein kostenloses Tool gebaut, das aus der eigenen Serato-, Rekordbox- oder Traktor-Bibliothek DJ-Sets plant: harmonisch nach Camelot, mit passendem Tempo und Energiekurve. Für Anfänger gibt es zu jedem Übergang einen Mix-Tipp (Startpunkt, Pitch, Bass-Swap). Läuft auf Mac, Windows, im Browser und auf dem iPhone, den Set-Builder gibt es ohne Anmeldung, und die Bibliothek bleibt auf dem eigenen Rechner.
 > Ich freue mich über ehrliches Feedback: Was fehlt euch noch?
-> 👉 https://setwerk-app.github.io
+> 👉 https://setwerk-app.de
 
 *Tipp:* In vielen Gruppen ist Werbung nur an bestimmten Tagen erlaubt. Vorher die Gruppenregeln lesen. Feedback-Fragen kommen deutlich besser an als reine Werbung.
 
 **Reddit (r/DJs, r/Beatmatch – englisch, Self-Promo-Regeln beachten):**
-> I built a free tool that plans DJ sets from your Serato/Rekordbox/Traktor library – harmonic (Camelot), BPM-matched, with an energy curve, plus a per-transition mix coach for beginners (when to start, pitch %, bass swap). Runs on Mac, Windows, web and iPhone – set builder needs no account, your library stays local. Would love honest feedback: https://setwerk-app.github.io
+> I built a free tool that plans DJ sets from your Serato/Rekordbox/Traktor library – harmonic (Camelot), BPM-matched, with an energy curve, plus a per-transition mix coach for beginners (when to start, pitch %, bass swap). Runs on Mac, Windows, web and iPhone – set builder needs no account, your library stays local. Would love honest feedback: https://setwerk-app.de
 
 ---
 

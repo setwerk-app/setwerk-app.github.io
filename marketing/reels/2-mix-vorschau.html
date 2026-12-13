@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 2 – Hör dein Set, bevor du es spielst</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.deck{position:absolute;left:24px;right:24px;padding:14px 16px}
+.deck .top{display:flex;align-items:center;gap:10px}.deck .ti{font-size:20px;font-weight:850;letter-spacing:-.02em}
+.deck .lab{font-size:12px;letter-spacing:.12em;color:#9aa2b5;font-weight:800}
+.deck canvas{display:block;width:100%;height:70px;margin-top:10px;border-radius:8px;background:#0d0f14}
+.deck .ctl{display:flex;align-items:center;gap:14px;margin-top:10px;font-weight:750;font-size:14px;color:#9aa2b5}
+.meter{flex:1;height:8px;border-radius:4px;background:#ffffff14;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#3ddc97,#ffb238)}
+.low{padding:3px 9px;border-radius:7px;border:1.5px solid #3ddc97;color:#3ddc97;font-weight:850;font-size:13px}
+.tl{position:absolute;left:24px;right:24px;height:12px;border-radius:6px;background:linear-gradient(90deg,#2b3b5c,#5a4224,#6b2e24)}
+.tl .ph{position:absolute;top:-6px;width:4px;height:24px;border-radius:2px;background:#fff;box-shadow:0 0 12px #fff}
+.tl .mk{position:absolute;top:18px;font-size:13px;font-weight:800;color:#9aa2b5;transform:translateX(-50%);white-space:nowrap}
+.status{position:absolute;left:24px;right:24px;text-align:center;font-size:26px;font-weight:880;letter-spacing:-.02em}
+.row5{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;border:1px solid #2a3040;background:#151922;margin-bottom:9px;font-weight:800;font-size:17px}
+.row5 .n{width:22px;color:#9aa2b5}.row5 .x{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:14px;color:#9aa2b5}
+</style></head><body><div id="s">
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:58px" id="h1a">Hör dir dein<br>Set an,</h1>
+    <h1 style="font-size:58px" id="h1b"><span class="g">bevor du es spielst.</span> 🎧</h1>
+    <div class="sub" style="font-size:20px;margin-top:18px" id="h1c">Setwerk mixt es dir vor – Übergang für Übergang.</div>
+  </div>
+  <div class="l" id="L2">
+    <div style="position:absolute;left:24px;top:96px"><span class="tag">🎧 Als Mix anhören</span></div>
+    <div class="card deck" id="dA" style="top:146px"><div class="top"><span class="lab">DECK A</span><span class="ti">Lost Pulse</span><span style="margin-left:auto;font-weight:850">121 BPM</span><script>document.write(keyHtml('8A'))</script></div>
+      <canvas id="wA" width="984" height="140"></canvas><div class="ctl"><span>Lautstärke</span><div class="meter"><i id="mA"></i></div><span class="low" id="lA">BASS AN</span></div></div>
+    <div class="card deck" id="dB" style="top:350px"><div class="top"><span class="lab">DECK B</span><span class="ti">Golden Tides</span><span style="margin-left:auto;font-weight:850" id="bpmB">122 → 121 BPM</span><script>document.write(keyHtml('8A'))</script></div>
+      <canvas id="wB" width="984" height="140"></canvas><div class="ctl"><span>Lautstärke</span><div class="meter"><i id="mB"></i></div><span class="low" id="lB">BASS AUS</span></div></div>
+    <div class="tl" id="tl" style="top:584px"><div class="ph" id="ph"></div><div class="mk" style="left:2%">B startet</div><div class="mk" style="left:50%">Bass-Swap</div><div class="mk" style="left:96%">A raus</div></div>
+    <div class="status" id="st" style="top:650px"></div>
+  </div>
+  <div class="l" id="L3">
+    <div style="position:absolute;left:24px;right:24px;top:96px"><h1 style="font-size:40px">Das ganze Set als<br><span class="g">durchgehender Mix.</span></h1></div>
+    <div id="list" style="position:absolute;left:24px;right:24px;top:226px"></div>
+    <div class="sub" id="l3s" style="position:absolute;left:24px;right:24px;top:520px;font-size:18px;line-height:1.4">Mit deinen eigenen Musikdateien – alles bleibt auf deinem Gerät.</div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=16.5;
+// Wellenform: feste Pseudo-Zufallszahlen, damit jedes Bild gleich aussieht
+function wave(seed){const r=[];let x=seed;for(let i=0;i<600;i++){x=(x*16807)%2147483647;const beat=i%8===0?1:i%4===0?.75:.45;r.push((.35+.65*(x/2147483647))*beat)}return r}
+const WA=wave(7),WB=wave(99);
+function drawWave(id,W,pos,vol,lowOn,col){
+  const c=$(id),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  const bw=8,mid=c.height/2,start=Math.floor(pos);
+  for(let i=0;i<c.width/bw;i++){const v=W[(start+i)%W.length]*(.25+.75*vol),h=v*mid*.95;
+    g.fillStyle=i*bw<c.width/2?col+'66':col;g.fillRect(i*bw,mid-h,bw-3,h*2);
+    if(lowOn&&W[(start+i)%W.length]>.7){g.fillStyle='#ff5c39';g.fillRect(i*bw,mid-h*.35,bw-3,h*.7)}}
+  g.fillStyle='#fff';g.fillRect(c.width/2-2,0,4,c.height);
+}
+const TRACKS=[['Lost Pulse','8A',5],['Golden Tides','8A',6],['Sunset Ritual','9A',6],['Deep Fever','9A',7],['Neon Machine','10A',8]];
+$('list').innerHTML=TRACKS.map((x,i)=>`<div class="row5" id="r${i}"><span class="n">${i+1}</span><span>${x[0]}</span><span class="x">${keyHtml(x[1])}<span>⚡${x[2]}</span></span></div>`).join('');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,2.8,t);
+  if(lt>=0){appear('h1a',0,lt);appear('h1b',.35,lt);appear('h1c',.8,lt)}
+  lt=scene('L2',2.8,10,t);
+  if(lt>=0){
+    slide('dA',0,lt,-80);slide('dB',.25,lt,80);appear('tl',.5,lt,10);
+    const p=clamp((lt-1)/5.6);                 // Übergang 0..1
+    const volB=clamp(p/.35),volA=1-clamp((p-.75)/.25),swap=p>=.5;
+    drawWave('wA',WA,lt*14,volA,!swap,'#4ea9ec');drawWave('wB',WB,lt*14*(121/122),p>0?volB:0,swap,'#ffb238');
+    $('mA').style.width=volA*100+'%';$('mB').style.width=volB*100+'%';
+    $('lA').textContent=swap?'BASS AUS':'BASS AN';$('lA').style.cssText=swap?'border-color:#5a6275;color:#5a6275':'';
+    $('lB').textContent=swap?'BASS AN':'BASS AUS';$('lB').style.cssText=swap?'':'border-color:#5a6275;color:#5a6275';
+    $('dB').style.borderColor=p>0?`rgba(255,178,56,${.3+.5*volB})`:'';
+    $('ph').style.left=(2+94*p)+'%';
+    const st=p<=0?['','']:p<.35?['▶','Deck B startet – tempo-angepasst']:p<.5?['🔊','Lautstärke von B kommt rein']:p<.75?['🔁','<span class="g">Bass-Swap auf der Eins</span>']:p<1?['↘','Deck A geht raus']:['✅','Sauberer Übergang'];
+    $('st').innerHTML=st[0]+' '+st[1];$('st').style.opacity=st[0]?1:0;
+  }
+  lt=scene('L3',10,13.4,t);
+  if(lt>=0){TRACKS.forEach((_,i)=>slide('r'+i,.1+i*.1,lt,-60));
+    const cur=Math.min(4,Math.floor(clamp((lt-.8)/2.2)*5));
+    TRACKS.forEach((_,i)=>{const el=$('r'+i);el.style.borderColor=i===cur?'#ffb238':'';el.style.background=i===cur?'#2a2116':'';el.querySelector('.n').textContent=i===cur?'▶':i+1});
+    appear('l3s',.9,lt)}
+  renderCta(t,13.4,TOTAL,'Set bauen, anhören, auflegen. Kostenlos – mit Serato, Rekordbox & Traktor.');
+}
+</script></body></html>

@@ -12,12 +12,22 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
 - 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
 ## Releases
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
+- Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
+- **🩺 Set-Doktor**: Simulated Annealing über die Reihenfolge (nur innerhalb eines Kapitels, erster/letzter Track optional fest), danach Ersatz schwacher Übergänge (< 62) durch bessere Tracks aus der Quelle, ohne Doppelte. Zeigt Score vorher/nachher, umgestellte/ersetzte Tracks, Key-Clashes und Tempo-Sprünge; „Übernehmen“ mit Rückgängig. Test: zufällig gemischtes Demo-Set 67–83 → 93.
+- **🎛️ Booth-Modus**: Vollbild fürs DJ-Pult (Wake Lock): läuft gerade / als nächstes mit Score, Mix-Tipp in Takten, Pitch-Prozent, Tonart-Hinweis; danach 3 Tracks, Mini-Energiekurve, Set-Uhr. Leertaste/→, ←, Esc. Auf dem Handy einspaltig mit festen Knöpfen unten.
+- **📸 Set-Story**: 1080×1920-Bild (Canvas, lokal) mit DJ-Name/Event aus dem PDF-Branding, Kennzahlen, Energiekurve in Key-Farben, Trackliste (abschaltbar, passt sich der Platzhöhe an), Fuß „setwerk-app.de“. Speichern oder Teilen (Web Share).
+- Englisch in `app/i18n.js`, CSS in `app/index.html`, `pro.js` in SHELL + `tools/build-version.py`, SW v12.
+- Getestet: Playwright Desktop + Handy, DE + EN (keine deutschen Reste), gesperrt/angemeldet, Login-Knopf, Regression (Set, M3U8/Rekordbox/Serato/PDF, Live, Übergangs-Check, A11y) ohne Fehler.
+- Ideen für später: Pro-Teaser auf der Website, Set-Doktor mit „Energie-Ziel ändern“, Booth-Modus mit Live-Assistent koppeln.
+
 ### 2026-12-03 – Übergangs-Check & Barrierefreiheit (Branch `claude/2026-12-03-uebergangs-check`)
 - Neue Datei `app/mixcheck.js`: Karte „🔀 Übergangs-Check“ unter dem Live-Assistenten.
   - Track A und B per Suche wählen (Enter nimmt den ersten Treffer), ⇄ tauscht A und B.

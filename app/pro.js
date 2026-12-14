@@ -62,7 +62,8 @@ function doctorRun(opts){
   if(S.chapters&&S.chapters.length>1&&S.chapters.reduce((a,c)=>a+c.n,0)===n)S.chapters.forEach((c,ci)=>{for(let i=c.start;i<c.start+c.n;i++)chap[i]=ci});
   const sc=scorer(targets,chap);
   let seq=ev.tracks.slice();
-  const fixed=i=>opts.keepEnds&&(i===0||i===n-1);
+  const pinned=new Set(S.pins||[]),must=new Set(state.must||[]);
+  const fixed=i=>(opts.keepEnds&&(i===0||i===n-1))||pinned.has(ev.tracks[i].id); // 📌 bleibt an seinem Platz
   const rnd=mulberry32((opts.seed||1)>>>0);
   let moved=0,replaced=0;
   if(opts.reorder&&n>3){
@@ -86,7 +87,7 @@ function doctorRun(opts){
       if(trans(seq[p-1],seq[p],targets[p]).total>=62)continue;
       const inSet=new Set(seq.map(songKey));let bestGain=4,bestT=null,bestPos=-1;
       for(const pos of[p,p-1]){
-        if(fixed(pos))continue;
+        if(fixed(pos)||must.has(seq[pos].id))continue; // ⭐ Must-Plays werden nie ersetzt
         const o=sc.local(seq,[pos-1,pos]),keep=seq[pos];
         for(const c of pool){if(inSet.has(songKey(c)))continue;seq[pos]=c;const g=sc.local(seq,[pos-1,pos])-o;if(g>bestGain){bestGain=g;bestT=c;bestPos=pos}}
         seq[pos]=keep;

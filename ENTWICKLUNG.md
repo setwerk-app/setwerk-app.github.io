@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
 - ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
 - 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
@@ -19,6 +20,17 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-14 – Must-Plays & Tracks festpinnen (Branch `claude/2026-12-14-must-plays`)
+- Set-Builder, neuer Abschnitt **„⭐ Must-Plays“** über „Set bauen“: Track suchen (Titel/Artist, Pfeiltasten + Enter, Esc leert), als Chip anzeigen, ✕ entfernt. Gespeichert in `state.must` (localStorage, damit auch in Backup/Sync). Tracks ohne BPM werden abgelehnt.
+- `generate()` plant jetzt zuerst alle Kapitel (Länge + Energieziel), setzt feste Plätze und baut dann drumherum:
+  - Must-Plays kommen auf den Platz mit der kleinsten Abweichung Energie ↔ Kurve (+ Stimmung des Kapitels, nicht direkt neben anderen festen Tracks, ungern ganz am Anfang/Ende). Sie zählen auch, wenn sie nicht in der gewählten Quelle sind.
+  - `buildSeq()` kennt `fixed` (Platz → Track) und `reserved`; der Beam plant schon auf den nächsten festen Track hin (Lookahead), damit der Übergang *in* den Must-Play passt.
+  - Passen nicht alle ins Set → Hinweis „Set länger machen“.
+- **📌 Anpinnen** pro Track im Set: Pin wandert mit ↑/↓, „🎲 Neu würfeln“ lässt angepinnte Tracks an ihrem Platz und würfelt den Rest neu. Markierung ⭐/📌 in der Trackliste.
+- Set-Doktor (Pro) respektiert beides: angepinnte Tracks bleiben stehen, Must-Plays werden nie ersetzt.
+- Handy: Track-Zeilen im Set brechen jetzt um (6 Knöpfe passten nicht mehr).
+- Getestet: Playwright DE + EN, Desktop + Handy; Must-Plays landen energiegerecht (z. B. Energie 10 auf Ziel 9,8), Pins bleiben über 4× Neu würfeln + nach Verschieben, Kapitelmodus, zu kurzes Set (Warnung), Reload; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
+
 ### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
 - Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
 - **🩺 Set-Doktor**: Simulated Annealing über die Reihenfolge (nur innerhalb eines Kapitels, erster/letzter Track optional fest), danach Ersatz schwacher Übergänge (< 62) durch bessere Tracks aus der Quelle, ohne Doppelte. Zeigt Score vorher/nachher, umgestellte/ersetzte Tracks, Key-Clashes und Tempo-Sprünge; „Übernehmen“ mit Rückgängig. Test: zufällig gemischtes Demo-Set 67–83 → 93.
@@ -92,7 +104,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
-- **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
+- **Set-Builder:** Must-Plays pro Gig speichern (heute global); „Nicht spielen“-Liste (Gegenstück zu Must-Plays).
 - **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
 - **Übergangs-Check:** Brücke direkt als Set (A → Brücke → B) übernehmen; Verlauf der letzten Checks.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren, Uhrzeit-Anzeige ab Gig-Beginn.

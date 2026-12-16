@@ -15,6 +15,15 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Kalender & Tastatur
+'📆 Kalender':'📆 Calendar','Termin mit Erinnerung in deinen Kalender (Apple, Google, Outlook)':'Add the date with reminders to your calendar (Apple, Google, Outlook)',
+'📆 Alle in den Kalender ({n})':'📆 All to calendar ({n})','📆 Kalender-Datei erstellt – öffnen, um den Termin zu übernehmen':'📆 Calendar file created – open it to add the event',
+'📆 {n} Gigs als Kalender-Datei exportiert':'📆 {n} gigs exported as a calendar file',
+'⌨️ Tastatur:':'⌨️ Keyboard:','= Vorschlag übernehmen ·':'= take suggestion ·','= letzten zurück ·':'= undo last ·','= Suche':'= search',
+'↶ Letzten zurücknehmen':'↶ Undo last track','Letzten gespielten Track zurücknehmen (Taste ⌫)':'Take back the last played track (key ⌫)',
+'Track suchen, der gerade läuft':'Search the track that is playing now',
+'Noch kein Set – in Setwerk unter Gigs auf „Set bauen“ klicken.':'No set yet – click “Build set” under Gigs in Setwerk.','Notizen:':'Notes:','Packliste offen:':'Packing list open:','Packliste komplett ✓':'Packing list complete ✓',
+'Morgen:':'Tomorrow:','Set & Packliste checken':'check set & packing list','In 3 Stunden:':'In 3 hours:',
 // Setwerk Pro
 '✨ Setwerk Pro':'✨ Setwerk Pro','🩺 Set-Doktor':'🩺 Set Doctor','🎛️ Booth-Modus':'🎛️ Booth mode','📸 Set-Story':'📸 Set story',
 'Set-Doktor':'Set Doctor','Booth-Modus':'Booth mode','Set-Story':'Set story',
@@ -331,6 +340,8 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^↶ „(.+)“ zurückgenommen$/,m=>`↶ “${m[1]}” taken back`],
+ [/^▶ (\d): „(.+)“ läuft jetzt$/,m=>`▶ ${m[1]}: “${m[2]}” is playing now`],
  [/^🔒 (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'🔒 '+x}],
  [/^Track (\d+)\/(\d+) · noch ca\. (.+)$/,m=>`Track ${m[1]}/${m[2]} · approx. ${m[3]} left`],
  [/^(.+) ist Teil von Setwerk Pro$/,m=>`${T(m[1])} is part of Setwerk Pro`],

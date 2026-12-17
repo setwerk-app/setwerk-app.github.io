@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- 🌉 Brücke suchen direkt im Set + mit einem Klick einfügen, 🕘 Verlauf im Übergangs-Check – Zeile für den CHANGELOG.
 - ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
 - 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
@@ -19,6 +20,17 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-17 – Brücken direkt im Set & Verlauf im Übergangs-Check (Branch `claude/2026-12-17-bruecken-im-set`)
+- Alles in `app/mixcheck.js` (+ CSS in `app/index.html`), damit es nicht mit den offenen PRs #10/#11 kollidiert.
+- **🌉 Brücke suchen im Set:** Übergänge unter 65 Punkten bekommen in der Trackliste einen Knopf. Er öffnet den Übergangs-Check mit A und B vorausgewählt (`renderSet` wird wie in pro.js umhüllt, Knöpfe per DOM ergänzt).
+- **Im Set einfügen:** Stehen A und B direkt hintereinander im aktuellen Set, zeigt der Check „Dieser Übergang ist Nr. n in deinem Set“ + „← Zurück zum Set“, und jeder Brücken-Track hat „🌉 Im Set einfügen“ (nur wenn er noch nicht im Set ist).
+  - Einfügen mit `pushUndo()`, Pool, Energieziele (Mittelwert) und Kapitelgrenzen werden mitgeführt (Brücke an einer Kapitelgrenze gehört zum vorderen Kapitel).
+  - Danach zurück zum Set, neuer Track kurz grün markiert, Toast mit den beiden neuen Übergangs-Scores.
+  - Brücken-Tracks haben jetzt auch ▶ zum Probehören.
+- **🕘 Zuletzt geprüft:** die letzten 8 Paare mit Score als Chips unter den Slots (bis zu 6 sichtbar), Klick stellt den Check wieder her, ✕ leert. Gespeichert unter eigenem Schlüssel `setwerk.mcHist` (nur Gerät, nicht Teil von Backup/Sync).
+- SW v15 (v13 in PR #10, v14 in PR #11 – beim Mergen die höchste Nummer behalten und `python3 tools/build-version.py` laufen lassen).
+- Getestet: Playwright DE + EN, Desktop + Handy: Knopf nur an schwachen Übergängen, Einfügen (z. B. 11 → 58 + 48), Reihenfolge A/B bleibt, Rückgängig, Kapitelgrenze (Summen stimmen), Verlauf inkl. Reload & Leeren; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
+
 ### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
 - Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
 - **🩺 Set-Doktor**: Simulated Annealing über die Reihenfolge (nur innerhalb eines Kapitels, erster/letzter Track optional fest), danach Ersatz schwacher Übergänge (< 62) durch bessere Tracks aus der Quelle, ohne Doppelte. Zeigt Score vorher/nachher, umgestellte/ersetzte Tracks, Key-Clashes und Tempo-Sprünge; „Übernehmen“ mit Rückgängig. Test: zufällig gemischtes Demo-Set 67–83 → 93.
@@ -94,7 +106,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
 - **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
-- **Übergangs-Check:** Brücke direkt als Set (A → Brücke → B) übernehmen; Verlauf der letzten Checks.
+- **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren, Uhrzeit-Anzeige ab Gig-Beginn.
 - **Library Health:** Tracks ohne BPM/Key auflisten und gezielt nachbearbeiten.
 - **Gigs:** .ics-Export für den Kalender (offline, kein Dienst nötig).

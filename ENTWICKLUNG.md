@@ -13,6 +13,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 
 ## Für nächstes Release
 - ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
+- 📆 Gigs in den Kalender (.ics) & ⌨️ Tastatur im Live-Assistenten (1–9, ⌫, /, Pfeiltasten) – Zeile für den CHANGELOG.
 - ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
 - 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
@@ -30,6 +31,17 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Set-Doktor (Pro) respektiert beides: angepinnte Tracks bleiben stehen, Must-Plays werden nie ersetzt.
 - Handy: Track-Zeilen im Set brechen jetzt um (6 Knöpfe passten nicht mehr).
 - Getestet: Playwright DE + EN, Desktop + Handy; Must-Plays landen energiegerecht (z. B. Energie 10 auf Ziel 9,8), Pins bleiben über 4× Neu würfeln + nach Verschieben, Kapitelmodus, zu kurzes Set (Warnung), Reload; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
+### 2026-12-16 – Gigs in den Kalender & Tastatur im Live-Assistenten (Branch `claude/2026-12-16-kalender-tastatur`)
+- **📆 Kalender-Export** (`app/extra.js`, Gigs): Knopf „📆 Kalender“ an jedem Gig, oben „📆 Alle in den Kalender (n)“ für alle kommenden Gigs.
+  - .ics nach RFC 5545, komplett lokal erzeugt: CRLF, Zeilen ≤ 75 Bytes (UTF-8-sicher gefaltet), Sonderzeichen escaped, stabile UID (`gig-id@setwerk-app.de`) → erneutes Importieren aktualisiert den Termin statt ihn zu verdoppeln.
+  - Beginn „schwebend“ (Ortszeit wie eingetragen), Ende = Beginn + Länge (auch über Mitternacht). Ort, Beschreibung mit Stimmung/Kurve/Länge, verknüpftem Set + Flow-Score, Notizen, offenen Packlisten-Punkten. Zwei Erinnerungen: 1 Tag und 3 Stunden vorher.
+  - Inhalt der Datei auf Englisch, wenn die App auf Englisch läuft (`window.tr`).
+- **⌨️ Tastatur** (neue Datei `app/tasten.js`):
+  - Live-Assistent: `1`–`9` übernimmt Vorschlag 1–9 (Nummern-Badges an den Vorschlägen), `⌫` nimmt den letzten Track zurück (neuer Knopf „↶ Letzten zurücknehmen“), `/` springt in die Suche. Nicht aktiv beim Tippen, bei offenen Dialogen, im Booth-Modus oder mit Strg/⌘/Alt.
+  - Such-Listen im Live-Assistenten und Übergangs-Check: ↑/↓ wählt (mit Umbruch, `aria-activedescendant`), Enter übernimmt, Esc leert. Live-Suche jetzt mit `role=listbox/option` und Label.
+  - Tastatur-Hinweis und Badges auf Touch-Geräten ausgeblendet.
+- SW v14 (v13 ist in PR #10 – beim Mergen in sw.js/version.json die höhere Nummer behalten und `python3 tools/build-version.py` laufen lassen).
+- Getestet: Playwright DE + EN, Desktop + Handy; .ics mit Python-`icalendar` geparst (Mitternacht 23:00 + 2 h → 01:00, Komma/Semikolon/Zeilenumbruch, Emoji, lange Namen, 2 Alarme); Tastatur: `/`, Pfeiltasten + Enter, `3`, `⌫`, Ziffern im Eingabefeld ignoriert, Esc, Übergangs-Check mit Umbruch, Dialog blockiert; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
 
 ### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
 - Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
@@ -105,11 +117,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** Must-Plays pro Gig speichern (heute global); „Nicht spielen“-Liste (Gegenstück zu Must-Plays).
-- **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
 - **Übergangs-Check:** Brücke direkt als Set (A → Brücke → B) übernehmen; Verlauf der letzten Checks.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren, Uhrzeit-Anzeige ab Gig-Beginn.
 - **Library Health:** Tracks ohne BPM/Key auflisten und gezielt nachbearbeiten.
-- **Gigs:** .ics-Export für den Kalender (offline, kein Dienst nötig).
+- **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
 - **Barrierefreiheit:** Tabs als echte `tablist` mit Pfeiltasten, Kontrast der `muted`-Farbe prüfen, Fokus nach Tabwechsel.
 - **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).

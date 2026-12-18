@@ -23,6 +23,15 @@ const D=new Map(Object.entries({
 'Angepinnt':'Pinned','Lösen':'Unpin','Anpinnen – bleibt beim Neu-Würfeln an diesem Platz':'Pin – stays in this slot when you re-roll',
 '⚠️ {n} Must-Play(s) passen nicht ins Set – Set länger machen':'⚠️ {n} must-play(s) do not fit into the set – make the set longer',
 '🎲 Neu gewürfelt – {n} angepinnte Tracks bleiben an ihrem Platz':'🎲 Re-rolled – {n} pinned tracks stay in their slot',
+// Kalender & Tastatur
+'📆 Kalender':'📆 Calendar','Termin mit Erinnerung in deinen Kalender (Apple, Google, Outlook)':'Add the date with reminders to your calendar (Apple, Google, Outlook)',
+'📆 Alle in den Kalender ({n})':'📆 All to calendar ({n})','📆 Kalender-Datei erstellt – öffnen, um den Termin zu übernehmen':'📆 Calendar file created – open it to add the event',
+'📆 {n} Gigs als Kalender-Datei exportiert':'📆 {n} gigs exported as a calendar file',
+'⌨️ Tastatur:':'⌨️ Keyboard:','= Vorschlag übernehmen ·':'= take suggestion ·','= letzten zurück ·':'= undo last ·','= Suche':'= search',
+'↶ Letzten zurücknehmen':'↶ Undo last track','Letzten gespielten Track zurücknehmen (Taste ⌫)':'Take back the last played track (key ⌫)',
+'Track suchen, der gerade läuft':'Search the track that is playing now',
+'Noch kein Set – in Setwerk unter Gigs auf „Set bauen“ klicken.':'No set yet – click “Build set” under Gigs in Setwerk.','Notizen:':'Notes:','Packliste offen:':'Packing list open:','Packliste komplett ✓':'Packing list complete ✓',
+'Morgen:':'Tomorrow:','Set & Packliste checken':'check set & packing list','In 3 Stunden:':'In 3 hours:',
 // Setwerk Pro
 '✨ Setwerk Pro':'✨ Setwerk Pro','🩺 Set-Doktor':'🩺 Set Doctor','🎛️ Booth-Modus':'🎛️ Booth mode','📸 Set-Story':'📸 Set story',
 'Set-Doktor':'Set Doctor','Booth-Modus':'Booth mode','Set-Story':'Set story',
@@ -341,6 +350,8 @@ function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)r
 const RX=[
  [/^⭐ „(.+)“ ist jetzt Must-Play$/,m=>`⭐ “${m[1]}” is now a must-play`],
  [/^Must-Play (.+) entfernen$/,m=>`Remove must-play ${m[1]}`],
+ [/^↶ „(.+)“ zurückgenommen$/,m=>`↶ “${m[1]}” taken back`],
+ [/^▶ (\d): „(.+)“ läuft jetzt$/,m=>`▶ ${m[1]}: “${m[2]}” is playing now`],
  [/^🔒 (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'🔒 '+x}],
  [/^Track (\d+)\/(\d+) · noch ca\. (.+)$/,m=>`Track ${m[1]}/${m[2]} · approx. ${m[3]} left`],
  [/^(.+) ist Teil von Setwerk Pro$/,m=>`${T(m[1])} is part of Setwerk Pro`],

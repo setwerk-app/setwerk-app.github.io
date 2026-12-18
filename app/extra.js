@@ -76,7 +76,7 @@ function gigCard(g){
   const set=g.setId&&state.sets.find(s=>s.id===g.setId);
   return`<div class="gigcard" style="${n<0?'opacity:.6':''}"><div class="datebox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
     <div style="min-width:0"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font-size:16px">${esc(g.name)}</b><div class="small muted">${[g.place,g.time,fmtDur(g.len)].filter(Boolean).map(esc).join(' · ')} · <b style="color:${n<0?'var(--muted)':n<=2?'var(--accent2)':'var(--good)'}">${relDay(n)}</b></div></div>
-      <div class="row" style="gap:6px"><button class="btn sm pri" data-gbuild="${g.id}">⚡ Set bauen</button>${set?`<button class="btn sm" data-gopen="${set.id}">Set öffnen (${set.score})</button>`:''}<button class="btn sm" data-gedit="${g.id}">Bearbeiten</button><button class="btn sm" data-gdel="${g.id}">✕</button></div></div>
+      <div class="row" style="gap:6px"><button class="btn sm pri" data-gbuild="${g.id}">⚡ Set bauen</button>${set?`<button class="btn sm" data-gopen="${set.id}">Set öffnen (${set.score})</button>`:''}<button class="btn sm" data-gics="${g.id}" title="Termin mit Erinnerung in deinen Kalender (Apple, Google, Outlook)">📆 Kalender</button><button class="btn sm" data-gedit="${g.id}">Bearbeiten</button><button class="btn sm" data-gdel="${g.id}">✕</button></div></div>
       <div class="small muted" style="margin-top:4px">${nameOf(MOODS,g.mood)} · ${nameOf(CURVES,g.curve)}${g.notes?` · 📝 ${esc(g.notes.slice(0,90))}${g.notes.length>90?'…':''}`:''}</div>
       <details style="margin-top:6px"><summary style="margin:4px 0">🎒 Packliste ${done}/${CHECK.length}</summary>
         <div class="pbar" style="margin:0 0 8px"><i style="width:${done/CHECK.length*100}%;background:${done===CHECK.length?'var(--good)':'var(--accent2)'}"></i></div>
@@ -87,7 +87,7 @@ function renderGigs(){
   $('#gigsCnt').textContent=state.gigs.filter(g=>daysUntil(g.date)>=0).length;
   const up=state.gigs.filter(g=>daysUntil(g.date)>=0).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const past=state.gigs.filter(g=>daysUntil(g.date)<0).sort((a,b)=>b.date.localeCompare(a.date));
-  $('#gigList').innerHTML=`<h2>Kommende Gigs</h2><p class="sub">Klick auf „Set bauen“: Setwerk nimmt Länge, Stimmung und Kurve des Gigs und verknüpft das gespeicherte Set.</p>`+
+  $('#gigList').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><h2>Kommende Gigs</h2>${up.length>1?`<button class="btn sm" id="gIcsAll" style="margin-bottom:8px">📆 Alle in den Kalender (${up.length})</button>`:''}</div><p class="sub">Klick auf „Set bauen“: Setwerk nimmt Länge, Stimmung und Kurve des Gigs und verknüpft das gespeicherte Set.</p>`+
     (up.map(gigCard).join('')||'<div class="empty" style="padding:30px">Keine kommenden Gigs. Leg links deinen nächsten an.</div>')+
     (past.length?`<h2 style="margin-top:22px">Vergangene Gigs</h2>`+past.map(gigCard).join(''):'');
 }
@@ -101,7 +101,34 @@ $('#tab-gigs').addEventListener('click',e=>{const b=e.target.closest('button');i
   else if(d.gdel)armed(b,()=>{state.gigs=state.gigs.filter(g=>g.id!==d.gdel);save();renderExtras()},'Löschen?');
   else if(d.gopen)openSet(d.gopen);
   else if(d.gbuild)buildForGig(d.gbuild);
+  else if(d.gics){const g=state.gigs.find(x=>x.id===d.gics);if(g){download(`${fileSlug(g.name)||'gig'}-${g.date}.ics`,gigIcs([g]),'text/calendar');toast('📆 Kalender-Datei erstellt – öffnen, um den Termin zu übernehmen')}}
+  else if(b.id==='gIcsAll'){const up=state.gigs.filter(g=>daysUntil(g.date)>=0).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));download('setwerk-gigs.ics',gigIcs(up),'text/calendar');toast(`📆 ${up.length} Gigs als Kalender-Datei exportiert`)}
 });
+/* Kalender-Export (.ics, RFC 5545) – entsteht komplett auf dem Gerät, kein Dienst nötig.
+   Uhrzeit „schwebend“ (ohne Zeitzone) = so, wie der DJ sie eingetragen hat; Ende = Beginn + Länge (auch über Mitternacht). */
+const fileSlug=s=>String(s||'').toLowerCase().replace(/[äöüß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'}[c])).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+function icsText(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(line){ // max. 75 Bytes pro Zeile, UTF-8-sicher
+  const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;
+  const out=[];let cur='',n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>(out.length?74:75)){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')}
+function icsDate(d){const p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`}
+function gigIcs(gigs){
+  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Setwerk//DJ-Set-Planer//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Setwerk Gigs'];
+  for(const g of gigs){
+    const[h,m]=(g.time||'22:00').split(':').map(Number),start=new Date(g.date+'T00:00');start.setHours(h||0,m||0,0,0);
+    const end=new Date(start.getTime()+(+g.len||60)*60000);
+    const T=window.tr||(x=>x),set=g.setId&&state.sets.find(s=>s.id===g.setId),open=CHECK.filter(([k])=>!(g.check&&g.check[k])).map(([,l])=>T(l));
+    const desc=[`${T(nameOf(MOODS,g.mood))} · ${T(nameOf(CURVES,g.curve))} · ${fmtDur(+g.len||60)}`,
+      set?`Set: ${set.name} (Flow-Score ${set.score})`:T('Noch kein Set – in Setwerk unter Gigs auf „Set bauen“ klicken.'),
+      g.notes?`${T('Notizen:')} ${g.notes}`:'',open.length?`${T('Packliste offen:')} ${open.join(', ')}`:T('Packliste komplett ✓'),'',`${T('Geplant mit Setwerk')} · ${SITE_URL}`].filter((x,i)=>x||i===4).join('\n');
+    L.push('BEGIN:VEVENT',`UID:${g.id}@setwerk-app.de`,`DTSTAMP:${now}`,`DTSTART:${icsDate(start)}`,`DTEND:${icsDate(end)}`,
+      `SUMMARY:${icsText('🎧 '+g.name)}`,...(g.place?[`LOCATION:${icsText(g.place)}`]:[]),`DESCRIPTION:${icsText(desc)}`,'CATEGORIES:DJ-Gig','STATUS:CONFIRMED','TRANSP:OPAQUE',
+      'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D',`DESCRIPTION:${icsText(T('Morgen:')+' '+g.name+' – '+T('Set & Packliste checken'))}`,'END:VALARM',
+      'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT3H',`DESCRIPTION:${icsText(T('In 3 Stunden:')+' '+g.name)}`,'END:VALARM','END:VEVENT');
+  }
+  L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n';
+}
 $('#tab-gigs').addEventListener('change',e=>{const k=e.target.dataset.gchk;if(!k)return;const[id,key]=k.split(':');const g=state.gigs.find(x=>x.id===id);g.check=g.check||{};g.check[key]=e.target.checked;save();
   const det=e.target.closest('details');renderGigs();const again=[...$$('#gigList details')].find(x=>x.querySelector(`[data-gchk^="${id}:"]`));if(again&&det)again.open=true});
 function buildForGig(id){
@@ -293,17 +320,19 @@ function renderLive(){
   box.innerHTML=`<div class="grid2">
   <div style="display:grid;gap:14px;align-content:start">
     <div class="card"><h2>Live-Assistent</h2><p class="sub">Beim Auflegen: Sag Setwerk, was gerade läuft – du bekommst sofort die besten nächsten Tracks.</p>
-      <div style="position:relative"><input type="search" id="liveQ" placeholder="Track suchen: Titel, Artist, 8A, 126 …" value="${esc(liveQ)}" style="width:100%">
-      ${liveQ?`<div class="dd">${state.tracks.filter(t=>(t.title+' '+t.artist+' '+t.key+' '+Math.round(t.bpm)).toLowerCase().includes(liveQ.toLowerCase())).slice(0,10).map(t=>`<div data-lset="${t.id}"><b>${esc(t.title)}</b> <span class="muted">· ${esc(t.artist)} · ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`).join('')||'<div class="muted">Nichts gefunden</div>'}</div>`:''}</div>
+      <div style="position:relative"><input type="search" id="liveQ" placeholder="Track suchen: Titel, Artist, 8A, 126 …" value="${esc(liveQ)}" style="width:100%" autocomplete="off" aria-label="Track suchen, der gerade läuft">
+      ${liveQ?`<div class="dd" role="listbox" aria-label="Treffer">${state.tracks.filter(t=>(t.title+' '+t.artist+' '+t.key+' '+Math.round(t.bpm)).toLowerCase().includes(liveQ.toLowerCase())).slice(0,10).map(t=>`<div role="option" data-lset="${t.id}"><b>${esc(t.title)}</b> <span class="muted">· ${esc(t.artist)} · ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`).join('')||'<div class="muted">Nichts gefunden</div>'}</div>`:''}</div>
       <div class="small muted" style="margin-top:8px">Vorschläge kommen aus der Quelle im Set-Builder (${src} Tracks).</div></div>
     ${cur?`<div class="livecur"><div class="small muted">LÄUFT GERADE</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(cur.title)}</div><div class="muted">${esc(cur.artist)} · ${esc(cur.genre||'')}</div>
       <div class="row" style="margin-top:10px"><b>${cur.bpm.toFixed(1)} BPM</b>${keyHtml(cur.key)}${eHtml(cur.energy)}<button class="btn sm ${fileFor(cur)?'':'dim'}" data-lplay="${cur.id}">▶</button></div></div>
     <div class="card"><h3>Wohin soll die Energie?</h3><div class="chips">${DIRS.map(([id,l])=>`<button class="chip ${L.dir===id?'on':''}" data-ldir="${id}">${l}</button>`).join('')}</div></div>`:''}
     <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Gespielt (${L.hist.length})</h3><div class="row" style="gap:6px"><button class="btn sm" id="lToSet" ${L.hist.length>1?'':'disabled'}>Als Set übernehmen</button><button class="btn sm" id="lClear" ${L.hist.length?'':'disabled'}>Leeren</button></div></div>
+      ${L.hist.length?`<div class="row" style="margin-top:8px"><button class="btn sm" id="lUndo" title="Letzten gespielten Track zurücknehmen (Taste ⌫)">↶ Letzten zurücknehmen</button></div>`:''}
       <div style="margin-top:8px;max-height:260px;overflow:auto">${L.hist.map((id,i)=>{const t=byId.get(id);return t?`<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">${i+1}.</span> ${esc(t.artist)} – ${esc(t.title)} <span class="muted">· ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`:''}).join('')||'<div class="small muted">Noch nichts gespielt.</div>'}</div></div>
   </div>
   <div class="card"><h3>${cur?'Passt als Nächstes':'Wähle links den Track, der gerade läuft'}</h3>
-    ${sugg.map(({t,x})=>`<div class="sugg"><span class="sc" style="background:${scoreColor(x.total)};font-size:14px;text-align:center;padding:6px 0">${Math.round(x.total)}</span>
+    ${sugg.length?'<p class="small muted kbdhint" style="margin:-4px 0 10px">⌨️ Tastatur: <kbd>1</kbd>–<kbd>9</kbd> = Vorschlag übernehmen · <kbd>⌫</kbd> = letzten zurück · <kbd>/</kbd> = Suche</p>':''}
+    ${sugg.map(({t,x},i)=>`<div class="sugg"><span class="sc" style="background:${scoreColor(x.total)};font-size:14px;text-align:center;padding:6px 0;position:relative">${Math.round(x.total)}${i<9?`<kbd class="kn" aria-hidden="true">${i+1}</kbd>`:''}</span>
       <div style="min-width:0"><b>${esc(t.title)}</b><div class="small muted">${esc(t.artist)} · ${esc(t.genre||'—')}</div>
       <div class="row" style="gap:6px;margin-top:4px"><span class="pill" style="border-color:${x.k.s>=.8?'var(--good)':x.k.s>=.45?'var(--mid)':'var(--bad)'}">${cur.key||'?'}→${t.key||'?'} ${x.k.l}</span><span class="pill">BPM ${x.bp.d>=0?'+':''}${x.bp.d.toFixed(1)}%</span><span class="pill">Energie ${t.energy-cur.energy>=0?'+':''}${t.energy-cur.energy}</span></div></div>
       <div class="row" style="gap:6px">${keyHtml(t.key)}<button class="btn sm ${fileFor(t)?'':'dim'}" data-lplay="${t.id}">▶</button><button class="btn sm pri" data-lset="${t.id}">Als Nächstes ✓</button></div></div>`).join('')||(cur?'<div class="muted">Keine Vorschläge in der Quelle.</div>':'<div class="empty">🎧<br>Such oben links nach dem aktuellen Track.</div>')}
@@ -315,6 +344,7 @@ $('#live').addEventListener('click',e=>{const el=e.target.closest('[data-lset],[
   if(d.lset)liveSet(d.lset);
   else if(d.ldir){state.live.dir=d.ldir;save();renderLive()}
   else if(d.lplay)playTrack(d.lplay);
+  else if(el.id==='lUndo'){const L=state.live;const t=state.tracks.find(x=>x.id===L.hist[L.hist.length-1]);L.hist.pop();L.cur=L.hist[L.hist.length-1]||null;save();renderLive();if(t)toast(`↶ „${t.title}“ zurückgenommen`)}
   else if(el.id==='lClear')armed(el,()=>{state.live={cur:null,hist:[],dir:state.live.dir};save();renderLive()},'Leeren?');
   else if(el.id==='lToSet'){const L=state.live;const byId=new Map(state.tracks.map(t=>[t.id,t]));const ids=L.hist.filter(id=>byId.has(id));
     state.set={ids,pool:state.tracks.map(t=>t.id),mood:state.mood,curve:state.curve,ppt:+$('#ppt').value,ms:0,seed:0,targets:ids.map(id=>byId.get(id).energy),chapters:null,gigId:null,savedId:null};

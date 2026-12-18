@@ -1,19 +1,19 @@
 {
- "web": 13,
+ "web": 14,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 108094,
-   "sha256": "a2c092f082e5fc6387d9e173d9ec9065e9bb7f4d1700039a7f2e77f704682bd4"
+   "size": 108563,
+   "sha256": "3260f12b1aaf7a752651cdca0c1529791dc767d527daad1f2cb2ada2d8ee5943"
   },
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 59342,
-   "sha256": "db21f49e82e8defbf978967f730dccffa97816757ec22478387e64bd6c6b3a9c"
+   "size": 63758,
+   "sha256": "f12caff279cc924425f0546548ca2fae08cca553a0a8b4541a2077dc2a4d1bc1"
   },
   {
    "path": "account.js",
@@ -64,10 +64,16 @@
    "sha256": "616bd95645359f0b91d30e9621f7fee7382a630e158a3069fe4f0ed56db6081d"
   },
   {
+   "path": "tasten.js",
+   "url": "app/tasten.js",
+   "size": 2782,
+   "sha256": "cdf9a5c36bb2a1946a9bdccc693db19e91966074b423ef09dd0307c33fa0615c"
+  },
+  {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 65186,
-   "sha256": "933a4a660bc565bf19d7485c0d09a2f6661cf90df32e5982222ba991f1d7daa0"
+   "size": 66557,
+   "sha256": "ec3ae890d6b43041ba062089bd270ebadd142ef1b9add6da6b12ad404274ba52"
   },
   {
    "path": "manifest.webmanifest",

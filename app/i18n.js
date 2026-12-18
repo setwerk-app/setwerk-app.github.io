@@ -62,6 +62,11 @@ const D=new Map(Object.entries({
 'DJ-Name, Event und Akzentfarbe kommen aus „Branding für PDF“ unter dem Set.':'DJ name, event and accent colour come from “Branding for PDF” below the set.',
 '⬇ Bild speichern':'⬇ Save image','📤 Teilen':'📤 Share','📸 Set-Story gespeichert':'📸 Set story saved','Vorschau der Set-Story':'Set story preview',
 'MEIN SET':'MY SET','Mein Set':'My set','ENERGIEKURVE':'ENERGY CURVE','TRACKLISTE':'TRACKLIST','weitere Tracks':'more tracks','Geplant mit Setwerk':'Planned with Setwerk',
+// Übergangs-Check: Brücken im Set & Verlauf
+'🌉 Brücke suchen':'🌉 Find bridge','Brücken-Tracks und Mix-Tipp für diesen Übergang':'Bridge tracks and mix tip for this transition',
+'🌉 Im Set einfügen':'🌉 Insert into set','← Zurück zum Set':'← Back to set','Dieser Übergang ist':'This transition is','in deinem aktuellen Set.':'in your current set.','Nr. {n}':'No. {n}',
+'Diese Tracks passen zu beiden – ein Klick setzt die Brücke im Set zwischen A und B:':'These tracks fit both – one click puts the bridge between A and B in your set:',
+'🕘 Zuletzt geprüft:':'🕘 Recently checked:','Verlauf leeren':'Clear history',
 // Kopf & Navigation
 'Setwerk – DJ-Set-Planer':'Setwerk – DJ set planner',
 'Sets, in denen jeder Übergang sitzt.':'Sets where every transition lands.',
@@ -352,6 +357,7 @@ const RX=[
  [/^Must-Play (.+) entfernen$/,m=>`Remove must-play ${m[1]}`],
  [/^↶ „(.+)“ zurückgenommen$/,m=>`↶ “${m[1]}” taken back`],
  [/^▶ (\d): „(.+)“ läuft jetzt$/,m=>`▶ ${m[1]}: “${m[2]}” is playing now`],
+ [/^🌉 „(.+)“ eingefügt · Übergänge jetzt (\d+) und (\d+) · ↶ Rückgängig im Set$/,m=>`🌉 “${m[1]}” inserted · transitions now ${m[2]} and ${m[3]} · ↶ Undo in the set`],
  [/^🔒 (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'🔒 '+x}],
  [/^Track (\d+)\/(\d+) · noch ca\. (.+)$/,m=>`Track ${m[1]}/${m[2]} · approx. ${m[3]} left`],
  [/^(.+) ist Teil von Setwerk Pro$/,m=>`${T(m[1])} is part of Setwerk Pro`],

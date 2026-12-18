@@ -14,6 +14,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 ## Für nächstes Release
 - ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
 - 📆 Gigs in den Kalender (.ics) & ⌨️ Tastatur im Live-Assistenten (1–9, ⌫, /, Pfeiltasten) – Zeile für den CHANGELOG.
+- 🌉 Brücke suchen direkt im Set + mit einem Klick einfügen, 🕘 Verlauf im Übergangs-Check – Zeile für den CHANGELOG.
 - ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
 - 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
@@ -42,6 +43,16 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   - Tastatur-Hinweis und Badges auf Touch-Geräten ausgeblendet.
 - SW v14 (v13 ist in PR #10 – beim Mergen in sw.js/version.json die höhere Nummer behalten und `python3 tools/build-version.py` laufen lassen).
 - Getestet: Playwright DE + EN, Desktop + Handy; .ics mit Python-`icalendar` geparst (Mitternacht 23:00 + 2 h → 01:00, Komma/Semikolon/Zeilenumbruch, Emoji, lange Namen, 2 Alarme); Tastatur: `/`, Pfeiltasten + Enter, `3`, `⌫`, Ziffern im Eingabefeld ignoriert, Esc, Übergangs-Check mit Umbruch, Dialog blockiert; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
+### 2026-12-17 – Brücken direkt im Set & Verlauf im Übergangs-Check (Branch `claude/2026-12-17-bruecken-im-set`)
+- Alles in `app/mixcheck.js` (+ CSS in `app/index.html`), damit es nicht mit den offenen PRs #10/#11 kollidiert.
+- **🌉 Brücke suchen im Set:** Übergänge unter 65 Punkten bekommen in der Trackliste einen Knopf. Er öffnet den Übergangs-Check mit A und B vorausgewählt (`renderSet` wird wie in pro.js umhüllt, Knöpfe per DOM ergänzt).
+- **Im Set einfügen:** Stehen A und B direkt hintereinander im aktuellen Set, zeigt der Check „Dieser Übergang ist Nr. n in deinem Set“ + „← Zurück zum Set“, und jeder Brücken-Track hat „🌉 Im Set einfügen“ (nur wenn er noch nicht im Set ist).
+  - Einfügen mit `pushUndo()`, Pool, Energieziele (Mittelwert) und Kapitelgrenzen werden mitgeführt (Brücke an einer Kapitelgrenze gehört zum vorderen Kapitel).
+  - Danach zurück zum Set, neuer Track kurz grün markiert, Toast mit den beiden neuen Übergangs-Scores.
+  - Brücken-Tracks haben jetzt auch ▶ zum Probehören.
+- **🕘 Zuletzt geprüft:** die letzten 8 Paare mit Score als Chips unter den Slots (bis zu 6 sichtbar), Klick stellt den Check wieder her, ✕ leert. Gespeichert unter eigenem Schlüssel `setwerk.mcHist` (nur Gerät, nicht Teil von Backup/Sync).
+- SW v15 (v13 in PR #10, v14 in PR #11 – beim Mergen die höchste Nummer behalten und `python3 tools/build-version.py` laufen lassen).
+- Getestet: Playwright DE + EN, Desktop + Handy: Knopf nur an schwachen Übergängen, Einfügen (z. B. 11 → 58 + 48), Reihenfolge A/B bleibt, Rückgängig, Kapitelgrenze (Summen stimmen), Verlauf inkl. Reload & Leeren; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
 
 ### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
 - Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
@@ -117,7 +128,9 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 
 ## Ideenliste (nächste Durchläufe)
 - **Set-Builder:** Must-Plays pro Gig speichern (heute global); „Nicht spielen“-Liste (Gegenstück zu Must-Plays).
-- **Übergangs-Check:** Brücke direkt als Set (A → Brücke → B) übernehmen; Verlauf der letzten Checks.
+- **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
+- **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
+- **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren, Uhrzeit-Anzeige ab Gig-Beginn.
 - **Library Health:** Tracks ohne BPM/Key auflisten und gezielt nachbearbeiten.
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).

@@ -1,13 +1,13 @@
 {
- "web": 14,
+ "web": 15,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 108563,
-   "sha256": "3260f12b1aaf7a752651cdca0c1529791dc767d527daad1f2cb2ada2d8ee5943"
+   "size": 109530,
+   "sha256": "b97ae4172bd307cee7d62c9de7e98a356bf3267dfd0c62b59a187809dff8a6c7"
   },
   {
    "path": "extra.js",
@@ -36,8 +36,8 @@
   {
    "path": "mixcheck.js",
    "url": "app/mixcheck.js",
-   "size": 9912,
-   "sha256": "9cd49f2a8055b20726c46f677216aab1c3ce262b679257d4567342c0bad917d8"
+   "size": 14140,
+   "sha256": "f124d4ee6a0f1d95dd1ffd3cb21da1fd77ea27b463e049158642e949f086f781"
   },
   {
    "path": "mixplay.js",
@@ -72,8 +72,8 @@
   {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 66557,
-   "sha256": "ec3ae890d6b43041ba062089bd270ebadd142ef1b9add6da6b12ad404274ba52"
+   "size": 67400,
+   "sha256": "eb7cb089166401800eda745e21f67f4a814c2288cd1601a1c0114f1ee48bb05b"
   },
   {
    "path": "manifest.webmanifest",

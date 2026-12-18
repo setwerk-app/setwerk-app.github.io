@@ -4,6 +4,12 @@
    Übergängen – Brücken-Tracks, die zwischen A und B vermitteln. Läuft komplett lokal. */
 (()=>{
 const MC={a:null,b:null,qa:'',qb:''};
+// Verlauf der letzten Checks (nur auf diesem Gerät, eigener Schlüssel – gehört nicht zur Bibliothek)
+const HK='setwerk.mcHist';
+let hist=[];try{hist=JSON.parse(localStorage.getItem(HK)||'[]').filter(h=>h&&h.a&&h.b)}catch(_){}
+function remember(a,b,s){hist=[{a:a.id,b:b.id,s},...hist.filter(h=>!(h.a===a.id&&h.b===b.id))].slice(0,8);try{localStorage.setItem(HK,JSON.stringify(hist))}catch(_){}}
+// Wo stehen A und B direkt hintereinander im aktuellen Set? (-1 = nicht)
+function setPos(a,b){const ids=state.set&&state.set.ids;if(!ids)return-1;for(let i=1;i<ids.length;i++)if(ids[i-1]===a.id&&ids[i]===b.id)return i;return-1}
 const byId=id=>state.tracks.find(t=>t.id===id);
 const lvl=s=>s>=.8?'var(--good)':s>=.45?'var(--mid)':'var(--bad)';
 const verdict=s=>s>=85?'✅ Passt hervorragend – du kannst lange überblenden.':s>=65?'👍 Passt gut – mit etwas Vorsicht mixen.':'⚠️ Schwieriger Übergang – kurz und knackig wechseln oder einen Brücken-Track dazwischen spielen.';
@@ -53,11 +59,13 @@ function resultHtml(a,b){
     <ol class="steps">${t.steps.map(z=>`<li>${z}</li>`).join('')}</ol>
     <div>⏱ ${t.tempo}</div><div style="margin-top:6px">${t.keyNote}</div>${t.eNote?`<div style="margin-top:6px">${t.eNote}</div>`:''}
     ${canBlend?`<div style="margin-top:10px"><button class="btn sm pri" id="mcBlend">▶ Übergang anhören</button> <span class="small muted">beat-angepasst, mit Bass-Swap</span></div>`:'<div class="small muted" style="margin-top:8px">Tipp: Unter „Bibliothek“ den Musikordner verbinden, dann kannst du dir den Übergang anhören.</div>'}</div>`;
+  const pos=setPos(a,b);
+  if(pos>0)h+=`<div class="mcinset">🗂️ <span>Dieser Übergang ist <b>Nr. ${pos}</b> in deinem aktuellen Set.</span><button class="btn sm" id="mcToSet">← Zurück zum Set</button></div>`;
   if(s<75){
     const br=bridges(a,b).filter(o=>o.sc>s);
-    if(br.length)h+=`<h3 style="margin:18px 0 4px">🌉 Brücken-Tracks</h3><p class="small muted" style="margin:0 0 8px">Diese Tracks passen zu beiden – spiel einen davon zwischen A und B:</p>${br.map(o=>`<div class="sugg"><span class="sc" style="background:${scoreColor(o.sc)};font-size:14px;text-align:center;padding:6px 0">${Math.round(o.sc)}</span>
+    if(br.length)h+=`<h3 style="margin:18px 0 4px">🌉 Brücken-Tracks</h3><p class="small muted" style="margin:0 0 8px">${pos>0?'Diese Tracks passen zu beiden – ein Klick setzt die Brücke im Set zwischen A und B:':'Diese Tracks passen zu beiden – spiel einen davon zwischen A und B:'}</p>${br.map(o=>`<div class="sugg"><span class="sc" style="background:${scoreColor(o.sc)};font-size:14px;text-align:center;padding:6px 0">${Math.round(o.sc)}</span>
       <div style="min-width:0"><b>${esc(o.t.title)}</b><div class="small muted">${esc(o.t.artist)} · ${o.t.bpm.toFixed(1)} BPM</div><div class="row" style="gap:6px;margin-top:4px"><span class="pill" style="border-color:${scoreColor(o.x1.total)}">A → <span class="nb">${Math.round(o.x1.total)}</span></span><span class="pill" style="border-color:${scoreColor(o.x2.total)}">→ B <span class="nb">${Math.round(o.x2.total)}</span></span></div></div>
-      <div class="row" style="gap:6px">${keyHtml(o.t.key)}<button class="btn sm" data-mcb="${o.t.id}">Als B prüfen</button></div></div>`).join('')}`;
+      <div class="row" style="gap:6px">${keyHtml(o.t.key)}<button class="btn sm ${fileFor(o.t)?'':'dim'}" data-mcplay="${o.t.id}" title="Abspielen" aria-label="Abspielen">▶</button>${pos>0&&!state.set.ids.includes(o.t.id)?`<button class="btn sm pri" data-mcins="${o.t.id}">🌉 Im Set einfügen</button>`:''}<button class="btn sm" data-mcb="${o.t.id}">Als B prüfen</button></div></div>`).join('')}`;
   }
   h+=`<div class="row" style="gap:8px;margin-top:14px"><button class="btn sm" id="mcLive">🎚️ A im Live-Assistenten starten</button><button class="btn sm" id="mcOther">🔁 Andere Partner für A</button></div>`;
   return h;
@@ -68,13 +76,17 @@ function renderMixCheck(){
   if(MC.a&&!byId(MC.a))MC.a=null;if(MC.b&&!byId(MC.b))MC.b=null;
   const a=MC.a&&byId(MC.a),b=MC.b&&byId(MC.b);
   let body='';
-  if(a&&b)body=resultHtml(a,b);
+  if(a&&b){body=resultHtml(a,b);remember(a,b,Math.round(trans(a,b,b.energy).total))}
   else if(a)body=`<h3 style="margin:16px 0 8px">Beste Partner für <span class="nb" style="text-transform:none;letter-spacing:0;color:var(--text)">${esc(a.title)}</span></h3>${partners(a).map(({t,x})=>`<div class="sugg"><span class="sc" style="background:${scoreColor(x.total)};font-size:14px;text-align:center;padding:6px 0">${Math.round(x.total)}</span>
       <div style="min-width:0"><b>${esc(t.title)}</b><div class="small muted">${esc(t.artist)} · ${t.bpm.toFixed(1)} BPM · ${esc(t.genre||'—')}</div></div>
       <div class="row" style="gap:6px">${keyHtml(t.key)}<button class="btn sm pri" data-mcb="${t.id}">Prüfen</button></div></div>`).join('')}`;
   else body='<div class="small muted" style="margin-top:12px">Tipp: Wähle nur Track A – dann schlägt dir Setwerk die besten Partner vor.</div>';
   box.innerHTML=`<div class="card" style="margin-top:20px"><h2>🔀 Übergangs-Check</h2><p class="sub">Passen zwei Tracks zusammen? Wähle, was läuft und was kommen soll – Setwerk bewertet den Übergang und zeigt dir, wie du ihn mixt.</p>
-    <div class="mcgrid">${slotHtml('a')}<button class="btn" id="mcSwap" title="A und B tauschen" aria-label="A und B tauschen" ${a||b?'':'disabled'}>⇄</button>${slotHtml('b')}</div>${body}</div>`;
+    <div class="mcgrid">${slotHtml('a')}<button class="btn" id="mcSwap" title="A und B tauschen" aria-label="A und B tauschen" ${a||b?'':'disabled'}>⇄</button>${slotHtml('b')}</div>${histHtml(a,b)}${body}</div>`;
+}
+function histHtml(a,b){
+  const hs=hist.filter(h=>byId(h.a)&&byId(h.b)&&!(a&&b&&h.a===a.id&&h.b===b.id)).slice(0,6);if(!hs.length)return'';
+  return`<div class="mchist"><span class="small muted">🕘 Zuletzt geprüft:</span>${hs.map(h=>{const x=byId(h.a),y=byId(h.b);return`<button class="mchip2" data-mchist="${h.a}|${h.b}" title="${esc(x.title)} → ${esc(y.title)}"><i style="background:${scoreColor(h.s)}">${h.s}</i><span>${esc(x.title)}</span> → <span>${esc(y.title)}</span></button>`}).join('')}<button class="btn sm" id="mcHistClr" title="Verlauf leeren" aria-label="Verlauf leeren">✕</button></div>`;
 }
 function pick(side,id){MC[side]=id;if(side==='a')MC.qa='';else MC.qb='';renderMixCheck();
   const next=!MC.a?'#mcQa':!MC.b?'#mcQb':null;if(next)$(next)?.focus()}
@@ -92,7 +104,7 @@ host.addEventListener('keydown',e=>{
   else if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.mca||e.target.dataset.mcb)){e.preventDefault();e.target.click()}
 });
 host.addEventListener('click',e=>{
-  const el=e.target.closest('[data-mca],[data-mcb],[data-mcclr],[data-mcplay],#mcSwap,#mcBlend,#mcLive,#mcOther');if(!el||!el.closest('#mixCheck'))return;const d=el.dataset;
+  const el=e.target.closest('[data-mca],[data-mcb],[data-mcclr],[data-mcplay],[data-mcins],[data-mchist],#mcSwap,#mcBlend,#mcLive,#mcOther,#mcToSet,#mcHistClr');if(!el||!el.closest('#mixCheck'))return;const d=el.dataset;
   if(d.mca)pick('a',d.mca);
   else if(d.mcb){pick('b',d.mcb);$('#mixCheck').scrollIntoView({block:'start',behavior:'smooth'})}
   else if(d.mcclr){MC[d.mcclr]=null;renderMixCheck();$('#mcQ'+d.mcclr)?.focus()}
@@ -101,7 +113,30 @@ host.addEventListener('click',e=>{
   else if(el.id==='mcBlend'){const a=byId(MC.a),b=byId(MC.b);if(a&&b)playBlendPair(a,b,trans(a,b,b.energy),`🔀 ${a.title} → ${b.title}`)}
   else if(el.id==='mcLive'){liveSet(MC.a);scrollTo({top:0,behavior:'smooth'});toast('Track A läuft jetzt im Live-Assistenten')}
   else if(el.id==='mcOther'){MC.b=null;renderMixCheck()}
+  else if(d.mchist){const[x,y]=d.mchist.split('|');MC.a=x;MC.b=y;MC.qa=MC.qb='';renderMixCheck()}
+  else if(el.id==='mcHistClr'){hist=[];try{localStorage.removeItem(HK)}catch(_){}renderMixCheck()}
+  else if(el.id==='mcToSet')backToSet(setPos(byId(MC.a),byId(MC.b)));
+  else if(d.mcins){const a=byId(MC.a),b=byId(MC.b),c=byId(d.mcins),i=a&&b?setPos(a,b):-1;if(!c||i<0)return;
+    pushUndo();state.set.ids.splice(i,0,c.id);if(state.set.pool&&!state.set.pool.includes(c.id))state.set.pool.push(c.id);
+    if(state.set.chapters)for(const ch of state.set.chapters){if(i>ch.start&&i<=ch.start+ch.n)ch.n++;else if(ch.start>=i)ch.start++}
+    if(state.set.targets&&state.set.targets.length>=i)state.set.targets.splice(i,0,(state.set.targets[i-1]+state.set.targets[i]||c.energy*2)/2);
+    openAlt=-1;save();renderSet();backToSet(i,true);
+    const ev=evalSet(),s1=Math.round(ev.tx[i-1].total),s2=Math.round(ev.tx[i].total);toast(`🌉 „${c.title}“ eingefügt · Übergänge jetzt ${s1} und ${s2} · ↶ Rückgängig im Set`)}
 });
+// Zurück zum Set-Builder und den Übergang zeigen
+function backToSet(i,flash){goTab('build');requestAnimationFrame(()=>{const tx=$$('#result .tx')[Math.max(0,i-1)];if(!tx)return;tx.scrollIntoView({block:'center',behavior:'smooth'});
+  if(flash){const n=$$('#result .tr')[i];if(n){n.classList.add('flash');setTimeout(()=>n.classList.remove('flash'),2200)}}})}
+// Im Set: schwache Übergänge bekommen „🌉 Brücke suchen“
+function bridgeButtons(){
+  const ev=state.set&&evalSet();if(!ev)return;
+  $$('#result .tx').forEach((tx,k)=>{const x=ev.tx[k];if(!x||x.total>=65||tx.querySelector('[data-mcbridge]'))return;
+    tx.insertAdjacentHTML('beforeend',`<button class="btn sm txbridge" data-mcbridge="${k+1}" title="Brücken-Tracks und Mix-Tipp für diesen Übergang">🌉 Brücke suchen</button>`)});
+}
+const _renderSet=renderSet;
+renderSet=function(){const r=_renderSet.apply(this,arguments);bridgeButtons();return r};
+$('#result').addEventListener('click',e=>{const b=e.target.closest('[data-mcbridge]');if(!b||!state.set)return;e.stopPropagation();
+  const i=+b.dataset.mcbridge,ids=state.set.ids;MC.a=ids[i-1];MC.b=ids[i];MC.qa=MC.qb='';goTab('live');
+  requestAnimationFrame(()=>{renderMixCheck();$('#mixCheck').scrollIntoView({block:'start',behavior:'smooth'})})});
 document.addEventListener('click',e=>{if(!e.target.closest('#mixCheck .mcslot')&&(MC.qa||MC.qb)){MC.qa=MC.qb='';$$('#mcDdA,#mcDdB').forEach(x=>x.innerHTML='')}});
 if($('nav button.on')?.dataset.tab==='live')renderMixCheck();
 window.renderMixCheck=renderMixCheck;

@@ -1,13 +1,13 @@
 {
- "web": 15,
+ "web": 16,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 109530,
-   "sha256": "b97ae4172bd307cee7d62c9de7e98a356bf3267dfd0c62b59a187809dff8a6c7"
+   "size": 112246,
+   "sha256": "ac1788c51ae6b9b61aa9b2976133cac5e688841fc70042d93e28ecbda04805fe"
   },
   {
    "path": "extra.js",
@@ -36,8 +36,8 @@
   {
    "path": "mixcheck.js",
    "url": "app/mixcheck.js",
-   "size": 14140,
-   "sha256": "f124d4ee6a0f1d95dd1ffd3cb21da1fd77ea27b463e049158642e949f086f781"
+   "size": 14195,
+   "sha256": "ad7c71caad76a344552b84386340acf76c0eca517c5754ce1a4003229f78dd91"
   },
   {
    "path": "mixplay.js",
@@ -60,8 +60,8 @@
   {
    "path": "pro.js",
    "url": "app/pro.js",
-   "size": 22272,
-   "sha256": "616bd95645359f0b91d30e9621f7fee7382a630e158a3069fe4f0ed56db6081d"
+   "size": 22315,
+   "sha256": "7c8d1d9c28a10958b536bf30fccccf6d39fe572f55e0189bd739c052c00578f8"
   },
   {
    "path": "tasten.js",
@@ -72,8 +72,8 @@
   {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 67400,
-   "sha256": "eb7cb089166401800eda745e21f67f4a814c2288cd1601a1c0114f1ee48bb05b"
+   "size": 68556,
+   "sha256": "5d296b2b3a8d859ef8e346d04dcfd3b4551e7c4df803429876ec405ddac3d005"
   },
   {
    "path": "manifest.webmanifest",

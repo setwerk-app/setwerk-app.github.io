@@ -92,6 +92,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .mchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;font-size:13px;max-width:100%}
 .mchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mchip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:999px}.mchip button:hover{color:var(--text);background:#ffffff14}
 .mustadd{position:relative}.mustadd input{width:100%}
+.mchip.ban{border-color:#ff5d7355}.bansec{margin-top:12px}.bansec summary{cursor:pointer;font-weight:700;font-size:14px}
 .mustres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0008;overflow:hidden}
 .mustres div{padding:8px 12px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:10px}.mustres div[aria-selected=true],.mustres div:hover{background:var(--panel2)}.mustres small{color:var(--muted);white-space:nowrap}
 .tx{display:flex;gap:8px;align-items:center;padding:4px 0 4px 46px;font-size:12px;color:var(--muted);flex-wrap:wrap}
@@ -128,6 +129,7 @@ details.coach{margin:0 0 6px 46px}details.coach summary{font-size:12px;margin:2p
 .steps{margin:6px 0;padding-left:18px}.steps li{margin:4px 0}
 .altbox{margin:4px 0 8px 46px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
 .alt{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line)}.alt:last-child{border:0}
+@media(max-width:600px){.alt{grid-template-columns:auto 1fr auto;row-gap:6px}.alt>.row{grid-column:2}.alt>button{grid-column:3;grid-row:1/3;align-self:center}}
 .setcard{display:flex;gap:14px;align-items:center;background:var(--panel2);border-radius:12px;padding:12px 14px;margin-bottom:8px;flex-wrap:wrap}
 .sbadge{width:54px;height:54px;border:2px solid;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.sbadge b{font-size:20px;line-height:1}.sbadge span{font-size:9px;text-transform:uppercase;color:var(--muted)}
 input.rename{background:none;border:1px solid transparent;font-weight:700;font-size:15px;padding:2px 4px;border-radius:6px;width:100%}input.rename:hover,input.rename:focus{border-color:var(--line);background:var(--bg)}
@@ -276,6 +278,11 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(-
         <div id="mustList" class="mustlist"></div>
         <div class="mustadd"><input type="search" id="mustQ" placeholder="Track suchen und hinzufügen …" autocomplete="off" aria-label="Must-Play suchen" aria-controls="mustRes" aria-expanded="false" role="combobox" aria-autocomplete="list"><div id="mustRes" class="mustres" role="listbox" aria-label="Treffer" hidden></div></div>
         <p class="small muted" style="margin:6px 0 0">Setwerk setzt sie dorthin, wo ihre Energie zur Kurve passt, und baut die Übergänge drumherum. Im fertigen Set hält 📌 einen Track beim Neu-Würfeln an seinem Platz.</p>
+        <details class="bansec" id="banSec"><summary>🚫 Nicht spielen<span id="banCnt"></span> <span class="muted small">– kommen nie ins Set</span></summary>
+          <div id="banList" class="mustlist" style="margin-top:8px"></div>
+          <div class="mustadd"><input type="search" id="banQ" placeholder="Track suchen, der nie laufen soll …" autocomplete="off" aria-label="Nicht-spielen-Track suchen" aria-controls="banRes" aria-expanded="false" role="combobox" aria-autocomplete="list"><div id="banRes" class="mustres" role="listbox" aria-label="Treffer" hidden></div></div>
+          <p class="small muted" style="margin:6px 0 0">Gilt überall: Set bauen, Alternativen ⇄, Set-Doktor, Live-Assistent und Brücken-Tracks. Praktisch für ausgenudelte Hits, Tracks mit schlechter Qualität oder Songs, die der Veranstalter nicht will. Auch direkt im Set über ⇄ → „🚫 Nie wieder“.</p>
+        </details>
       </div>
       <button class="btn pri big" id="go">⚡ Set bauen</button>
       <p class="small muted" id="hint" style="margin:10px 0 0"></p>
@@ -456,9 +463,9 @@ function moodFit(t,m){
 
 /* ================= State & persistence ================= */
 const LS='setwerk.v1';
-const state={tracks:[],crates:[],brand:{dj:'',title:'',event:'',color:'#ff5c39',logo:''},set:null,mood:'open',curve:'journey',src:'all',halftime:'auto',sets:[],gigs:[],chapters:[],chaptersOn:false,must:[],live:{cur:null,hist:[],dir:'hold'}};
-function save(){libVer++;state.crates.forEach(c=>delete c._busy);try{localStorage.setItem(LS,JSON.stringify({tracks:state.tracks,crates:state.crates,brand:state.brand,mood:state.mood,curve:state.curve,halftime:state.halftime,sets:state.sets,gigs:state.gigs,chapters:state.chapters,chaptersOn:state.chaptersOn,must:state.must,live:state.live,cur:state.set}))}catch(e){toast('Hinweis: Speichern im Browser nicht möglich (zu groß?)')}}
-function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){Object.assign(state,{tracks:d.tracks||[],crates:d.crates||[],brand:Object.assign(state.brand,d.brand||{}),mood:d.mood||'open',curve:d.curve||'journey',halftime:d.halftime||'auto',sets:d.sets||[],gigs:d.gigs||[],chapters:d.chapters||[],chaptersOn:!!d.chaptersOn,must:d.must||[],live:d.live||{cur:null,hist:[],dir:'hold'},set:d.cur||null})}}catch(e){}state.tracks.forEach(prep);$('#halftime').value=state.halftime}
+const state={tracks:[],crates:[],brand:{dj:'',title:'',event:'',color:'#ff5c39',logo:''},set:null,mood:'open',curve:'journey',src:'all',halftime:'auto',sets:[],gigs:[],chapters:[],chaptersOn:false,must:[],ban:[],live:{cur:null,hist:[],dir:'hold'}};
+function save(){libVer++;state.crates.forEach(c=>delete c._busy);try{localStorage.setItem(LS,JSON.stringify({tracks:state.tracks,crates:state.crates,brand:state.brand,mood:state.mood,curve:state.curve,halftime:state.halftime,sets:state.sets,gigs:state.gigs,chapters:state.chapters,chaptersOn:state.chaptersOn,must:state.must,ban:state.ban,live:state.live,cur:state.set}))}catch(e){toast('Hinweis: Speichern im Browser nicht möglich (zu groß?)')}}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){Object.assign(state,{tracks:d.tracks||[],crates:d.crates||[],brand:Object.assign(state.brand,d.brand||{}),mood:d.mood||'open',curve:d.curve||'journey',halftime:d.halftime||'auto',sets:d.sets||[],gigs:d.gigs||[],chapters:d.chapters||[],chaptersOn:!!d.chaptersOn,must:d.must||[],ban:d.ban||[],live:d.live||{cur:null,hist:[],dir:'hold'},set:d.cur||null})}}catch(e){}state.tracks.forEach(prep);$('#halftime').value=state.halftime}
 function prep(t){const k=t.key;t.kn=k?parseInt(k):0;t.kl=k?k.slice(-1):'';return t}
 
 /* ================= Energy estimate ================= */
@@ -639,7 +646,7 @@ function crateDesc(c){const p=[];if(c.genres)p.push('Genre: '+c.genres);if(c.bmi
 
 /* ================= Set generation (beam search) ================= */
 const srcSel=new Set(); // empty = whole library
-function sourceTracks(){for(const id of[...srcSel])if(!state.crates.find(c=>c.id===id))srcSel.delete(id);return srcSel.size?mergeUnion([...srcSel]).ts:state.tracks}
+function sourceTracks(){for(const id of[...srcSel])if(!state.crates.find(c=>c.id===id))srcSel.delete(id);const ts=srcSel.size?mergeUnion([...srcSel]).ts:state.tracks,B=state.ban&&state.ban.length?new Set(state.ban):null;return B?ts.filter(t=>!B.has(t.id)):ts}
 function renderSource(){
   for(const id of[...srcSel])if(!state.crates.find(c=>c.id===id))srcSel.delete(id);
   const groups=[['📦','Smart Crates',state.crates.filter(c=>!c.kind)],['🔗','Zusammengeführt',state.crates.filter(c=>c.kind==='merge')],...['Serato','Rekordbox','Traktor','Setwerk'].map(f=>['💿',f+'-Crates',state.crates.filter(c=>c.kind==='list'&&c.from===f)])].filter(g=>g[2].length);
@@ -695,7 +702,7 @@ function generate(seed=Date.now(),opts={}){
   const t0=performance.now();
   const byId=new Map(state.tracks.map(t=>[t.id,t])),seenSong=new Set();
   const pins=(opts.pins||[]).map(p=>({t:byId.get(p.id),i:p.i})).filter(p=>p.t&&p.t.bpm>0);
-  const must=(state.must||[]).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!pins.some(p=>p.t.id===t.id));
+  const B=banned(),must=(state.must||[]).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!B.has(t.id)&&!pins.some(p=>p.t.id===t.id));
   [...pins.map(p=>p.t),...must].forEach(t=>seenSong.add(songKey(t)));
   const src=sourceTracks().filter(t=>{if(!(t.bpm>0))return false;const k=songKey(t);if(seenSong.has(k))return false;seenSong.add(k);return true}); // same song twice (two files) never ends up twice in a set
   if(src.length+pins.length+must.length<3){toast('Zu wenige Tracks mit BPM in der Quelle');return}
@@ -756,7 +763,7 @@ function alternatives(i,k=3){
   const prev=ev.tracks[i-1],next=ev.tracks[i+1],tg=ev.targets[i];
   const slot=t=>{let v=0,n=0;if(prev){v+=trans(prev,t,tg).total;n++}else{v+=100*clamp(1-Math.abs(t.energy-tg)/4,0,1);n++}if(next){v+=trans(t,next,ev.targets[i+1]).total;n++}return v/n};
   const inSet=new Set(s.ids),songs=new Set(ev.tracks.map(songKey)),pool=s.pool&&s.pool.length?s.pool:state.tracks.map(t=>t.id),out=[];
-  for(const id of pool){if(inSet.has(id))continue;const t=byId.get(id);if(!t||!t.bpm)continue;const k=songKey(t);if(songs.has(k))continue;songs.add(k);out.push({t,sc:slot(t)})}
+  const B=banned();for(const id of pool){if(inSet.has(id)||B.has(id))continue;const t=byId.get(id);if(!t||!t.bpm)continue;const k=songKey(t);if(songs.has(k))continue;songs.add(k);out.push({t,sc:slot(t)})}
   out.sort((a,b)=>b.sc-a.sc);
   return{cur:slot(ev.tracks[i]),list:out.slice(0,k)};
 }
@@ -916,7 +923,7 @@ function coachHtml(i,a,b,x){
 }
 function altHtml(i){
   const{cur,list}=alternatives(i,3);
-  return`<div class="altbox"><div class="small muted" style="margin-bottom:4px">Ersatz für Slot ${i+1} – aktuell <b>${Math.round(cur)}</b> Punkte. Rangfolge nach Passung zu Vorgänger und Nachfolger:</div>${list.map(a=>`<div class="alt"><span class="sc" style="background:${scoreColor(a.sc)}">${Math.round(a.sc)}</span><div style="min-width:0"><b>${esc(a.t.title)}</b><div class="small muted">${esc(a.t.artist)} · ${a.t.bpm.toFixed(1)} BPM · ${esc(a.t.genre||'')}</div></div><span class="row" style="gap:6px">${keyHtml(a.t.key)}${eHtml(a.t.energy)}</span><button class="btn sm pri" data-pick="${i}:${a.t.id}">Einsetzen</button></div>`).join('')||'<div class="small muted">Keine weiteren Tracks in der Quelle.</div>'}</div>`;
+  return`<div class="altbox"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px"><div class="small muted" style="flex:1;min-width:200px">Ersatz für Slot ${i+1} – aktuell <b>${Math.round(cur)}</b> Punkte. Rangfolge nach Passung zu Vorgänger und Nachfolger:</div><button class="btn sm" data-ban="${i}" title="Track kommt auf die Nicht-spielen-Liste und wird durch den besten Ersatz getauscht">🚫 Nie wieder</button></div>${list.map(a=>`<div class="alt"><span class="sc" style="background:${scoreColor(a.sc)}">${Math.round(a.sc)}</span><div style="min-width:0"><b>${esc(a.t.title)}</b><div class="small muted">${esc(a.t.artist)} · ${a.t.bpm.toFixed(1)} BPM · ${esc(a.t.genre||'')}</div></div><span class="row" style="gap:6px">${keyHtml(a.t.key)}${eHtml(a.t.energy)}</span><button class="btn sm pri" data-pick="${i}:${a.t.id}">Einsetzen</button></div>`).join('')||'<div class="small muted">Keine weiteren Tracks in der Quelle.</div>'}</div>`;
 }
 function renderSet(){
   const ev=evalSet(),box=$('#result');
@@ -991,35 +998,50 @@ $('#srcBox').addEventListener('click',e=>{if(e.target.id!=='srcSave')return;
 $('#len').oninput=e=>{$('#lenV').textContent=e.target.value+' min';renderControls()};
 $('#ppt').onchange=renderControls;
 $('#go').onclick=()=>generate();
-/* Must-Plays: Suche mit Pfeiltasten, Chips zum Entfernen */
-let mustHits=[],mustSel=0;
-function renderMust(){
-  const byId=new Map(state.tracks.map(t=>[t.id,t]));state.must=(state.must||[]).filter(id=>byId.has(id));
-  $('#mustList').innerHTML=state.must.map(id=>{const t=byId.get(id);return`<span class="mchip"><span>⭐ ${esc(t.title)}${t.artist?' – '+esc(t.artist):''}</span><button data-mrm="${id}" aria-label="Must-Play ${esc(t.title)} entfernen" title="Entfernen">✕</button></span>`}).join('');
+/* Track-Listen im Set-Builder (⭐ Must-Plays, 🚫 Nicht spielen): Suche mit Pfeiltasten, Chips zum Entfernen.
+   Ein Track steht höchstens auf einer der beiden Listen. */
+const TL={
+  must:{icon:'⭐',name:'Must-Play',needBpm:true,added:t=>`⭐ „${t.title}“ ist jetzt Must-Play`},
+  ban:{icon:'🚫',name:'Nicht spielen',needBpm:false,added:t=>`🚫 „${t.title}“ kommt nie mehr ins Set`},
+};
+for(const k in TL)Object.assign(TL[k],{hits:[],sel:0});
+const banned=()=>new Set(state.ban||[]); // für alle Stellen, die Tracks vorschlagen
+function renderTL(k){
+  const L=TL[k],byId=new Map(state.tracks.map(t=>[t.id,t]));state[k]=(state[k]||[]).filter(id=>byId.has(id));
+  $('#'+k+'List').innerHTML=state[k].map(id=>{const t=byId.get(id);return`<span class="mchip${k==='ban'?' ban':''}"><span>${L.icon} ${esc(t.title)}${t.artist?' – '+esc(t.artist):''}</span><button data-tlrm="${k}:${id}" aria-label="${L.name} ${esc(t.title)} entfernen" title="Entfernen">✕</button></span>`}).join('');
+  if(k==='ban'){const n=state.ban.length;$('#banCnt').textContent=n?` (${n})`:''}
 }
-function mustSearch(){
-  const q=$('#mustQ').value.trim().toLowerCase(),box=$('#mustRes');
-  mustHits=q?state.tracks.filter(t=>!state.must.includes(t.id)&&(t.title+' '+t.artist).toLowerCase().includes(q)).slice(0,7):[];mustSel=0;
-  box.hidden=!q;$('#mustQ').setAttribute('aria-expanded',String(!!q));
-  box.innerHTML=mustHits.length?mustHits.map((t,k)=>`<div role="option" id="mh${k}" data-madd="${t.id}" aria-selected="${k===mustSel}"><span>${esc(t.title)} <span class="muted">– ${esc(t.artist||'')}</span></span><small>${t.bpm?t.bpm.toFixed(0)+' BPM':'ohne BPM'} · ${esc(t.key||'?')}</small></div>`).join(''):'<div class="muted" style="cursor:default">Kein Track gefunden</div>';
-  if(mustHits.length)$('#mustQ').setAttribute('aria-activedescendant','mh0');else $('#mustQ').removeAttribute('aria-activedescendant');
+function renderMust(){renderTL('must');renderTL('ban')}
+function tlSearch(k){
+  const L=TL[k],inp=$('#'+k+'Q'),box=$('#'+k+'Res'),q=inp.value.trim().toLowerCase();
+  L.hits=q?state.tracks.filter(t=>!state[k].includes(t.id)&&(t.title+' '+t.artist).toLowerCase().includes(q)).slice(0,7):[];L.sel=0;
+  box.hidden=!q;inp.setAttribute('aria-expanded',String(!!q));
+  box.innerHTML=L.hits.length?L.hits.map((t,i)=>`<div role="option" id="${k}h${i}" data-tladd="${k}:${t.id}" aria-selected="${i===L.sel}"><span>${esc(t.title)} <span class="muted">– ${esc(t.artist||'')}</span></span><small>${t.bpm?t.bpm.toFixed(0)+' BPM':'ohne BPM'} · ${esc(t.key||'?')}</small></div>`).join(''):'<div class="muted" style="cursor:default">Kein Track gefunden</div>';
+  if(L.hits.length)inp.setAttribute('aria-activedescendant',k+'h0');else inp.removeAttribute('aria-activedescendant');
 }
-function mustAdd(id){const t=state.tracks.find(x=>x.id===id);if(!t)return;
-  if(!(t.bpm>0))return toast('Dieser Track hat keine BPM – erst in der Bibliothek ergänzen');
-  if(!state.must.includes(id))state.must.push(id);save();renderMust();$('#mustQ').value='';mustSearch();$('#mustQ').focus();toast(`⭐ „${t.title}“ ist jetzt Must-Play`)}
-$('#mustQ').addEventListener('input',mustSearch);
-$('#mustQ').addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!mustHits.length)return;e.preventDefault();mustSel=(mustSel+(e.key==='ArrowDown'?1:-1)+mustHits.length)%mustHits.length;
-    $$('#mustRes [role=option]').forEach((o,k)=>o.setAttribute('aria-selected',String(k===mustSel)));$('#mustQ').setAttribute('aria-activedescendant','mh'+mustSel)}
-  else if(e.key==='Enter'){if(mustHits[mustSel]){e.preventDefault();mustAdd(mustHits[mustSel].id)}}
-  else if(e.key==='Escape'&&$('#mustQ').value){e.stopPropagation();$('#mustQ').value='';mustSearch()}
-});
-$('#mustQ').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#mustQ')){$('#mustRes').hidden=true;$('#mustQ').setAttribute('aria-expanded','false')}},150));
-$('#mustRes').addEventListener('mousedown',e=>{const o=e.target.closest('[data-madd]');if(o){e.preventDefault();mustAdd(o.dataset.madd)}});
-$('#mustList').addEventListener('click',e=>{const b=e.target.closest('[data-mrm]');if(!b)return;state.must=state.must.filter(id=>id!==b.dataset.mrm);save();renderMust();if(state.set)renderSet()});
+function tlAdd(k,id,quiet){const L=TL[k],t=state.tracks.find(x=>x.id===id);if(!t)return;
+  if(L.needBpm&&!(t.bpm>0))return toast('Dieser Track hat keine BPM – erst in der Bibliothek ergänzen');
+  const other=k==='must'?'ban':'must';state[other]=(state[other]||[]).filter(x=>x!==id);
+  if(!state[k].includes(id))state[k].push(id);save();renderMust();
+  if(!quiet){const inp=$('#'+k+'Q');inp.value='';tlSearch(k);inp.focus()}toast(L.added(t))}
+for(const k of Object.keys(TL)){
+  const inp=$('#'+k+'Q'),box=$('#'+k+'Res');
+  inp.addEventListener('input',()=>tlSearch(k));
+  inp.addEventListener('keydown',e=>{const L=TL[k];
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!L.hits.length)return;e.preventDefault();L.sel=(L.sel+(e.key==='ArrowDown'?1:-1)+L.hits.length)%L.hits.length;
+      box.querySelectorAll('[role=option]').forEach((o,i)=>o.setAttribute('aria-selected',String(i===L.sel)));inp.setAttribute('aria-activedescendant',k+'h'+L.sel)}
+    else if(e.key==='Enter'){if(L.hits[L.sel]){e.preventDefault();tlAdd(k,L.hits[L.sel].id)}}
+    else if(e.key==='Escape'&&inp.value){e.stopPropagation();inp.value='';tlSearch(k)}
+  });
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp){box.hidden=true;inp.setAttribute('aria-expanded','false')}},150));
+  box.addEventListener('mousedown',e=>{const o=e.target.closest('[data-tladd]');if(o){e.preventDefault();const[kk,id]=o.dataset.tladd.split(':');tlAdd(kk,id)}});
+  $('#'+k+'List').addEventListener('click',e=>{const b=e.target.closest('[data-tlrm]');if(!b)return;const[kk,id]=b.dataset.tlrm.split(':');state[kk]=state[kk].filter(x=>x!==id);save();renderMust();if(state.set)renderSet()});
+}
 $('#result').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!state.set)return;const ids=state.set.ids,d=b.dataset;
   if(b.id==='reroll'){const pins=(state.set.pins||[]).map(id=>({id,i:ids.indexOf(id)})).filter(p=>p.i>=0);return generate(Date.now(),{gigId:state.set.gigId,pins})}
+  if(d.ban!=null){const i=+d.ban,id=ids[i],alt=alternatives(i,1).list[0];tlAdd('ban',id,true);state.set.pins=(state.set.pins||[]).filter(x=>x!==id);pushUndo();
+    if(alt)ids[i]=alt.t.id;else if(ids.length>2)ids.splice(i,1);openAlt=-1;save();return renderSet()}
   if(d.pin){const P=state.set.pins=(state.set.pins||[]).filter(id=>ids.includes(id)),k=P.indexOf(d.pin);if(k>=0)P.splice(k,1);else P.push(d.pin);save();return renderSet()}
   if(b.id==='exM3u')return exportM3U();if(b.id==='exRb')return exportRekordbox();if(b.id==='exSer')return exportSeratoCrate();if(b.id==='exPdf')return exportPDF();
   if(b.id==='bLogoRm'){state.brand.logo='';save();return renderSet()}

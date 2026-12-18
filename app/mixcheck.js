@@ -31,14 +31,14 @@ function slotHtml(side){
 }
 function partners(a,n=6){
   const out=[],seen=new Set([songKey(a)]);
-  for(const x of state.tracks.filter(t=>t.id!==a.id&&t.bpm>0).map(t=>({t,x:trans(a,t,a.energy)})).sort((p,q)=>q.x.total-p.x.total)){
+  const B=banned();for(const x of state.tracks.filter(t=>t.id!==a.id&&t.bpm>0&&!B.has(t.id)).map(t=>({t,x:trans(a,t,a.energy)})).sort((p,q)=>q.x.total-p.x.total)){
     const k=songKey(x.t);if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=n)break}
   return out;
 }
 function bridges(a,b,n=3){
-  const out=[],seen=new Set([songKey(a),songKey(b)]),mid=(a.energy+b.energy)/2;
+  const out=[],seen=new Set([songKey(a),songKey(b)]),mid=(a.energy+b.energy)/2,B=banned();
   for(const c of state.tracks){
-    if(c.id===a.id||c.id===b.id||!(c.bpm>0)||seen.has(songKey(c)))continue;
+    if(c.id===a.id||c.id===b.id||!(c.bpm>0)||B.has(c.id)||seen.has(songKey(c)))continue;
     const x1=trans(a,c,mid),x2=trans(c,b,b.energy);out.push({t:c,x1,x2,sc:Math.min(x1.total,x2.total)});
   }
   out.sort((p,q)=>q.sc-p.sc);const res=[];

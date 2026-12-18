@@ -82,7 +82,7 @@ function doctorRun(opts){
   }
   if(opts.replace){
     // Schwache Übergänge: Track an der schwächeren Stelle gegen den besten Kandidaten aus dem Pool tauschen
-    const byId=byIdMap(),pool=(S.pool&&S.pool.length?S.pool:state.tracks.map(t=>t.id)).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0);
+    const byId=byIdMap(),ban=new Set(state.ban||[]),pool=(S.pool&&S.pool.length?S.pool:state.tracks.map(t=>t.id)).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!ban.has(t.id));
     for(let pass=0;pass<2;pass++)for(let p=1;p<seq.length;p++){
       if(trans(seq[p-1],seq[p],targets[p]).total>=62)continue;
       const inSet=new Set(seq.map(songKey));let bestGain=4,bestT=null,bestPos=-1;

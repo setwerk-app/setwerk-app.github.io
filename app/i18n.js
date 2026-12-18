@@ -15,6 +15,10 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Nicht spielen
+'🚫 Nicht spielen':'🚫 Do not play','– kommen nie ins Set':'– never go into a set','Nicht spielen':'Do not play','Track suchen, der nie laufen soll …':'Search a track that should never play …','Nicht-spielen-Track suchen':'Search do-not-play track',
+'Gilt überall: Set bauen, Alternativen ⇄, Set-Doktor, Live-Assistent und Brücken-Tracks. Praktisch für ausgenudelte Hits, Tracks mit schlechter Qualität oder Songs, die der Veranstalter nicht will. Auch direkt im Set über ⇄ → „🚫 Nie wieder“.':'Applies everywhere: building sets, alternatives ⇄, Set Doctor, Live assistant and bridge tracks. Handy for overplayed hits, low-quality files or songs the promoter does not want. Also right in the set via ⇄ → “🚫 Never again”.',
+'🚫 Nie wieder':'🚫 Never again','Track kommt auf die Nicht-spielen-Liste und wird durch den besten Ersatz getauscht':'Puts the track on the do-not-play list and swaps in the best replacement',
 // Must-Plays & Pins
 '⭐ Must-Plays':'⭐ Must-plays','– kommen garantiert ins Set':'– guaranteed to be in the set','Must-Plays':'Must-plays','Must-Play':'Must-play',
 'Track suchen und hinzufügen …':'Search and add a track …','Must-Play suchen':'Search must-play','Treffer':'Results','Kein Track gefunden':'No track found','ohne BPM':'no BPM','Entfernen':'Remove',
@@ -353,6 +357,8 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^🚫 „(.+)“ kommt nie mehr ins Set$/,m=>`🚫 “${m[1]}” will never go into a set again`],
+ [/^Nicht spielen (.+) entfernen$/,m=>`Remove ${m[1]} from do-not-play`],
  [/^⭐ „(.+)“ ist jetzt Must-Play$/,m=>`⭐ “${m[1]}” is now a must-play`],
  [/^Must-Play (.+) entfernen$/,m=>`Remove must-play ${m[1]}`],
  [/^↶ „(.+)“ zurückgenommen$/,m=>`↶ “${m[1]}” taken back`],

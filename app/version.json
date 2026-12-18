@@ -1,19 +1,19 @@
 {
- "web": 12,
+ "web": 16,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 99366,
-   "sha256": "94224de42233c8c344b10abab37ef6a9777b2bd9289e5f805ceb3b002f65376a"
+   "size": 112246,
+   "sha256": "ac1788c51ae6b9b61aa9b2976133cac5e688841fc70042d93e28ecbda04805fe"
   },
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 59342,
-   "sha256": "db21f49e82e8defbf978967f730dccffa97816757ec22478387e64bd6c6b3a9c"
+   "size": 63758,
+   "sha256": "f12caff279cc924425f0546548ca2fae08cca553a0a8b4541a2077dc2a4d1bc1"
   },
   {
    "path": "account.js",
@@ -36,8 +36,8 @@
   {
    "path": "mixcheck.js",
    "url": "app/mixcheck.js",
-   "size": 9912,
-   "sha256": "9cd49f2a8055b20726c46f677216aab1c3ce262b679257d4567342c0bad917d8"
+   "size": 14195,
+   "sha256": "ad7c71caad76a344552b84386340acf76c0eca517c5754ce1a4003229f78dd91"
   },
   {
    "path": "mixplay.js",
@@ -60,14 +60,20 @@
   {
    "path": "pro.js",
    "url": "app/pro.js",
-   "size": 22037,
-   "sha256": "89c4678c3a978d2b69fd64c93333b1513e3e174de24b61a204754fcbc2a6b118"
+   "size": 22315,
+   "sha256": "7c8d1d9c28a10958b536bf30fccccf6d39fe572f55e0189bd739c052c00578f8"
+  },
+  {
+   "path": "tasten.js",
+   "url": "app/tasten.js",
+   "size": 2782,
+   "sha256": "cdf9a5c36bb2a1946a9bdccc693db19e91966074b423ef09dd0307c33fa0615c"
   },
   {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 59144,
-   "sha256": "122b6ee63c3d04f139905e2266c6a148a809cc50b98b2e96cd77f93fa0a853bf"
+   "size": 68556,
+   "sha256": "5d296b2b3a8d859ef8e346d04dcfd3b4551e7c4df803429876ec405ddac3d005"
   },
   {
    "path": "manifest.webmanifest",

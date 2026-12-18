@@ -15,6 +15,14 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Must-Plays & Pins
+'⭐ Must-Plays':'⭐ Must-plays','– kommen garantiert ins Set':'– guaranteed to be in the set','Must-Plays':'Must-plays','Must-Play':'Must-play',
+'Track suchen und hinzufügen …':'Search and add a track …','Must-Play suchen':'Search must-play','Treffer':'Results','Kein Track gefunden':'No track found','ohne BPM':'no BPM','Entfernen':'Remove',
+'Setwerk setzt sie dorthin, wo ihre Energie zur Kurve passt, und baut die Übergänge drumherum. Im fertigen Set hält 📌 einen Track beim Neu-Würfeln an seinem Platz.':'Setwerk places them where their energy fits the curve and builds the transitions around them. In the finished set, 📌 keeps a track in its slot when you re-roll.',
+'Dieser Track hat keine BPM – erst in der Bibliothek ergänzen':'This track has no BPM – add it in the library first',
+'Angepinnt':'Pinned','Lösen':'Unpin','Anpinnen – bleibt beim Neu-Würfeln an diesem Platz':'Pin – stays in this slot when you re-roll',
+'⚠️ {n} Must-Play(s) passen nicht ins Set – Set länger machen':'⚠️ {n} must-play(s) do not fit into the set – make the set longer',
+'🎲 Neu gewürfelt – {n} angepinnte Tracks bleiben an ihrem Platz':'🎲 Re-rolled – {n} pinned tracks stay in their slot',
 // Setwerk Pro
 '✨ Setwerk Pro':'✨ Setwerk Pro','🩺 Set-Doktor':'🩺 Set Doctor','🎛️ Booth-Modus':'🎛️ Booth mode','📸 Set-Story':'📸 Set story',
 'Set-Doktor':'Set Doctor','Booth-Modus':'Booth mode','Set-Story':'Set story',
@@ -331,6 +339,8 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^⭐ „(.+)“ ist jetzt Must-Play$/,m=>`⭐ “${m[1]}” is now a must-play`],
+ [/^Must-Play (.+) entfernen$/,m=>`Remove must-play ${m[1]}`],
  [/^🔒 (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'🔒 '+x}],
  [/^Track (\d+)\/(\d+) · noch ca\. (.+)$/,m=>`Track ${m[1]}/${m[2]} · approx. ${m[3]} left`],
  [/^(.+) ist Teil von Setwerk Pro$/,m=>`${T(m[1])} is part of Setwerk Pro`],

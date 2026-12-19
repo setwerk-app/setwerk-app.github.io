@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- 🕙 Set-Uhrzeiten ab Beginn (Trackliste, PDF, Gig-Uhrzeit) + Zeitplan im Booth-Modus – Zeile für den CHANGELOG.
 - 🚫 „Nicht spielen“-Liste (auch über ⇄ → „Nie wieder“) – Zeile für den CHANGELOG.
 - ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
 - 📆 Gigs in den Kalender (.ics) & ⌨️ Tastatur im Live-Assistenten (1–9, ⌫, /, Pfeiltasten) – Zeile für den CHANGELOG.
@@ -23,6 +24,14 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-19 – Set-Uhrzeiten & Zeitplan im Booth-Modus (Branch `claude/2026-12-19-set-uhrzeiten`, baut auf PR #13 auf)
+- Set-Builder: Feld **„🕙 Beginn“** über der Trackliste (`state.set.start = 'HH:MM'`). Mit Beginn zeigen Tracks und Kapitel echte Uhrzeiten (auch über Mitternacht), daneben „Beginn – ca. Ende“; ✕ schaltet zurück auf Minuten ab Set-Start. Helfer `startMin()`, `clockOf()`, `slotTime(i)` in `app/index.html`.
+- Beginn bleibt bei „Neu würfeln“ und „Set bauen“ erhalten, wird in gespeicherten Sets mitgespeichert (`extra.js`) und bei „Set bauen“ für einen Gig automatisch aus der Gig-Uhrzeit übernommen.
+- **PDF:** Spalte „Zeit“ mit Uhrzeiten, Kopfzeile mit „23:20–00:20“ (Englisch inkl. Wörterbuch-Eintrag).
+- **Booth-Modus (Pro):** Pille mit geplanter Uhrzeit des laufenden Tracks und Abgleich mit der echten Uhr: „✓ im Plan“ (±2 min), „⏱ n min hinter/vor Plan“ (farbig), aktualisiert sich jede Sekunde; nur wenn die Abweichung unter 3 h liegt.
+- SW v17.
+- Getestet: Playwright DE + EN, Desktop + Handy: Zeiten 23:20 … 00:16, Info-Zeile, PDF-Text (mit pypdf geprüft), Neu würfeln/Set bauen behalten Beginn, Speichern + Öffnen, Löschen, Kapitel (22:00 / 22:20), Gig (21:30), Booth (10 min hinter / im Plan / 10 min vor); dazu alle Tests von #10–#13 + Pro + Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) ohne Fehler.
+
 ### 2026-12-18 – Sammel-Branch (#10 + #11 + #12) & „Nicht spielen“-Liste (Branch `claude/2026-12-18-sammel-nicht-spielen`)
 - **Sammel-Branch:** main + PR #10 (Must-Plays/Pins) + #11 (Kalender/Tastatur) + #12 (Brücken im Set/Verlauf) zusammengeführt, Konflikte gelöst (ENTWICKLUNG.md, i18n.js: beide Seiten behalten; sw.js: höchste Version; version.json neu erzeugt). Alle Einzeltests der drei PRs + Regression laufen zusammen grün. Wird dieser PR gemergt, können #10–#12 geschlossen werden.
 - **🚫 „Nicht spielen“-Liste** (Set-Builder, eingeklappt unter den Must-Plays):
@@ -142,7 +151,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
 - **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
 - **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
-- **Kapitelplanung:** Kapitel per Drag & Drop umsortieren, Uhrzeit-Anzeige ab Gig-Beginn.
+- **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
 - **Library Health:** Tracks ohne BPM/Key auflisten und gezielt nachbearbeiten.
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.

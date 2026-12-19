@@ -15,6 +15,11 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Set-Uhrzeiten
+'{n} Tracks · {n}:{n}–{n}:{n} · {n} min · Flow-Score {n}/{n}':'{n} tracks · {n}:{n}–{n}:{n} · {n} min · flow score {n}/{n}',
+'🕙 Beginn':'🕙 Start','Uhrzeit entfernen – wieder Minuten ab Set-Start zeigen':'Remove time – show minutes from set start again','Uhrzeit entfernen':'Remove time',
+'Uhrzeit eintragen → Trackliste und PDF zeigen, wann welcher Track läuft':'Enter a time → tracklist and PDF show when each track plays',
+'✓ im Plan':'✓ on schedule','Geplanter Beginn dieses Tracks':'Planned start of this track',
 // Nicht spielen
 '🚫 Nicht spielen':'🚫 Do not play','– kommen nie ins Set':'– never go into a set','Nicht spielen':'Do not play','Track suchen, der nie laufen soll …':'Search a track that should never play …','Nicht-spielen-Track suchen':'Search do-not-play track',
 'Gilt überall: Set bauen, Alternativen ⇄, Set-Doktor, Live-Assistent und Brücken-Tracks. Praktisch für ausgenudelte Hits, Tracks mit schlechter Qualität oder Songs, die der Veranstalter nicht will. Auch direkt im Set über ⇄ → „🚫 Nie wieder“.':'Applies everywhere: building sets, alternatives ⇄, Set Doctor, Live assistant and bridge tracks. Handy for overplayed hits, low-quality files or songs the promoter does not want. Also right in the set via ⇄ → “🚫 Never again”.',
@@ -357,6 +362,9 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^(\d{1,2}:\d{2}) – ca\. (\d{1,2}:\d{2}) · Zeiten in der Trackliste und im PDF sind jetzt Uhrzeiten$/,m=>`${m[1]} – approx. ${m[2]} · times in the tracklist and PDF are now clock times`],
+ [/^🕙 (\d{1,2}:\d{2}) · ⏱ (\d+) min (hinter|vor) Plan$/,m=>`🕙 ${m[1]} · ⏱ ${m[2]} min ${m[3]==='hinter'?'behind':'ahead of'} schedule`],
+ [/^🕙 (\d{1,2}:\d{2}) · ✓ im Plan$/,m=>`🕙 ${m[1]} · ✓ on schedule`],
  [/^🚫 „(.+)“ kommt nie mehr ins Set$/,m=>`🚫 “${m[1]}” will never go into a set again`],
  [/^Nicht spielen (.+) entfernen$/,m=>`Remove ${m[1]} from do-not-play`],
  [/^⭐ „(.+)“ ist jetzt Must-Play$/,m=>`⭐ “${m[1]}” is now a must-play`],

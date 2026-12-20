@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 11 – Setwerk Pro: Set-Doktor, Booth-Modus, Set-Story</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.probadge{display:inline-block;background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05;font-weight:900;font-size:12px;letter-spacing:.1em;border-radius:6px;padding:3px 7px;vertical-align:middle}
+.ttl{position:absolute;left:28px;right:28px;top:100px}
+.ttl h1{font-size:44px}.ttl .sub{font-size:19px;margin-top:8px}
+.score{position:absolute;left:28px;right:28px;top:250px;padding:20px;text-align:center}
+.score .lab{font-size:14px;font-weight:850;letter-spacing:.12em;color:#9aa2b5}
+.score b{display:block;font-size:100px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.rows{position:absolute;left:28px;right:28px;top:450px}
+.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:#151922;border:1px solid #2a3040;margin-bottom:9px;font-size:18px}
+.r .t{flex:1;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .s{flex:none;min-width:46px;text-align:center;border-radius:9px;padding:4px 8px;font-weight:900;color:#10131a}
+.booth{position:absolute;left:20px;right:20px;top:230px;height:430px;background:#050608;border:1px solid #2a3040;border-radius:20px;padding:20px;box-shadow:0 24px 60px #000c}
+.blab{font-size:13px;font-weight:850;letter-spacing:.14em;color:#9aa2b5}
+.bti{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.bchips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.bchips span{border:1px solid #2a3040;border-radius:999px;padding:5px 11px;font-weight:800;font-size:16px}
+.bnext{margin-top:20px;padding:16px;border-radius:16px;background:#151922;border:1px solid #2a3040}
+.btip{margin-top:10px;font-size:17px;line-height:1.45;color:#d5dae5}
+.bclock{position:absolute;right:20px;top:18px;font-size:26px;font-weight:900;color:#ffb238}
+.phone{position:absolute;left:50%;top:225px;width:300px;height:533px;margin-left:-150px;border-radius:28px;overflow:hidden;border:6px solid #222838;box-shadow:0 30px 70px #000c;background:linear-gradient(170deg,#2a0f0a,#0b0d11 55%)}
+.phone .in{position:absolute;inset:0;padding:22px 18px}
+.st{font-size:12px;font-weight:850;letter-spacing:.14em;color:#ffb238}
+.sn{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.tlr{font-size:13px;color:#c3c9d6;margin:5px 0;display:flex;gap:6px}.tlr span{color:#6b7385;width:16px}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:70px" id="h1a">Dein Set.<br><span class="g">Nur besser.</span> ✨</h1>
+    <div class="sub" style="font-size:23px;margin-top:20px;font-weight:700" id="h1b">3 neue Pro-Werkzeuge in Setwerk –<br>kostenlos mit Konto.</div>
+  </div>
+  <!-- 2 Set-Doktor -->
+  <div class="l" id="L2">
+    <div class="ttl" id="t2"><h1>🩺 Set-Doktor <span class="probadge">PRO</span></h1><div class="sub">Ein Klick: bessere Reihenfolge, schwache Übergänge ersetzt.</div></div>
+    <div class="card score" id="sc"><div class="lab">FLOW-SCORE</div><b id="scv">71</b></div>
+    <div class="rows" id="rows"></div>
+  </div>
+  <!-- 3 Booth -->
+  <div class="l" id="L3">
+    <div class="ttl" id="t3"><h1>🎛️ Booth-Modus <span class="probadge">PRO</span></h1><div class="sub">Großansicht fürs dunkle DJ-Pult. Bildschirm bleibt an.</div></div>
+    <div class="booth" id="bo"><div class="bclock" id="bclk">23:41</div>
+      <div class="blab">LÄUFT GERADE · TRACK <span id="bnum">7</span>/18</div>
+      <div class="bti" id="bnow">Midnight Hours</div>
+      <div class="bchips" id="bch1"></div>
+      <div class="bnext" id="bnx"><div class="blab">ALS NÄCHSTES</div>
+        <div style="font-size:26px;font-weight:900;margin-top:6px" id="bnext">Glass Ceiling</div>
+        <div class="bchips" id="bch2"></div>
+        <div class="btip" id="btp"></div></div>
+    </div>
+  </div>
+  <!-- 4 Set-Story -->
+  <div class="l" id="L4">
+    <div class="ttl" id="t4"><h1>📸 Set-Story <span class="probadge">PRO</span></h1><div class="sub">Dein Set als Story-Bild – Energiekurve und Trackliste.</div></div>
+    <div class="phone" id="ph"><div class="in">
+      <div class="st">MEIN SET · SETWERK</div><div class="sn">Samstag<br>Peak-Time</div>
+      <div style="font-size:13px;color:#9aa2b5;margin-top:6px">18 Tracks · 2 h · Flow-Score 88</div>
+      <svg viewBox="0 0 264 110" style="width:100%;margin-top:14px"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#ff5c39"/><stop offset="1" stop-color="#ffb238"/></linearGradient></defs>
+        <path id="cv" d="M0,95 C40,90 60,70 95,62 S150,30 185,18 S240,30 264,50" fill="none" stroke="url(#gr)" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      <div id="tls" style="margin-top:10px"></div>
+    </div></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=19;
+const col=s=>s>=80?'#3ddc97':s>=65?'#ffb238':'#ff5470';
+const RW=[['Warm Static → Low Tide',84,84],['Low Tide → Paper Moon',52,81],['Paper Moon → Glass Ceiling',78,86],['Glass Ceiling → Neon Rain',48,83]];
+$('rows').innerHTML=RW.map((r,i)=>`<div class="r" id="r${i}"><span class="t" id="rt${i}">${r[0]}</span><span class="s" id="rs${i}"></span></div>`).join('');
+const TL=['Warm Static','Low Tide','Paper Moon','Glass Ceiling','Neon Rain','Midnight Hours','Afterglow'];
+$('tls').innerHTML=TL.map((n,i)=>`<div class="tlr" id="tl${i}"><span>${i+1}</span>${n}</div>`).join('');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){pop('h1a',0,lt);appear('h1b',.8,lt)}
+  lt=scene('L2',3,8,t);
+  if(lt>=0){appear('t2',0,lt);appear('sc',.25,lt);
+    const fx=inout((lt-1.8)/1.4);$('scv').textContent=Math.round(71+17*fx);$('scv').style.color=col(71+17*fx);
+    RW.forEach((r,i)=>{slide('r'+i,.4+i*.15,lt,-40);const done=lt>1.8+i*.35,v=done?r[2]:r[1];
+      $('rs'+i).textContent=v;$('rs'+i).style.background=col(v);
+      if(i===1&&done)$('rt1').textContent='Low Tide → Silver Lining';if(i===3&&done)$('rt3').textContent='Silver Lining → Neon Rain';});
+  }
+  lt=scene('L3',8,12.6,t);
+  if(lt>=0){appear('t3',0,lt);appear('bo',.25,lt,40);
+    const nx=lt>2.6;$('bnum').textContent=nx?8:7;$('bnow').textContent=nx?'Glass Ceiling':'Midnight Hours';$('bnext').textContent=nx?'Neon Rain':'Glass Ceiling';
+    $('bclk').textContent=nx?'23:47':'23:41';
+    const ch=(b,k,c,e)=>`<span>${b} BPM</span><span class="key" style="background:${c}">${k}</span><span>⚡ ${e}</span>`;
+    $('bch1').innerHTML=nx?ch('125.0','11A','#b9e35a',8):ch('124.0','10A','#f5c451',7);
+    $('bch2').innerHTML=nx?ch('126.0','11A','#b9e35a',8):ch('125.0','11A','#b9e35a',8);
+    $('btp').innerHTML=nx?'🎧 <b>32 Takte</b> überblenden · Bass-Swap nach 16 Takten<br>⏱ Pitch B: <b>-0.8 %</b>':'🎧 <b>32 Takte</b> überblenden · Bass-Swap nach 16 Takten<br>⏱ Pitch B: <b>-0.8 %</b>';}
+  lt=scene('L4',12.6,16.6,t);
+  if(lt>=0){appear('t4',0,lt);appear('ph',.25,lt,50);$('cv').style.strokeDashoffset=1-inout((lt-.6)/1.2);
+    TL.forEach((_,i)=>appear('tl'+i,1+i*.18,lt,10,.3));}
+  renderCta(t,16.6,TOTAL,'Setwerk Pro: kostenlos mit Konto, Anmeldung per Code aus der E-Mail.');
+}
+</script></body></html>

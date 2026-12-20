@@ -173,3 +173,46 @@ Fünf Reels im Format 9:16 (1080×1920, ohne Ton, je 16–18 s). **Ton:** beim P
 | 14 | Story: „Was soll Setwerk als Nächstes können?“ | | Feedback einsammeln |
 
 **Beste Posting-Zeiten für DJ-Content:** Do–Sa 18–21 Uhr (vor dem Wochenende planen viele ihre Sets).
+
+---
+
+## 🎬 Reels Woche 2026-12-20 (`marketing/reels/9–11`)
+
+Drei neue Reels, 9:16, je 19 s, ohne Ton. **Sound beim Posten in Instagram/TikTok auswählen** (House-/Techno-Instrumental). Das erste Bild ist der Hook und taugt als Cover. Neu rendern: `node marketing/reels/render.js 9-phrasing 10-gig-tasche 11-pro`.
+*(Die Reels 6–8 liegen im noch offenen PR „Reels Woche 2026-12-13“, deshalb geht es hier mit 9 weiter.)*
+
+**Reel 9 – Phrasing / 32 Takte** (`9-phrasing.mp4`) · *Tipp-Video, gut zum Speichern*
+> Beat sitzt – und trotzdem klingt's falsch? 😬 Dann stimmt dein Phrasing nicht.
+> 4 Schläge = 1 Takt · 8 Takte = 1 Block · 32 Takte = 1 Phrase. Starte Track B immer auf der Eins einer Phrase von A – dann landet Break auf Break und Drop auf Drop.
+> 📌 Speichern fürs nächste Üben! Setwerk sagt dir bei jedem Übergang, wann du startest und wann der Bass-Swap kommt. 👉 Link in Bio
+>
+> #phrasing #djtips #djtutorial #djanfänger #djlernen #beatmatching #mixingtips #djschool #controllerdj #djlife
+
+**Reel 10 – Was in jede DJ-Tasche gehört** (`10-gig-tasche.mp4`) · *Tipp-Video*
+> USB-Stick tot. Gig in 10 Minuten. 💀
+> Ersatz-Stick, Kopfhörer-Adapter, Kabel, Steckdosenleiste, Notfall-Playlist, Gehörschutz – und vorher klären, was vor Ort steht. Nie aufs Club-WLAN verlassen!
+> In Setwerk hat jeder Gig seine eigene Packliste zum Abhaken. 🎒 👉 Link in Bio
+>
+> #djlife #djgear #djequipment #djtips #mobiledj #hochzeitsdj #djbag #gigprep #djtok #djanfänger
+
+**Reel 11 – Setwerk Pro** (`11-pro.mp4`) · *Feature-Video*
+> Dein Set. Nur besser. ✨
+> 🩺 Set-Doktor: ein Klick, bessere Reihenfolge, schwache Übergänge ersetzt.
+> 🎛️ Booth-Modus: Großansicht fürs dunkle DJ-Pult – was läuft, was kommt, wie du mixt.
+> 📸 Set-Story: dein Set als Story-Bild mit Energiekurve und Trackliste.
+> Kostenlos mit Konto, Anmeldung per Code aus der E-Mail. Deine Musik bleibt auf deinem Gerät. 👉 Link in Bio
+>
+> #djtools #djsoftware #djset #djlife #serato #rekordbox #traktor #harmonicmixing #newfeature #djtok
+
+**Posting-Plan diese Woche**
+
+| Tag | Reel | Uhrzeit |
+|---|---|---|
+| Di 22.12. | Reel 9 – Phrasing (Tipp) | 18–21 Uhr |
+| Do 24.12. | Reel 10 – DJ-Tasche (Tipp) · *Heiligabend: alternativ Mi 23.12., viele DJs bereiten jetzt Silvester vor* | 18–21 Uhr |
+| Sa 26.12. | Reel 11 – Setwerk Pro (Feature) | 18–21 Uhr |
+
+**Englische Kurzfassung (TikTok, optional)**
+- Reel 9: *Beat's on point but it still sounds off? That's phrasing. 32 bars = one phrase – start track B on the one of a phrase. Setwerk tells you when for every transition. 👉 link in bio* #phrasing #djtips #djtutorial #beatmatching #djtok
+- Reel 10: *USB dead, gig in 10 minutes. Spare stick, headphone adapter, cables, power strip, backup playlist, earplugs. Setwerk gives every gig its own packing list. 👉 link in bio* #djlife #djgear #gigprep #mobiledj #djtok
+- Reel 11: *Your set, just better: Set Doctor, Booth Mode, Set Story – free with an account in Setwerk. 👉 link in bio* #djtools #djsoftware #djset #newfeature #djtok

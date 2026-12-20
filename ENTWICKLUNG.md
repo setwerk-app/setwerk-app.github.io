@@ -19,6 +19,9 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-20 – Reels Woche (Branch `claude/2026-12-20-reels`)
+- Drei neue Reels in `marketing/reels/`: `9-phrasing` (Tipp: 32 Takte, auf der Eins der Phrase starten), `10-gig-tasche` (Tipp: DJ-Tasche + Gig-Packliste aus dem Gigs-Tab), `11-pro` (Feature: Set-Doktor, Booth-Modus, Set-Story). Captions, Hashtags und Posting-Plan (Di/Do/Sa) in `marketing/TEXTE.md`. Kein App-Code geändert.
+
 ### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
 - Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
 - **🩺 Set-Doktor**: Simulated Annealing über die Reihenfolge (nur innerhalb eines Kapitels, erster/letzter Track optional fest), danach Ersatz schwacher Übergänge (< 62) durch bessere Tracks aus der Quelle, ohne Doppelte. Zeigt Score vorher/nachher, umgestellte/ersetzte Tracks, Key-Clashes und Tempo-Sprünge; „Übernehmen“ mit Rückgängig. Test: zufällig gemischtes Demo-Set 67–83 → 93.

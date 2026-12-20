@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 9 – Phrasing: warum 32 Takte alles entscheiden</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.bars{position:absolute;left:28px;right:28px;top:200px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.bars i{display:block;height:48px;border-radius:9px;background:#1b202b;border:1px solid #2a3040;font-style:normal;font-weight:800;font-size:14px;color:#5d6578;display:flex;align-items:center;justify-content:center}
+.bars i.on{background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05;border-color:transparent}
+.bars i.drop{background:#3ddc97;color:#0b0d11;border-color:transparent}
+.cnt{position:absolute;left:28px;right:28px;top:138px;display:flex;justify-content:space-between;align-items:baseline}
+.cnt b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+.legend{position:absolute;left:28px;right:28px;top:460px;font-size:23px;font-weight:800;line-height:1.5}
+.legend span{color:#9aa2b5;font-weight:600}
+.tl{position:absolute;left:28px;right:28px;height:92px}
+.tl .lab{font-size:14px;font-weight:850;letter-spacing:.12em;color:#9aa2b5;margin-bottom:8px}
+.track{position:relative;height:56px;border-radius:12px;overflow:hidden}
+.ph{position:absolute;top:0;bottom:0;border-right:2px solid #0b0d11;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:15px;color:#10131a}
+.verdict{position:absolute;left:28px;right:28px;top:520px;font-size:27px;font-weight:850;letter-spacing:-.02em;line-height:1.25}
+.tip{position:absolute;left:28px;right:28px;top:270px;padding:20px 22px}
+.tip .lab{font-size:13px;letter-spacing:.12em;color:#ffb238;font-weight:850}
+.tip p{margin:10px 0 0;font-size:20px;line-height:1.38;color:#d5dae5}
+.tip p b{color:#fff}
+.tip .st{margin-top:12px;padding-top:12px;border-top:1px solid #2a3040}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:60px" id="h1a">Beat sitzt –<br>und trotzdem<br>klingt's <span class="g">falsch?</span> 😬</h1>
+    <div class="sub" style="font-size:24px;margin-top:22px;font-weight:700" id="h1b">Dann stimmt dein Phrasing nicht.</div>
+  </div>
+  <!-- 2 Aufbau -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">So ist ein Track gebaut</span></div>
+    <div class="cnt"><b id="bn">Takt 1</b><span class="sub" style="font-size:18px;font-weight:700">je Kästchen = 1 Takt (4 Schläge)</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="lg"><div id="lg1">8 Takte <span>= ein Block</span></div><div id="lg2">32 Takte <span>= eine Phrase</span></div>
+      <div id="lg3" style="margin-top:14px">Nach jeder Phrase passiert was:<br><span class="good">Drop, Break oder Vocal.</span></div></div>
+  </div>
+  <!-- 3 Falsch / richtig -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Die Regel</span></div>
+    <h1 style="position:absolute;left:28px;right:28px;top:146px;font-size:36px" id="h3">Starte Track B auf der <span class="g">Eins einer Phrase</span> von A.</h1>
+    <div class="tl" style="top:270px" id="tA"><div class="lab">TRACK A</div><div class="track" id="trA"></div></div>
+    <div class="tl" style="top:380px" id="tB"><div class="lab">TRACK B</div><div class="track" id="trB"></div></div>
+    <div class="verdict" id="vd"></div>
+  </div>
+  <!-- 4 Setwerk -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:40px" id="h4"><span class="g">Setwerk zählt<br>für dich mit.</span></h1>
+      <div class="sub" style="font-size:18px;margin-top:10px" id="s4">Bei jedem Übergang im Mix-Tipp:</div>
+    </div>
+    <div class="card tip" id="tp"><div class="lab">🎧 MIX-TIPP · 32 TAKTE</div>
+      <p>Starte Track B ca. <b>1:17</b> vor dem Ende von A.</p>
+      <p class="st"><b>Takt 1:</b> B auf der „Eins“ einer neuen Phrase starten.<br><b>Takt 17: Bass-Swap</b> – genau auf der Eins.<br><b>Takt 25–32:</b> A ausblenden.</p></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=19;
+$('bars').innerHTML=Array.from({length:32},(_,i)=>`<i>${i+1}</i>`).join('');
+const cells=[...$('bars').children];
+const COL=['#4ea9ec','#a37bf2','#f57fb6','#3ddc97'],NAMES=['Intro','Aufbau','Break','Drop'];
+function phrases(el,offset){ // offset in Anteil einer Phrase
+  let h='';for(let k=-1;k<4;k++){const l=(k+offset)*25;h+=`<div class="ph" style="left:${l}%;width:25%;background:${COL[(k+4)%4]}">${NAMES[(k+4)%4]}</div>`}el.innerHTML=h;
+}
+phrases($('trA'),0);
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){pop('h1a',0,lt);appear('h1b',.8,lt)}
+  lt=scene('L2',3,8.8,t);
+  if(lt>=0){
+    appear('bars',0,lt);
+    const n=Math.min(32,Math.floor(clamp((lt-.3)/3)*32)+1);
+    cells.forEach((c,i)=>{c.className=i<n?(i===31&&n===32?'drop':'on'):''});
+    $('bn').textContent='Takt '+n+(n===32?' → 💥':'');
+    appear('lg1',1.1,lt);appear('lg2',2.4,lt);appear('lg3',3.6,lt);
+  }
+  lt=scene('L3',8.8,14.2,t);
+  if(lt>=0){
+    appear('h3',0,lt);appear('tA',.2,lt);appear('tB',.35,lt);
+    const snap=inout((lt-2.8)/.7),off=.5-.5*snap; // B erst mitten in der Phrase, dann auf der Eins
+    phrases($('trB'),off+0.0001);
+    $('trB').style.outline=`3px solid ${snap<1?'#ff5470':'#3ddc97'}`;
+    $('vd').innerHTML=lt<3.4?'❌ Mitten in der Phrase:<br><span class="sub" style="font-size:21px;font-weight:600">Die Teile von A und B wechseln versetzt – klingt holprig.</span>':'✅ Auf der Eins der Phrase:<br><span class="sub" style="font-size:21px;font-weight:600">Break auf Break, Drop auf Drop. Klingt wie ein Track.</span>';
+    appear('vd',lt<3.4?.6:3.4,lt);
+  }
+  lt=scene('L4',14.2,16.6,t);
+  if(lt>=0){appear('h4',0,lt);appear('s4',.3,lt);appear('tp',.6,lt)}
+  renderCta(t,16.6,TOTAL,'Mix-Tipp für jeden Übergang: Startpunkt, Takte, Bass-Swap.');
+}
+</script></body></html>

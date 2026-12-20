@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- 🎉 Wünsche & No-Gos pro Gig (Hochzeiten, Firmenfeiern) – Zeile für den CHANGELOG.
 - 🕙 Set-Uhrzeiten ab Beginn (Trackliste, PDF, Gig-Uhrzeit) + Zeitplan im Booth-Modus – Zeile für den CHANGELOG.
 - 🚫 „Nicht spielen“-Liste (auch über ⇄ → „Nie wieder“) – Zeile für den CHANGELOG.
 - ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
@@ -24,6 +25,13 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-20 – Wünsche & No-Gos pro Gig (Branch `claude/2026-12-20-gig-wuensche`, baut auf PR #14 auf)
+- Gig-Formular: **„⭐ Wunschliste“** und **„🚫 No-Gos“** mit derselben Such-Komponente wie im Set-Builder. Die Komponente `TL` ist jetzt ganz generisch (`get`/`set`/`pair`/`persist` je Liste); das Formular arbeitet auf `gDraft`, „Gig speichern“ schreibt `gig.must`/`gig.ban`.
+- Gig-Kontext: `banned(gigId)` = globale Nicht-spielen-Liste + No-Gos des Gigs, `mustIds(gigId)` = globale Must-Plays + Wünsche. `generate()` setzt während des Bauens `genGig` (Wrapper um `genCore`), danach gilt der Gig des offenen Sets. Damit greifen die Gig-Listen beim Set bauen, Neu würfeln, in den Alternativen ⇄, beim Set-Doktor, im Live-Assistenten und bei Brücken – aber nur, solange ein Set dieses Gigs offen ist; normale Sets bleiben unberührt.
+- Gig-Karte zeigt „⭐ 3 Wünsche · 🚫 2 No-Gos“, der Kalender-Eintrag (.ics) listet Wünsche und No-Gos mit Artist – Titel. ⭐-Badge in der Trackliste auch für Gig-Wünsche.
+- SW v18.
+- Getestet: Playwright DE + EN, Desktop + Handy: Formular (Pfeiltasten, Exklusivität Wunsch ↔ No-Go, globale Listen unberührt), Speichern/Bearbeiten/Reload, 4 Gig-Builds ohne No-Go und mit allen Wünschen, Alternativen + Live ohne No-Gos, normales Set ohne Gig-Listen (39 gesperrt im Gig-Set, 0 im normalen), .ics-Inhalt; dazu alle Tests von #10–#14 + Pro + Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) ohne Fehler.
+
 ### 2026-12-19 – Set-Uhrzeiten & Zeitplan im Booth-Modus (Branch `claude/2026-12-19-set-uhrzeiten`, baut auf PR #13 auf)
 - Set-Builder: Feld **„🕙 Beginn“** über der Trackliste (`state.set.start = 'HH:MM'`). Mit Beginn zeigen Tracks und Kapitel echte Uhrzeiten (auch über Mitternacht), daneben „Beginn – ca. Ende“; ✕ schaltet zurück auf Minuten ab Set-Start. Helfer `startMin()`, `clockOf()`, `slotTime(i)` in `app/index.html`.
 - Beginn bleibt bei „Neu würfeln“ und „Set bauen“ erhalten, wird in gespeicherten Sets mitgespeichert (`extra.js`) und bei „Set bauen“ für einen Gig automatisch aus der Gig-Uhrzeit übernommen.
@@ -147,7 +155,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
-- **Set-Builder:** Must-Plays und Nicht-spielen-Liste pro Gig speichern (heute global).
+- **Gigs:** Wunschliste per Link/QR vom Gastgeber ausfüllen lassen (offline als Datei, ohne Dienst).
 - **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
 - **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
 - **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.

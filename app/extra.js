@@ -69,6 +69,7 @@ let gEdit=null;
 function fillGigForm(g){
   $('#gName').value=g?.name||'';$('#gDate').value=g?.date||todayISO();$('#gTime').value=g?.time||'22:00';$('#gLen').value=g?.len||60;$('#gPlace').value=g?.place||'';$('#gNotes').value=g?.notes||'';
   $('#gMood').innerHTML=moodOpts(g?.mood||state.mood);$('#gCurve').innerHTML=curveOpts(g?.curve||state.curve);
+  gDraft={must:[...(g?.must||[])],ban:[...(g?.ban||[])]};if(typeof renderTL==='function'){renderTL('gmust');renderTL('gban')}
   gEdit=g?.id||null;$('#gFormTitle').textContent=g?'Gig bearbeiten':'Neuer Gig';$('#gSave').textContent=g?'Änderungen speichern':'Gig speichern';
 }
 function gigCard(g){
@@ -77,7 +78,7 @@ function gigCard(g){
   return`<div class="gigcard" style="${n<0?'opacity:.6':''}"><div class="datebox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div>
     <div style="min-width:0"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font-size:16px">${esc(g.name)}</b><div class="small muted">${[g.place,g.time,fmtDur(g.len)].filter(Boolean).map(esc).join(' · ')} · <b style="color:${n<0?'var(--muted)':n<=2?'var(--accent2)':'var(--good)'}">${relDay(n)}</b></div></div>
       <div class="row" style="gap:6px"><button class="btn sm pri" data-gbuild="${g.id}">⚡ Set bauen</button>${set?`<button class="btn sm" data-gopen="${set.id}">Set öffnen (${set.score})</button>`:''}<button class="btn sm" data-gics="${g.id}" title="Termin mit Erinnerung in deinen Kalender (Apple, Google, Outlook)">📆 Kalender</button><button class="btn sm" data-gedit="${g.id}">Bearbeiten</button><button class="btn sm" data-gdel="${g.id}">✕</button></div></div>
-      <div class="small muted" style="margin-top:4px">${nameOf(MOODS,g.mood)} · ${nameOf(CURVES,g.curve)}${g.notes?` · 📝 ${esc(g.notes.slice(0,90))}${g.notes.length>90?'…':''}`:''}</div>
+      <div class="small muted" style="margin-top:4px">${nameOf(MOODS,g.mood)} · ${nameOf(CURVES,g.curve)}${g.must&&g.must.length?` · ⭐ ${g.must.length} ${g.must.length===1?'Wunsch':'Wünsche'}`:''}${g.ban&&g.ban.length?` · 🚫 ${g.ban.length} No-Go${g.ban.length===1?'':'s'}`:''}${g.notes?` · 📝 ${esc(g.notes.slice(0,90))}${g.notes.length>90?'…':''}`:''}</div>
       <details style="margin-top:6px"><summary style="margin:4px 0">🎒 Packliste ${done}/${CHECK.length}</summary>
         <div class="pbar" style="margin:0 0 8px"><i style="width:${done/CHECK.length*100}%;background:${done===CHECK.length?'var(--good)':'var(--accent2)'}"></i></div>
         ${CHECK.map(([k,l])=>`<label class="check"><input type="checkbox" data-gchk="${g.id}:${k}" ${g.check&&g.check[k]?'checked':''}> ${l}</label>`).join('')}
@@ -92,7 +93,7 @@ function renderGigs(){
     (past.length?`<h2 style="margin-top:22px">Vergangene Gigs</h2>`+past.map(gigCard).join(''):'');
 }
 $('#tab-gigs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(b.id==='gSave'){const g={name:$('#gName').value.trim(),date:$('#gDate').value,time:$('#gTime').value,len:+$('#gLen').value||60,place:$('#gPlace').value.trim(),mood:$('#gMood').value,curve:$('#gCurve').value,notes:$('#gNotes').value.trim()};
+  if(b.id==='gSave'){const g={name:$('#gName').value.trim(),date:$('#gDate').value,time:$('#gTime').value,len:+$('#gLen').value||60,place:$('#gPlace').value.trim(),mood:$('#gMood').value,curve:$('#gCurve').value,notes:$('#gNotes').value.trim(),must:gDraft.must.slice(),ban:gDraft.ban.slice()};
     if(!g.name||!g.date)return toast('Bitte Name und Datum angeben');
     if(gEdit)Object.assign(state.gigs.find(x=>x.id===gEdit),g);else state.gigs.push({id:uid(),check:{},...g});
     save();fillGigForm(null);renderExtras();toast('Gig gespeichert')}
@@ -121,7 +122,7 @@ function gigIcs(gigs){
     const T=window.tr||(x=>x),set=g.setId&&state.sets.find(s=>s.id===g.setId),open=CHECK.filter(([k])=>!(g.check&&g.check[k])).map(([,l])=>T(l));
     const desc=[`${T(nameOf(MOODS,g.mood))} · ${T(nameOf(CURVES,g.curve))} · ${fmtDur(+g.len||60)}`,
       set?`Set: ${set.name} (Flow-Score ${set.score})`:T('Noch kein Set – in Setwerk unter Gigs auf „Set bauen“ klicken.'),
-      g.notes?`${T('Notizen:')} ${g.notes}`:'',open.length?`${T('Packliste offen:')} ${open.join(', ')}`:T('Packliste komplett ✓'),'',`${T('Geplant mit Setwerk')} · ${SITE_URL}`].filter((x,i)=>x||i===4).join('\n');
+      g.notes?`${T('Notizen:')} ${g.notes}`:'',...[['must','⭐ '+T('Wünsche:')],['ban','🚫 '+T('No-Gos:')]].map(([k,l])=>{const ts=(g[k]||[]).map(id=>state.tracks.find(t=>t.id===id)).filter(Boolean);return ts.length?`${l} ${ts.map(t=>t.artist?t.artist+' – '+t.title:t.title).join('; ')}`:''}),open.length?`${T('Packliste offen:')} ${open.join(', ')}`:T('Packliste komplett ✓'),'',`${T('Geplant mit Setwerk')} · ${SITE_URL}`].filter((x,i,a)=>x||i===a.length-2).join('\n');
     L.push('BEGIN:VEVENT',`UID:${g.id}@setwerk-app.de`,`DTSTAMP:${now}`,`DTSTART:${icsDate(start)}`,`DTEND:${icsDate(end)}`,
       `SUMMARY:${icsText('🎧 '+g.name)}`,...(g.place?[`LOCATION:${icsText(g.place)}`]:[]),`DESCRIPTION:${icsText(desc)}`,'CATEGORIES:DJ-Gig','STATUS:CONFIRMED','TRANSP:OPAQUE',
       'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D',`DESCRIPTION:${icsText(T('Morgen:')+' '+g.name+' – '+T('Set & Packliste checken'))}`,'END:VALARM',

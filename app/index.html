@@ -93,7 +93,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .mchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;font-size:13px;max-width:100%}
 .mchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mchip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:999px}.mchip button:hover{color:var(--text);background:#ffffff14}
 .mustadd{position:relative}.mustadd input{width:100%}
-.mchip.ban{border-color:#ff5d7355}.bansec{margin-top:12px}.bansec summary{cursor:pointer;font-weight:700;font-size:14px}
+.mchip.ban{border-color:#ff5d7355}.f.gl{display:grid;gap:6px}.f.gl>span:first-child{font-weight:600}.bansec{margin-top:12px}.bansec summary{cursor:pointer;font-weight:700;font-size:14px}
 .mustres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0008;overflow:hidden}
 .mustres div{padding:8px 12px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:10px}.mustres div[aria-selected=true],.mustres div:hover{background:var(--panel2)}.mustres small{color:var(--muted);white-space:nowrap}
 .tx{display:flex;gap:8px;align-items:center;padding:4px 0 4px 46px;font-size:12px;color:var(--muted);flex-wrap:wrap}
@@ -243,6 +243,9 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(-
       <label class="f">Ort<input type="text" id="gPlace" placeholder="Club / Location, Stadt"></label>
       <div class="row"><label class="f" style="flex:1">Stimmung<select id="gMood"></select></label><label class="f" style="flex:1">Energiekurve<select id="gCurve"></select></label></div>
       <label class="f">Notizen (Wünsche, Kontakt, Technik vor Ort)<textarea id="gNotes" placeholder="z. B. Gastgeber wünscht 2000er-Hits, DDJ-FLX10 vor Ort, Ansprechpartner: …"></textarea></label>
+      <div class="f gl"><span>⭐ Wunschliste <span class="muted">– kommt garantiert ins Set dieses Gigs</span></span><div id="gmustList" class="mustlist"></div><div class="mustadd"><input type="search" id="gmustQ" placeholder="Wunsch-Track suchen …" autocomplete="off" aria-label="Wunsch-Track für diesen Gig suchen" aria-controls="gmustRes" aria-expanded="false" role="combobox" aria-autocomplete="list"><div id="gmustRes" class="mustres" role="listbox" aria-label="Treffer" hidden></div></div></div>
+      <div class="f gl"><span>🚫 No-Gos <span class="muted">– läuft bei diesem Gig nie</span></span><div id="gbanList" class="mustlist"></div><div class="mustadd"><input type="search" id="gbanQ" placeholder="No-Go-Track suchen …" autocomplete="off" aria-label="No-Go-Track für diesen Gig suchen" aria-controls="gbanRes" aria-expanded="false" role="combobox" aria-autocomplete="list"><div id="gbanRes" class="mustres" role="listbox" aria-label="Treffer" hidden></div></div>
+        <span class="small muted" style="font-weight:400">Gilt zusätzlich zu den Listen im Set-Builder, sobald du für diesen Gig ein Set baust. Wird mit „Gig speichern“ übernommen.</span></div>
       <div class="row"><button class="btn pri" id="gSave">Gig speichern</button><button class="btn" id="gReset">Zurücksetzen</button></div>
     </div></div>
   <div class="card"><div id="gigList"></div></div>
@@ -648,7 +651,7 @@ function crateDesc(c){const p=[];if(c.genres)p.push('Genre: '+c.genres);if(c.bmi
 
 /* ================= Set generation (beam search) ================= */
 const srcSel=new Set(); // empty = whole library
-function sourceTracks(){for(const id of[...srcSel])if(!state.crates.find(c=>c.id===id))srcSel.delete(id);const ts=srcSel.size?mergeUnion([...srcSel]).ts:state.tracks,B=state.ban&&state.ban.length?new Set(state.ban):null;return B?ts.filter(t=>!B.has(t.id)):ts}
+function sourceTracks(){for(const id of[...srcSel])if(!state.crates.find(c=>c.id===id))srcSel.delete(id);const ts=srcSel.size?mergeUnion([...srcSel]).ts:state.tracks,B=banned();return B.size?ts.filter(t=>!B.has(t.id)):ts}
 function renderSource(){
   for(const id of[...srcSel])if(!state.crates.find(c=>c.id===id))srcSel.delete(id);
   const groups=[['📦','Smart Crates',state.crates.filter(c=>!c.kind)],['🔗','Zusammengeführt',state.crates.filter(c=>c.kind==='merge')],...['Serato','Rekordbox','Traktor','Setwerk'].map(f=>['💿',f+'-Crates',state.crates.filter(c=>c.kind==='list'&&c.from===f)])].filter(g=>g[2].length);
@@ -700,11 +703,12 @@ function buildSeq({pool,fit,targets,seed,startBpm=0,prev=null,used=new Set(),fix
 // Freien Platz nahe bei i suchen (für Pins, wenn das Set kürzer geworden ist)
 function nearFree(i,N,taken){for(let d=0;d<N;d++)for(const j of[i-d,i+d])if(j>=0&&j<N&&!taken.has(j))return j;return -1}
 // opts.pins = [{id,i}] (Neu würfeln: angepinnte Tracks behalten ihren Platz); Must-Plays (state.must) kommen immer ins Set.
-function generate(seed=Date.now(),opts={}){
+function generate(seed=Date.now(),opts={}){genGig=opts.gigId||null;try{return genCore(seed,opts)}finally{genGig=null}}
+function genCore(seed,opts){
   const t0=performance.now();
   const byId=new Map(state.tracks.map(t=>[t.id,t])),seenSong=new Set();
   const pins=(opts.pins||[]).map(p=>({t:byId.get(p.id),i:p.i})).filter(p=>p.t&&p.t.bpm>0);
-  const B=banned(),must=(state.must||[]).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!B.has(t.id)&&!pins.some(p=>p.t.id===t.id));
+  const B=banned(),must=mustIds(opts.gigId).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!B.has(t.id)&&!pins.some(p=>p.t.id===t.id));
   [...pins.map(p=>p.t),...must].forEach(t=>seenSong.add(songKey(t)));
   const src=sourceTracks().filter(t=>{if(!(t.bpm>0))return false;const k=songKey(t);if(seenSong.has(k))return false;seenSong.add(k);return true}); // same song twice (two files) never ends up twice in a set
   if(src.length+pins.length+must.length<3){toast('Zu wenige Tracks mit BPM in der Quelle');return}
@@ -960,7 +964,7 @@ function renderSet(){
       h+=`<div class="tx"><span class="sc" style="background:${scoreColor(tc)}">${tc}</span><span class="pill" style="border-color:${x.k.s>=.8?'var(--good)':x.k.s>=.45?'var(--mid)':'var(--bad)'}">${ev.tracks[i-1].key||'?'} → ${t.key||'?'} · ${x.k.l}</span><span class="pill" style="border-color:${x.bp.s>=.8?'var(--good)':x.bp.s>=.5?'var(--mid)':'var(--bad)'}">BPM ${d>=0?'+':''}${d.toFixed(1)}%${x.bp.hd?' (½/2×)':''}</span><span class="pill" style="border-color:${x.es>=.75?'var(--good)':x.es>=.5?'var(--mid)':'var(--bad)'}">Energie ${ev.tracks[i-1].energy}→${t.energy} (Ziel ${ev.targets[i].toFixed(1)})</span>${x.g<.5?'<span class="pill" style="border-color:var(--mid)">Genre-Wechsel</span>':''}</div>`;
       h+=coachHtml(i,ev.tracks[i-1],t,x)}
     const hasF=typeof fileFor==='function'&&fileFor(t);
-    const pin=(S.pins||[]).includes(t.id),mp=(state.must||[]).includes(t.id);
+    const pin=(S.pins||[]).includes(t.id),mp=mustIds(S.gigId).includes(t.id);
     h+=`<div class="tr${pin?' pinned':''}"><div class="n">${i+1}</div><div style="min-width:0"><div class="ti">${esc(t.title)}${mp?'<span class="badge" title="Must-Play">⭐</span>':''}${pin?'<span class="badge" title="Angepinnt">📌</span>':''}</div><div class="ar">${esc(t.artist)} · ${esc(t.genre||'—')} · <span class="small">${slotTime(i)}</span></div></div>
       <div class="meta"><span>${t.bpm.toFixed(1)}</span>${keyHtml(t.key)}${eHtml(t.energy)}<div class="act"><button class="btn sm ${hasF?'':'dim'}" data-play="${t.id}" title="Abspielen">▶</button><button class="btn sm ${pin?'pri':''}" data-pin="${t.id}" title="${pin?'Lösen':'Anpinnen – bleibt beim Neu-Würfeln an diesem Platz'}" aria-pressed="${pin}">📌</button><button class="btn sm" data-up="${i}" title="nach oben" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-dn="${i}" title="nach unten" ${i===n-1?'disabled':''}>↓</button><button class="btn sm ${openAlt===i?'pri':''}" data-alt="${i}" title="3 Alternativen für diesen Slot">⇄</button><button class="btn sm" data-rm="${i}" title="entfernen">✕</button></div></div></div>`;
     if(openAlt===i)h+=altHtml(i);
@@ -1005,34 +1009,42 @@ $('#srcBox').addEventListener('click',e=>{if(e.target.id!=='srcSave')return;
 $('#len').oninput=e=>{$('#lenV').textContent=e.target.value+' min';renderControls()};
 $('#ppt').onchange=renderControls;
 $('#go').onclick=()=>generate();
-/* Track-Listen im Set-Builder (⭐ Must-Plays, 🚫 Nicht spielen): Suche mit Pfeiltasten, Chips zum Entfernen.
-   Ein Track steht höchstens auf einer der beiden Listen. */
+/* Track-Listen: ⭐ Must-Plays / 🚫 Nicht spielen (Set-Builder, global) und ⭐ Wünsche / 🚫 No-Gos pro Gig (Gig-Formular).
+   Suche mit Pfeiltasten, Chips zum Entfernen. Ein Track steht höchstens auf einer Liste eines Paars. */
+let gDraft={must:[],ban:[]}; // Gig-Formular: wird mit „Gig speichern“ in den Gig übernommen
 const TL={
-  must:{icon:'⭐',name:'Must-Play',needBpm:true,added:t=>`⭐ „${t.title}“ ist jetzt Must-Play`},
-  ban:{icon:'🚫',name:'Nicht spielen',needBpm:false,added:t=>`🚫 „${t.title}“ kommt nie mehr ins Set`},
+  must:{icon:'⭐',name:'Must-Play',needBpm:true,pair:'ban',get:()=>state.must,set:v=>{state.must=v},persist:true,added:t=>`⭐ „${t.title}“ ist jetzt Must-Play`},
+  ban:{icon:'🚫',name:'Nicht spielen',needBpm:false,pair:'must',get:()=>state.ban,set:v=>{state.ban=v},persist:true,cnt:'#banCnt',added:t=>`🚫 „${t.title}“ kommt nie mehr ins Set`},
+  gmust:{icon:'⭐',name:'Wunsch',needBpm:true,pair:'gban',get:()=>gDraft.must,set:v=>{gDraft.must=v},added:t=>`⭐ „${t.title}“ steht auf der Wunschliste`},
+  gban:{icon:'🚫',name:'No-Go',needBpm:false,pair:'gmust',get:()=>gDraft.ban,set:v=>{gDraft.ban=v},added:t=>`🚫 „${t.title}“ ist ein No-Go für diesen Gig`},
 };
 for(const k in TL)Object.assign(TL[k],{hits:[],sel:0});
-const banned=()=>new Set(state.ban||[]); // für alle Stellen, die Tracks vorschlagen
+let genGig=null; // Gig, für den generate() gerade baut
+const gigOf=id=>id?state.gigs.find(g=>g.id===id):null;
+// gesperrte Tracks: global + No-Gos des Gigs, für den gerade gebaut wird bzw. zu dem das offene Set gehört
+function banned(gid=genGig||(state.set&&state.set.gigId)){const B=new Set(state.ban||[]),g=gigOf(gid);if(g&&g.ban)g.ban.forEach(id=>B.add(id));return B}
+function mustIds(gid){const g=gigOf(gid);return[...new Set([...(state.must||[]),...((g&&g.must)||[])])]}
 function renderTL(k){
-  const L=TL[k],byId=new Map(state.tracks.map(t=>[t.id,t]));state[k]=(state[k]||[]).filter(id=>byId.has(id));
-  $('#'+k+'List').innerHTML=state[k].map(id=>{const t=byId.get(id);return`<span class="mchip${k==='ban'?' ban':''}"><span>${L.icon} ${esc(t.title)}${t.artist?' – '+esc(t.artist):''}</span><button data-tlrm="${k}:${id}" aria-label="${L.name} ${esc(t.title)} entfernen" title="Entfernen">✕</button></span>`}).join('');
-  if(k==='ban'){const n=state.ban.length;$('#banCnt').textContent=n?` (${n})`:''}
+  const L=TL[k],el=$('#'+k+'List');if(!el)return;const byId=new Map(state.tracks.map(t=>[t.id,t]));L.set((L.get()||[]).filter(id=>byId.has(id)));
+  el.innerHTML=L.get().map(id=>{const t=byId.get(id);return`<span class="mchip${L.icon==='🚫'?' ban':''}"><span>${L.icon} ${esc(t.title)}${t.artist?' – '+esc(t.artist):''}</span><button data-tlrm="${k}:${id}" aria-label="${L.name} ${esc(t.title)} entfernen" title="Entfernen">✕</button></span>`}).join('');
+  if(L.cnt){const n=L.get().length;$(L.cnt).textContent=n?` (${n})`:''}
 }
 function renderMust(){renderTL('must');renderTL('ban')}
 function tlSearch(k){
-  const L=TL[k],inp=$('#'+k+'Q'),box=$('#'+k+'Res'),q=inp.value.trim().toLowerCase();
-  L.hits=q?state.tracks.filter(t=>!state[k].includes(t.id)&&(t.title+' '+t.artist).toLowerCase().includes(q)).slice(0,7):[];L.sel=0;
+  const L=TL[k],inp=$('#'+k+'Q'),box=$('#'+k+'Res'),q=inp.value.trim().toLowerCase(),cur=L.get();
+  L.hits=q?state.tracks.filter(t=>!cur.includes(t.id)&&(t.title+' '+t.artist).toLowerCase().includes(q)).slice(0,7):[];L.sel=0;
   box.hidden=!q;inp.setAttribute('aria-expanded',String(!!q));
   box.innerHTML=L.hits.length?L.hits.map((t,i)=>`<div role="option" id="${k}h${i}" data-tladd="${k}:${t.id}" aria-selected="${i===L.sel}"><span>${esc(t.title)} <span class="muted">– ${esc(t.artist||'')}</span></span><small>${t.bpm?t.bpm.toFixed(0)+' BPM':'ohne BPM'} · ${esc(t.key||'?')}</small></div>`).join(''):'<div class="muted" style="cursor:default">Kein Track gefunden</div>';
   if(L.hits.length)inp.setAttribute('aria-activedescendant',k+'h0');else inp.removeAttribute('aria-activedescendant');
 }
-function tlAdd(k,id,quiet){const L=TL[k],t=state.tracks.find(x=>x.id===id);if(!t)return;
+function tlAdd(k,id,quiet){const L=TL[k],P=TL[L.pair],t=state.tracks.find(x=>x.id===id);if(!t)return;
   if(L.needBpm&&!(t.bpm>0))return toast('Dieser Track hat keine BPM – erst in der Bibliothek ergänzen');
-  const other=k==='must'?'ban':'must';state[other]=(state[other]||[]).filter(x=>x!==id);
-  if(!state[k].includes(id))state[k].push(id);save();renderMust();
+  P.set((P.get()||[]).filter(x=>x!==id));
+  const cur=L.get()||[];if(!cur.includes(id))L.set([...cur,id]);
+  if(L.persist)save();renderTL(k);renderTL(L.pair);
   if(!quiet){const inp=$('#'+k+'Q');inp.value='';tlSearch(k);inp.focus()}toast(L.added(t))}
 for(const k of Object.keys(TL)){
-  const inp=$('#'+k+'Q'),box=$('#'+k+'Res');
+  const inp=$('#'+k+'Q'),box=$('#'+k+'Res');if(!inp)continue;
   inp.addEventListener('input',()=>tlSearch(k));
   inp.addEventListener('keydown',e=>{const L=TL[k];
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!L.hits.length)return;e.preventDefault();L.sel=(L.sel+(e.key==='ArrowDown'?1:-1)+L.hits.length)%L.hits.length;
@@ -1042,7 +1054,7 @@ for(const k of Object.keys(TL)){
   });
   inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp){box.hidden=true;inp.setAttribute('aria-expanded','false')}},150));
   box.addEventListener('mousedown',e=>{const o=e.target.closest('[data-tladd]');if(o){e.preventDefault();const[kk,id]=o.dataset.tladd.split(':');tlAdd(kk,id)}});
-  $('#'+k+'List').addEventListener('click',e=>{const b=e.target.closest('[data-tlrm]');if(!b)return;const[kk,id]=b.dataset.tlrm.split(':');state[kk]=state[kk].filter(x=>x!==id);save();renderMust();if(state.set)renderSet()});
+  $('#'+k+'List').addEventListener('click',e=>{const b=e.target.closest('[data-tlrm]');if(!b)return;const[kk,id]=b.dataset.tlrm.split(':'),L=TL[kk];L.set(L.get().filter(x=>x!==id));if(L.persist){save();if(state.set)renderSet()}renderTL(kk)});
 }
 $('#result').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!state.set)return;const ids=state.set.ids,d=b.dataset;

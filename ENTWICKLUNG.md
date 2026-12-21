@@ -26,7 +26,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
-### 2026-12-21 – Set-Länge anpassen (Branch `claude/2026-12-21-bibliothek-check`, gestapelt auf #15)
+### 2026-12-21 – Set-Länge anpassen (Branch `claude/2026-12-21-set-laenge`, gestapelt auf #15)
 - Neue Zeile „⏱ Länge“ unter „🕙 Beginn“ in der Set-Ansicht: **−15 min**, **+15 min**, **+30 min** und – sobald eine Beginn-Uhrzeit gesetzt ist – **„Ende um“** (Uhrzeit; über Mitternacht klappt). Für den Fall „Spiel bitte noch eine halbe Stunde“ oder „wir machen früher Schluss“, ohne das Set neu zu würfeln.
 - Verlängern (`setLenGrow`): endet das Set mit einem Cooldown, kommen die neuen Tracks vor den Cooldown (nach dem letzten Peak), sonst ans Ende. Auswahl greedy nach Übergangs-Score, Energie-Ziel (hält das Niveau bzw. führt zum nächsten Track hin), Stimmung des Kapitels; kein gleicher Artist direkt hintereinander, keine Songs doppelt, No-Gos (global + Gig) nie. Quelle = aktuelle Quelle, notfalls ganze Bibliothek. Energieziele und Kapitelgrenzen werden mitgeführt.
 - Kürzen (`setLenShrink`): entfernt nacheinander den Track, dessen Wegfall den besten neuen Übergang ergibt. Erster/letzter Track, 📌 Pins und ⭐ Must-Plays bleiben, Kapitel behalten mindestens 2 Tracks.

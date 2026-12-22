@@ -592,7 +592,7 @@ function mergeTracks(tracks,name,lists=[]){
   // merge by path (or artist+title)
   const keyOf=t=>(t.path||'').toLowerCase()||(t.artist+'|'+t.title).toLowerCase();
   const map=new Map(state.tracks.map(t=>[keyOf(t),t]));let added=0,upd=0;
-  for(const t of tracks){const k=keyOf(t),old=map.get(k);if(old){if(old.eSrc==='manual'){t.energy=old.energy;t.eSrc='manual'}t.id=old.id;Object.assign(old,t);upd++}else{map.set(k,t);added++}}
+  for(const t of tracks){const k=keyOf(t),old=map.get(k);if(old){if(old.eSrc==='manual'){t.energy=old.energy;t.eSrc='manual'}if(old.man){for(const f of['bpm','key','genre'])if(old.man[f])t[f]=old[f];if(old.man.key)t.keyRaw=old.key;t.man=old.man;prep(t)}t.id=old.id;Object.assign(old,t);upd++}else{map.set(k,t);added++}}
   state.tracks=[...map.values()];
   const nl=addLists(lists,name,true);
   save();renderAll();
@@ -928,7 +928,7 @@ function renderLib(){
   if(libFilter&&typeof libFilterFn==='function')list=list.filter(libFilterFn(libFilter));
   const show=list.slice(0,600);
   $('#qInfo').textContent=list.length>show.length?`${show.length} von ${list.length} angezeigt`:`${list.length} Tracks`;
-  $('#libTbl tbody').innerHTML=show.map(t=>`<tr><td class="t"><button class="btn sm ${typeof fileFor==='function'&&fileFor(t)?'':'dim'}" data-lplay="${t.id}" style="margin-right:6px" title="Abspielen">▶</button><b>${esc(t.title)}</b></td><td class="t">${esc(t.artist)}</td><td>${esc(t.genre)}</td><td>${t.bpm?t.bpm.toFixed(1):'–'}</td><td>${keyHtml(t.key)}</td><td><input type="number" min="1" max="10" value="${t.energy}" data-e="${t.id}" title="${t.eSrc==='est'?'geschätzt':t.eSrc==='manual'?'manuell':t.eSrc==='audio'?'aus Audio gemessen':'aus Tag'}" style="${t.eSrc==='est'?'border-style:dashed':''}"></td><td>${fmtTime(t.dur)}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">Noch keine Tracks.</td></tr>`;
+  $('#libTbl tbody').innerHTML=show.map(t=>`<tr><td class="t"><button class="btn sm ${typeof fileFor==='function'&&fileFor(t)?'':'dim'}" data-lplay="${t.id}" style="margin-right:6px" title="Abspielen">▶</button><button class="btn sm" data-ledit="${t.id}" style="margin-right:6px" title="BPM, Tonart, Genre bearbeiten · Tap-Tempo" aria-label="Track bearbeiten">✏️</button><b>${esc(t.title)}</b></td><td class="t">${esc(t.artist)}</td><td>${esc(t.genre)}</td><td>${t.bpm?t.bpm.toFixed(1):`<button class="btn sm" data-ledit="${t.id}" title="Ohne BPM kommt der Track in kein Set – jetzt eintragen">⚠️ BPM</button>`}</td><td>${keyHtml(t.key)}</td><td><input type="number" min="1" max="10" value="${t.energy}" data-e="${t.id}" title="${t.eSrc==='est'?'geschätzt':t.eSrc==='manual'?'manuell':t.eSrc==='audio'?'aus Audio gemessen':'aus Tag'}" style="${t.eSrc==='est'?'border-style:dashed':''}"></td><td>${fmtTime(t.dur)}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">Noch keine Tracks.</td></tr>`;
 }
 let crDraft={keys:[]},crEdit=null;const crSel=new Set();
 function mergeUnion(ids){const seen=new Set(),ts=[];let sum=0;for(const id of ids){const c=state.crates.find(x=>x.id===id);if(!c)continue;const l=crateTracks(c);sum+=l.length;for(const t of l)if(!seen.has(t.id)){seen.add(t.id);ts.push(t)}}return{ts,sum}}
@@ -1248,5 +1248,6 @@ const openHash=()=>{const t=location.hash.slice(1);const b=$(`nav button[data-ta
 <script src="umzug.js"></script>
 <script src="pro.js"></script>
 <script src="tasten.js"></script>
+<script src="tap.js"></script>
 </body>
 </html>

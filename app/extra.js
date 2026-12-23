@@ -304,8 +304,23 @@ async function playBlendPair(a,b,x,label){
 /* ================= Live-Assistent ================= */
 const DIRS=[['down','⬇ Runterfahren',-1.5],['hold','➡ Halten',0],['up','⬆ Hochfahren',1.5],['boost','⚡ Peak',2.5]];
 let liveQ='';
+/* Fremder Track: läuft gerade etwas, das nicht in der eigenen Bibliothek ist (DJ vor dir, B2B) → BPM/Tonart/Energie reichen für Vorschläge */
+const EXT_ID='ext';
+function liveCur(byId){const L=state.live;if(L.cur===EXT_ID&&L.ext&&L.ext.bpm>0)return prep({id:EXT_ID,title:L.ext.title||'Fremder Track',artist:'',genre:L.ext.genre||'',bpm:L.ext.bpm,key:L.ext.key||'',energy:L.ext.energy||6,ext:true});return(byId||new Map(state.tracks.map(t=>[t.id,t]))).get(L.cur)||null}
+let extTaps=[],extOpen=false;
+function extTap(){const now=performance.now();if(extTaps.length&&now-extTaps[extTaps.length-1]>2000)extTaps=[];extTaps.push(now);if(extTaps.length>16)extTaps.shift();const n=extTaps.length;
+  const v=$('#lxTapV'),inp=$('#lxBpm');if(n<4){if(v)v.textContent=`🥁 ${n}/4`;return}
+  const bpm=Math.round(60000/((extTaps[n-1]-extTaps[0])/(n-1))*10)/10;if(v)v.textContent=`🥁 ${bpm.toFixed(1)}`;if(inp&&bpm>=40&&bpm<=250)inp.value=bpm.toFixed(1)}
+function extForm(){const x=state.live.ext||{},K=[...Array.from({length:12},(_,i)=>(i+1)+'A'),...Array.from({length:12},(_,i)=>(i+1)+'B')];
+  return`<details class="lxbox" id="lxBox" ${extOpen?'open':''}><summary>🎧 Läuft ein Track, den du nicht hast?</summary>
+    <div class="small muted" style="margin:6px 0 8px">Zum Beispiel beim DJ vor dir oder beim B2B: Tempo und Tonart reichen – Setwerk sucht passende Anschluss-Tracks aus deiner Bibliothek.</div>
+    <div class="lxgrid"><label for="lxBpm">BPM</label><div class="row" style="gap:6px"><input type="number" id="lxBpm" min="40" max="250" step="0.1" value="${x.bpm||''}" placeholder="126" style="width:78px"><button class="btn sm" id="lxTap" type="button" title="Im Takt tippen (mind. 4×)"><span id="lxTapV">🥁 Tippen</span></button><button class="btn sm" id="lxHalf" type="button" title="Halbes Tempo">½</button><button class="btn sm" id="lxDbl" type="button" title="Doppeltes Tempo">×2</button></div>
+      <label for="lxKey">Tonart</label><select id="lxKey"><option value="">? unbekannt</option>${K.map(k=>`<option ${x.key===k?'selected':''}>${k}</option>`).join('')}</select>
+      <label for="lxE">Energie</label><select id="lxE">${Array.from({length:10},(_,i)=>`<option ${(x.energy||6)===i+1?'selected':''}>${i+1}</option>`).join('')}</select>
+      <label for="lxTitle">Name</label><input type="text" id="lxTitle" value="${esc(x.title||'')}" placeholder="optional, z. B. „Track vom Opener“" autocomplete="off"></div>
+    <button class="btn pri sm" id="lxGo" style="margin-top:10px">Als „läuft gerade“ setzen</button></details>`}
 function liveSuggest(){
-  const L=state.live,byId=new Map(state.tracks.map(t=>[t.id,t])),cur=byId.get(L.cur);if(!cur)return[];
+  const L=state.live,byId=new Map(state.tracks.map(t=>[t.id,t])),cur=liveCur(byId);if(!cur)return[];
   const played=new Set(L.hist),delta=(DIRS.find(d=>d[0]===L.dir)||DIRS[1])[2],tg=clamp(cur.energy+delta,1,10);
   const playedSongs=new Set([...L.hist.map(id=>byId.get(id)).filter(Boolean).map(songKey),songKey(cur)]);
   const out=[],seen=new Set();
@@ -314,7 +329,7 @@ function liveSuggest(){
 }
 function liveSet(id){const L=state.live;L.cur=id;if(L.hist[L.hist.length-1]!==id)L.hist.push(id);liveQ='';save();renderLive()}
 function renderLive(){
-  const L=state.live,byId=new Map(state.tracks.map(t=>[t.id,t])),cur=byId.get(L.cur),box=$('#live');
+  const L=state.live,byId=new Map(state.tracks.map(t=>[t.id,t])),cur=liveCur(byId),box=$('#live');
   if(!state.tracks.length){box.innerHTML=`<div class="card empty"><div class="big">🎚️</div>Für den Live-Assistenten brauchst du eine Bibliothek.<br><button class="btn pri" style="margin-top:12px" onclick="goTab('lib')">Bibliothek importieren</button></div>`;return}
   const src=sourceTracks().length;
   const sugg=cur?liveSuggest():[];
@@ -323,11 +338,11 @@ function renderLive(){
     <div class="card"><h2>Live-Assistent</h2><p class="sub">Beim Auflegen: Sag Setwerk, was gerade läuft – du bekommst sofort die besten nächsten Tracks.</p>
       <div style="position:relative"><input type="search" id="liveQ" placeholder="Track suchen: Titel, Artist, 8A, 126 …" value="${esc(liveQ)}" style="width:100%" autocomplete="off" aria-label="Track suchen, der gerade läuft">
       ${liveQ?`<div class="dd" role="listbox" aria-label="Treffer">${state.tracks.filter(t=>(t.title+' '+t.artist+' '+t.key+' '+Math.round(t.bpm)).toLowerCase().includes(liveQ.toLowerCase())).slice(0,10).map(t=>`<div role="option" data-lset="${t.id}"><b>${esc(t.title)}</b> <span class="muted">· ${esc(t.artist)} · ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`).join('')||'<div class="muted">Nichts gefunden</div>'}</div>`:''}</div>
-      <div class="small muted" style="margin-top:8px">Vorschläge kommen aus der Quelle im Set-Builder (${src} Tracks).</div></div>
-    ${cur?`<div class="livecur"><div class="small muted">LÄUFT GERADE</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(cur.title)}</div><div class="muted">${esc(cur.artist)} · ${esc(cur.genre||'')}</div>
-      <div class="row" style="margin-top:10px"><b>${cur.bpm.toFixed(1)} BPM</b>${keyHtml(cur.key)}${eHtml(cur.energy)}<button class="btn sm ${fileFor(cur)?'':'dim'}" data-lplay="${cur.id}">▶</button></div></div>
+      <div class="small muted" style="margin-top:8px">Vorschläge kommen aus der Quelle im Set-Builder (${src} Tracks).</div>${extForm()}</div>
+    ${cur?`<div class="livecur"><div class="small muted">LÄUFT GERADE${cur.ext?' · 🎧 NICHT IN DEINER BIBLIOTHEK':''}</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(cur.title)}</div>${cur.ext?'':`<div class="muted">${esc(cur.artist)} · ${esc(cur.genre||'')}</div>`}
+      <div class="row" style="margin-top:10px"><b>${cur.bpm.toFixed(1)} BPM</b>${keyHtml(cur.key)}${eHtml(cur.energy)}${cur.ext?'<button class="btn sm" id="lxEdit">✏️ Ändern</button>':`<button class="btn sm ${fileFor(cur)?'':'dim'}" data-lplay="${cur.id}">▶</button>`}</div></div>
     <div class="card"><h3>Wohin soll die Energie?</h3><div class="chips">${DIRS.map(([id,l])=>`<button class="chip ${L.dir===id?'on':''}" data-ldir="${id}">${l}</button>`).join('')}</div></div>`:''}
-    <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Gespielt (${L.hist.length})</h3><div class="row" style="gap:6px"><button class="btn sm" id="lToSet" ${L.hist.length>1?'':'disabled'}>Als Set übernehmen</button><button class="btn sm" id="lClear" ${L.hist.length?'':'disabled'}>Leeren</button></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Gespielt (${L.hist.length})</h3><div class="row" style="gap:6px"><button class="btn sm" id="lToSet" ${L.hist.length>1?'':'disabled'}>Als Set übernehmen</button><button class="btn sm" id="lClear" ${L.hist.length||L.cur?'':'disabled'}>Leeren</button></div></div>
       ${L.hist.length?`<div class="row" style="margin-top:8px"><button class="btn sm" id="lUndo" title="Letzten gespielten Track zurücknehmen (Taste ⌫)">↶ Letzten zurücknehmen</button></div>`:''}
       <div style="margin-top:8px;max-height:260px;overflow:auto">${L.hist.map((id,i)=>{const t=byId.get(id);return t?`<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">${i+1}.</span> ${esc(t.artist)} – ${esc(t.title)} <span class="muted">· ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`:''}).join('')||'<div class="small muted">Noch nichts gespielt.</div>'}</div></div>
   </div>
@@ -341,11 +356,17 @@ function renderLive(){
   if(document.activeElement?.id!=='liveQ'&&liveQ){}
 }
 $('#live').addEventListener('input',e=>{if(e.target.id==='liveQ'){liveQ=e.target.value;renderLive();const q=$('#liveQ');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+$('#live').addEventListener('toggle',e=>{if(e.target.id==='lxBox')extOpen=e.target.open},true);
 $('#live').addEventListener('click',e=>{const el=e.target.closest('[data-lset],[data-ldir],[data-lplay],button');if(!el)return;const d=el.dataset;
+  if(el.id==='lxTap')return extTap();
+  if(el.id==='lxHalf'||el.id==='lxDbl'){const i=$('#lxBpm'),v=parseFloat(i.value);if(v>0)i.value=(el.id==='lxHalf'?v/2:v*2).toFixed(1);return}
+  if(el.id==='lxEdit'){extOpen=true;renderLive();$('#lxBpm')?.focus();return}
+  if(el.id==='lxGo'){const v=parseFloat(String($('#lxBpm').value).replace(',','.'));if(!(v>=40&&v<=250)){toast('BPM bitte zwischen 40 und 250 – oder im Takt tippen');return $('#lxBpm').focus()}
+    const L=state.live;L.ext={bpm:Math.round(v*10)/10,key:$('#lxKey').value,energy:+$('#lxE').value||6,title:$('#lxTitle').value.trim()};L.cur=EXT_ID;extOpen=false;extTaps=[];save();renderLive();toast('🎧 Fremder Track gesetzt – hier sind deine Anschluss-Tracks');return}
   if(d.lset)liveSet(d.lset);
   else if(d.ldir){state.live.dir=d.ldir;save();renderLive()}
   else if(d.lplay)playTrack(d.lplay);
-  else if(el.id==='lUndo'){const L=state.live;const t=state.tracks.find(x=>x.id===L.hist[L.hist.length-1]);L.hist.pop();L.cur=L.hist[L.hist.length-1]||null;save();renderLive();if(t)toast(`↶ „${t.title}“ zurückgenommen`)}
+  else if(el.id==='lUndo'){const L=state.live;if(L.cur===EXT_ID){L.cur=L.hist[L.hist.length-1]||null;save();renderLive();return}const t=state.tracks.find(x=>x.id===L.hist[L.hist.length-1]);L.hist.pop();L.cur=L.hist[L.hist.length-1]||null;save();renderLive();if(t)toast(`↶ „${t.title}“ zurückgenommen`)}
   else if(el.id==='lClear')armed(el,()=>{state.live={cur:null,hist:[],dir:state.live.dir};save();renderLive()},'Leeren?');
   else if(el.id==='lToSet'){const L=state.live;const byId=new Map(state.tracks.map(t=>[t.id,t]));const ids=L.hist.filter(id=>byId.has(id));
     state.set={ids,pool:state.tracks.map(t=>t.id),mood:state.mood,curve:state.curve,ppt:+$('#ppt').value,ms:0,seed:0,targets:ids.map(id=>byId.get(id).energy),chapters:null,gigId:null,savedId:null};

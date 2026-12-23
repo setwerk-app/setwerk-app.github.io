@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v20`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v21`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- 🎧 Live-Assistent: „Fremder Track“ – Anschluss-Tracks für Musik, die nicht in der eigenen Bibliothek ist (DJ vor dir, B2B) – Zeile für den CHANGELOG.
 - ✏️ Tracks bearbeiten (BPM, Tonart, Genre) mit 🥁 Tap-Tempo in der Bibliothek – Zeile für den CHANGELOG.
 - ⏱ Set-Länge anpassen: −15 / +15 / +30 min und „Ende um …“ – Zeile für den CHANGELOG.
 - 🎉 Wünsche & No-Gos pro Gig (Hochzeiten, Firmenfeiern) – Zeile für den CHANGELOG.
@@ -27,6 +28,12 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-23 – Live: Fremder Track (Branch `claude/2026-12-23-fremder-track`, gestapelt auf #18)
+- Live-Assistent, linke Karte: aufklappbar „🎧 Läuft ein Track, den du nicht hast?“ – BPM (Feld, 🥁 Tippen ab 4 Schlägen, ½/×2), Tonart (Camelot-Auswahl oder „? unbekannt“), Energie 1–10, optional Name. „Als ‚läuft gerade‘ setzen“ macht daraus den aktuellen Track (`state.live.cur='ext'`, Werte in `state.live.ext`, bleibt nach Neuladen).
+- Vorschläge, Energie-Richtung und Tasten 1–9 funktionieren wie bei eigenen Tracks (`liveCur()` liefert einen virtuellen Track). Der fremde Track landet nicht in „Gespielt“ und nicht in „Als Set übernehmen“; ↶ geht zum letzten eigenen Track zurück; „✏️ Ändern“ öffnet das Formular wieder.
+- i18n: neues Muster für Pills mit unbekannter Tonart („?→6A Key unbekannt“ → „Key unknown“), englische Texte, SW v21.
+- Getestet: Playwright Desktop + Handy (Touch), DE + EN; Tippen, ½/×2, ohne BPM kein Setzen, Vorschläge sinnvoll (8A/126 → 8A/7A um 124–129), Taste 1, unbekannte Tonart, Ändern, Rückgängig, Neuladen; Regression (Set, 4 Exporte, Live, Übergangs-Check, Track-Editor, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
 ### 2026-12-22 – Track bearbeiten + Tap-Tempo (Branch `claude/2026-12-22-tap-tempo`, gestapelt auf #17)
 - Neue Datei `app/tap.js` (in SHELL + `tools/build-version.py`): ✏️ in jeder Zeile der Bibliothek öffnet einen Editor für **BPM, Tonart, Genre**. Tracks ohne BPM zeigen in der BPM-Spalte den Knopf „⚠️ BPM“ – vorher fielen sie stillschweigend aus jedem Set.
 - **🥁 Tap-Tempo**: im Takt tippen (Knopf per Pointer, Leertaste oder T), ab 4 Schlägen BPM aus bis zu 16 Schlägen, nach 2 s Pause Neustart; Wert landet direkt im BPM-Feld. **½ / ×2** für Half-/Double-Time. Mit verbundenem Musikordner „▶ Anhören“ zum Mittippen.
@@ -177,7 +184,6 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Gigs:** Wunschliste per Link/QR vom Gastgeber ausfüllen lassen (offline als Datei, ohne Dienst).
 - **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
-- **Tap-Tempo** auch im Live-Assistenten (unbekannter Track vom Vorgänger-DJ).
 - **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.

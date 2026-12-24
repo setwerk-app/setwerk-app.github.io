@@ -7,7 +7,7 @@ const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const daysUntil=iso=>Math.round((new Date(iso+'T00:00')-new Date(todayISO()+'T00:00'))/864e5);
 const relDay=n=>n===0?'heute':n===1?'morgen':n===-1?'gestern':n>0?`in ${n} Tagen`:`vor ${-n} Tagen`;
 const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-function goTab(t){const b=$(`nav button[data-tab="${t}"]`);if(b)b.click()}
+function goTab(t){const b=$(`nav button[data-tab="${t}"]`);if(!b)return;if(typeof selectTab==='function')selectTab(b,'prog');else b.click()} // Fokus springt ins neue Tab-Panel (Screenreader/Tastatur)
 function armed(btn,fn,label='Sicher? Nochmal klicken'){
   if(btn.dataset.armed){fn();return}
   const o=btn.textContent;btn.dataset.armed='1';btn.textContent=label;btn.style.color='var(--bad)';

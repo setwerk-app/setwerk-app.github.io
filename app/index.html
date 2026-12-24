@@ -17,7 +17,7 @@
 <script src="i18n.js"></script>
 <style>
 :root{
-  --bg:#0d0f14;--panel:#151922;--panel2:#1c212d;--line:#2a3040;--text:#e8ebf2;--muted:#8b93a7;
+  --bg:#0d0f14;--panel:#151922;--panel2:#1c212d;--line:#2a3040;--text:#e8ebf2;--muted:#98a0b3;
   --accent:#ff5c39;--accent2:#ffb238;--good:#3ddc97;--mid:#ffc857;--bad:#ff5d73;--blue:#5aa9ff;
   --r:12px;
 }
@@ -36,7 +36,7 @@ nav button{background:none;border:0;padding:8px 14px;border-radius:8px;color:var
 nav button.on{background:var(--panel2);color:var(--text)}
 nav button .cnt{font-size:11px;background:var(--line);border-radius:10px;padding:1px 7px;margin-left:6px}
 main{max-width:1320px;margin:0 auto;padding:24px}
-.tab{display:none}.tab.on{display:block}
+.tab{display:none}.tab.on{display:block}.tab:focus{outline:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 h2{margin:0 0 4px;font-size:20px}h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .sub{color:var(--muted);margin:0 0 16px}
@@ -220,7 +220,7 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(-
   <button class="btn sm" id="installBtn" hidden style="margin-left:auto">⬇ App installieren</button>
   <button class="btn sm upd" id="updBtn" hidden></button>
   <nav aria-label="Hauptnavigation">
-    <button data-tab="home" class="on" aria-current="page">Home</button>
+    <button data-tab="home" class="on">Home</button>
     <button data-tab="build">Set-Builder</button>
     <button data-tab="live">Live</button>
     <button data-tab="lib">Bibliothek <span class="cnt" id="libCnt">0</span></button>
@@ -1051,7 +1051,21 @@ const fmtDur=min=>{min=Math.round(min);return min>=60?`${Math.floor(min/60)}h${m
 function renderAll(){renderControls();renderLib();renderCrates();if(state.set)renderSet();if(typeof renderExtras==='function')renderExtras()}
 
 /* ================= Events ================= */
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>{x.classList.toggle('on',x===b);if(x===b)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.tab));if(typeof onTab==='function')onTab(b.dataset.tab);scrollTo(0,0)});
+/* Tabs: echte ARIA-Tableiste – Pfeiltasten/Pos1/Ende wechseln, nur der aktive Tab ist per Tab-Taste erreichbar */
+function tabsInit(){const nav=$('header nav');nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','horizontal');
+  $$('nav button[data-tab]').forEach(b=>{const t=b.dataset.tab,on=b.classList.contains('on'),pn=$('#tab-'+t);b.setAttribute('role','tab');b.id='tb-'+t;b.setAttribute('aria-controls','tab-'+t);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+    if(pn){pn.setAttribute('role','tabpanel');pn.setAttribute('aria-labelledby','tb-'+t);pn.tabIndex=-1}})}
+function selectTab(b,how){if(!b)return;const t=b.dataset.tab;
+  $$('nav button[data-tab]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1});
+  $$('.tab').forEach(p=>p.classList.toggle('on',p.id==='tab-'+t));
+  if(typeof onTab==='function')onTab(t);if(t==='files'&&typeof renderFiles==='function')renderFiles();
+  scrollTo(0,0);
+  if(how==='key')b.focus();else if(how==='prog'){const p=$('#tab-'+t);if(p&&!b.contains(document.activeElement))p.focus({preventScroll:true})}}
+tabsInit();
+$('header nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)selectTab(b,'click')});
+$('header nav').addEventListener('keydown',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;const all=$$('nav button[data-tab]'),i=all.indexOf(b);let j=-1;
+  if(e.key==='ArrowRight')j=(i+1)%all.length;else if(e.key==='ArrowLeft')j=(i-1+all.length)%all.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=all.length-1;
+  if(j<0)return;e.preventDefault();selectTab(all[j],'key')});
 $('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;state.mood=b.dataset.m;save();renderControls()};
 $('#curves').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;state.curve=b.dataset.c;save();renderControls()};
 $('#srcBox').addEventListener('change',e=>{const id=e.target.dataset.src;if(!id)return;
@@ -1206,7 +1220,7 @@ $('#tab-crates').addEventListener('click',e=>{
       state.crates.push({id:uid(),kind:'list',from:'Setwerk',name,paths:snap(ts)});
     }else state.crates.push({id:uid(),kind:'merge',name,members});
     crSel.clear();save();renderAll();toast(`Crate „${name}“ erstellt`)}
-  else if(d.cb){srcSel.clear();srcSel.add(d.cb);renderControls();$('nav button[data-tab=build]').click();generate()}
+  else if(d.cb){srcSel.clear();srcSel.add(d.cb);renderControls();goTab('build');generate()}
 });
 
 load();renderAll();

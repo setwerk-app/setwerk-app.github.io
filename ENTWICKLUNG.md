@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v21`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v22`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- ♿ Tabs per Tastatur (Pfeiltasten, Pos1/Ende), besserer Kontrast – ggf. Zeile für den CHANGELOG.
 - 🎧 Live-Assistent: „Fremder Track“ – Anschluss-Tracks für Musik, die nicht in der eigenen Bibliothek ist (DJ vor dir, B2B) – Zeile für den CHANGELOG.
 - ✏️ Tracks bearbeiten (BPM, Tonart, Genre) mit 🥁 Tap-Tempo in der Bibliothek – Zeile für den CHANGELOG.
 - ⏱ Set-Länge anpassen: −15 / +15 / +30 min und „Ende um …“ – Zeile für den CHANGELOG.
@@ -28,6 +29,13 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-24 – Barrierefreie Tabs + Kontrast (Branch `claude/2026-12-24-tabs-barrierefrei`, gestapelt auf #19)
+- Hauptnavigation ist jetzt eine echte ARIA-Tableiste: `role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`/`aria-labelledby`, Roving-Tabindex (nur der aktive Tab ist per Tab-Taste erreichbar). ←/→ (mit Umlauf), Pos1/Ende wechseln den Tab; auf dem Handy scrollt die Leiste mit.
+- Ein zentraler Klick-Handler (`selectTab`) für alle Tabs, auch für den nachträglich eingefügten Tab „Dateien“ (account.js ruft `tabsInit()`). `goTab()` (Knöpfe auf der Seite, z. B. Home-Aktionen, „Set bauen“ in Crates) setzt den Fokus ins neue Panel, damit Screenreader und Tastatur dort weitermachen.
+- `--muted` von #8b93a7 auf #98a0b3: Kontrast jetzt ≥ 5 : 1 auf allen Flächen (vorher 4,3 : 1 auf `--line`).
+- SW v22, version.json. Keine neuen Texte.
+- Getestet: Playwright Desktop + Handy, DE + EN; Rollen/IDs, Pfeiltasten/Umlauf/Pos1/Ende, Tab verlässt die Leiste, Klick, goTab-Fokus, Hash-Links, Tab „Dateien“; Regression (Set, 4 Exporte, Live, Übergangs-Check, Fremder Track, Track-Editor, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
 ### 2026-12-23 – Live: Fremder Track (Branch `claude/2026-12-23-fremder-track`, gestapelt auf #18)
 - Live-Assistent, linke Karte: aufklappbar „🎧 Läuft ein Track, den du nicht hast?“ – BPM (Feld, 🥁 Tippen ab 4 Schlägen, ½/×2), Tonart (Camelot-Auswahl oder „? unbekannt“), Energie 1–10, optional Name. „Als ‚läuft gerade‘ setzen“ macht daraus den aktuellen Track (`state.live.cur='ext'`, Werte in `state.live.ext`, bleibt nach Neuladen).
 - Vorschläge, Energie-Richtung und Tasten 1–9 funktionieren wie bei eigenen Tracks (`liveCur()` liefert einen virtuellen Track). Der fremde Track landet nicht in „Gespielt“ und nicht in „Als Set übernehmen“; ↶ geht zum letzten eigenen Track zurück; „✏️ Ändern“ öffnet das Formular wieder.
@@ -187,7 +195,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
-- **Barrierefreiheit:** Tabs als echte `tablist` mit Pfeiltasten, Kontrast der `muted`-Farbe prüfen, Fokus nach Tabwechsel.
+- **Barrierefreiheit:** Modals mit Fokusfalle und Fokus-Rückgabe (Track-Editor, Set-Doktor, Hinweise).
 - **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).
 
 ## Offene Baustellen / Beobachtungen

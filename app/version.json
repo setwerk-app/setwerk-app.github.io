@@ -1,6 +1,6 @@
 {
- "web": 23,
- "app": "1.6.0",
+ "web": 24,
+ "app": "1.7.0",
  "minShell": "1.6.0",
  "files": [
   {
@@ -12,8 +12,8 @@
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 68220,
-   "sha256": "4b7b4b204126efb1f60029419f8be95864dc2560cf84e1f890626fb643f90a15"
+   "size": 68941,
+   "sha256": "990f05f484d5c2107db1d5b19cebe09ceef4f5fc96e0ed26331f7c5d86a0114b"
   },
   {
    "path": "account.js",
@@ -84,8 +84,8 @@
   {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 77741,
-   "sha256": "d6b6ea1f4e660efa63a1402256f150c8df1ff4489945e015256975edc32c8442"
+   "size": 79136,
+   "sha256": "ad35809f1fa05f97794165f8b4a189a84b46a24d6823307cc4c835cb30e34e28"
   },
   {
    "path": "manifest.webmanifest",

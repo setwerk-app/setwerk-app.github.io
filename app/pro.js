@@ -62,7 +62,7 @@ function doctorRun(opts){
   if(S.chapters&&S.chapters.length>1&&S.chapters.reduce((a,c)=>a+c.n,0)===n)S.chapters.forEach((c,ci)=>{for(let i=c.start;i<c.start+c.n;i++)chap[i]=ci});
   const sc=scorer(targets,chap);
   let seq=ev.tracks.slice();
-  const pinned=new Set(S.pins||[]),must=new Set(state.must||[]);
+  const pinned=new Set(S.pins||[]),must=new Set(typeof mustIds==='function'?mustIds(S.gigId):state.must||[]);
   const fixed=i=>(opts.keepEnds&&(i===0||i===n-1))||pinned.has(ev.tracks[i].id); // 📌 bleibt an seinem Platz
   const rnd=mulberry32((opts.seed||1)>>>0);
   let moved=0,replaced=0;
@@ -82,7 +82,7 @@ function doctorRun(opts){
   }
   if(opts.replace){
     // Schwache Übergänge: Track an der schwächeren Stelle gegen den besten Kandidaten aus dem Pool tauschen
-    const byId=byIdMap(),ban=new Set(state.ban||[]),pool=(S.pool&&S.pool.length?S.pool:state.tracks.map(t=>t.id)).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!ban.has(t.id));
+    const byId=byIdMap(),ban=typeof banned==='function'?banned():new Set(state.ban||[]),pool=(S.pool&&S.pool.length?S.pool:state.tracks.map(t=>t.id)).map(id=>byId.get(id)).filter(t=>t&&t.bpm>0&&!ban.has(t.id));
     for(let pass=0;pass<2;pass++)for(let p=1;p<seq.length;p++){
       if(trans(seq[p-1],seq[p],targets[p]).total>=62)continue;
       const inSet=new Set(seq.map(songKey));let bestGain=4,bestT=null,bestPos=-1;

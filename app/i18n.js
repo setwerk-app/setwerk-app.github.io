@@ -15,6 +15,11 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Gig-Wünsche & No-Gos
+'⭐ Wunschliste':'⭐ Wish list','– kommt garantiert ins Set dieses Gigs':'– guaranteed in this gig’s set','🚫 No-Gos':'🚫 No-gos','– läuft bei diesem Gig nie':'– never plays at this gig',
+'Wunsch-Track suchen …':'Search wish track …','Wunsch-Track für diesen Gig suchen':'Search wish track for this gig','No-Go-Track suchen …':'Search no-go track …','No-Go-Track für diesen Gig suchen':'Search no-go track for this gig',
+'Gilt zusätzlich zu den Listen im Set-Builder, sobald du für diesen Gig ein Set baust. Wird mit „Gig speichern“ übernommen.':'Applies on top of the Set Builder lists whenever you build a set for this gig. Saved with “Save gig”.',
+'⭐ {n} Wunsch':'⭐ {n} wish','⭐ {n} Wünsche':'⭐ {n} wishes','🚫 {n} No-Go':'🚫 {n} no-go','🚫 {n} No-Gos':'🚫 {n} no-gos','Wünsche:':'Wishes:','No-Gos:':'No-gos:','Wunsch':'Wish','No-Go':'No-go',
 // Set-Uhrzeiten
 '{n} Tracks · {n}:{n}–{n}:{n} · {n} min · Flow-Score {n}/{n}':'{n} tracks · {n}:{n}–{n}:{n} · {n} min · flow score {n}/{n}',
 '🕙 Beginn':'🕙 Start','Uhrzeit entfernen – wieder Minuten ab Set-Start zeigen':'Remove time – show minutes from set start again','Uhrzeit entfernen':'Remove time',
@@ -362,6 +367,9 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^⭐ „(.+)“ steht auf der Wunschliste$/,m=>`⭐ “${m[1]}” is on the wish list`],
+ [/^🚫 „(.+)“ ist ein No-Go für diesen Gig$/,m=>`🚫 “${m[1]}” is a no-go for this gig`],
+ [/^Wunsch (.+) entfernen$/,m=>`Remove wish ${m[1]}`],[/^No-Go (.+) entfernen$/,m=>`Remove no-go ${m[1]}`],
  [/^(\d{1,2}:\d{2}) – ca\. (\d{1,2}:\d{2}) · Zeiten in der Trackliste und im PDF sind jetzt Uhrzeiten$/,m=>`${m[1]} – approx. ${m[2]} · times in the tracklist and PDF are now clock times`],
  [/^🕙 (\d{1,2}:\d{2}) · ⏱ (\d+) min (hinter|vor) Plan$/,m=>`🕙 ${m[1]} · ⏱ ${m[2]} min ${m[3]==='hinter'?'behind':'ahead of'} schedule`],
  [/^🕙 (\d{1,2}:\d{2}) · ✓ im Plan$/,m=>`🕙 ${m[1]} · ✓ on schedule`],

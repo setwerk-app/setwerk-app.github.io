@@ -186,6 +186,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Bewusst **nicht** umgestellt: Auto-Update-Feed der Mac-/Windows-App (`defaultFeed`/`DefaultFeed`, bleibt `setwerk-app.github.io` – funktioniert über die Umleitung und auch dann noch, falls die Domain einmal ausläuft), Umzugs-Code (`umzug.js`, `sw.js`), GitHub-Repo-/API-Adressen, Ordnerbaum in der Anleitung.
 - Offen: `docs/Setwerk-Anleitung.pdf` ist noch Stand 1.4.1 mit alter Adresse – beim nächsten Anleitungs-Update neu erzeugen. Supabase: `https://setwerk-app.de/**` als Redirect-URL (Finn).
 
+### 2026-12-13 – Drei neue Reels (Branch `claude/2026-12-13-reels`)
+- `marketing/reels/`: 6 Energiekurve (Tipp: Warm-up → Peak → Cooldown, die 5 Kurven aus dem Set-Builder), 7 Tempo-Sprung (Tipp: 3 %/6 %-Faustregel, schrittweise, Echo-Out, Halftime; echter Mix-Tipp-Text aus `mixTip()`), 8 Live-Assistent (Feature: Suche, Richtung Halten → Peak, „Als Nächstes ✓“, „Als Set übernehmen“; Werte aus der Demo-Bibliothek).
+- Captions, Hashtags, englische Kurzfassung und Posting-Plan (Di/Do/Sa) in `marketing/TEXTE.md` unter „Reels Woche 2026-12-13“.
+
 ## Übergabe für die nächste Sitzung (Stand 2026-12-04)
 - **PR #3** (1.6.0: Auto-Update Mac/Windows, Mix-Vorschau, Update-Symbol, Build-Workflow) – alle Checks grün, wartet auf Finns Merge. Danach: Actions → „Mac & Windows bauen“ → Run workflow mit Haken „Release-Entwurf“ → Entwurf prüfen → Publish.
 - **PR „Daten sichern“** baut auf PR #3 auf → erst PR #3 mergen.

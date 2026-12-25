@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v25`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v26`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -13,9 +13,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 
 ## Für nächstes Release
 - (noch nichts)
+- Hinweis: Update-Hinweis in Mac/Windows vergleicht jetzt mit max(Shell-Version, geladene Web-Version) – so nervt ein unveränderter Mac-Installer nicht mit „Neue Version“.
 
 ## Releases
-- **1.7.0** (2026-12-25, auf Finns Wunsch: „merge das, release das“): alle PRs #8–#21 gemergt. Setwerk Pro, Must-Plays/Pins/Nicht-spielen, Wünsche & No-Gos pro Gig + Wunschliste vom Gastgeber, Set-Uhrzeiten + Set-Länge, Track-Editor mit Tap-Tempo, Live: Fremder Track + Tastatur, Brücken im Set, Kalender-Export, barrierefreie Tabs. `APP_VERSION` 1.7.0, „Neu in Setwerk“-Text (DE/EN), Versionsangaben auf der Website. Der nie veröffentlichte 1.6.0-Entwurf ist darin aufgegangen.
+- **2.0.0** (2026-12-25; zuerst als 1.7.0 vorbereitet, Finn hat das GitHub-Release als „2.0.0“ veröffentlicht → Version angeglichen; auf Finns Wunsch: „merge das, release das“): alle PRs #8–#21 gemergt. Setwerk Pro, Must-Plays/Pins/Nicht-spielen, Wünsche & No-Gos pro Gig + Wunschliste vom Gastgeber, Set-Uhrzeiten + Set-Länge, Track-Editor mit Tap-Tempo, Live: Fremder Track + Tastatur, Brücken im Set, Kalender-Export, barrierefreie Tabs. `APP_VERSION` 2.0.0, „Neu in Setwerk“-Text (DE/EN), Versionsangaben auf der Website. Der nie veröffentlichte 1.6.0-Entwurf ist darin aufgegangen.
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt

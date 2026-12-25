@@ -1,6 +1,6 @@
 {
- "web": 25,
- "app": "1.7.0",
+ "web": 26,
+ "app": "2.0.0",
  "minShell": "1.6.0",
  "files": [
   {
@@ -12,8 +12,8 @@
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 68941,
-   "sha256": "990f05f484d5c2107db1d5b19cebe09ceef4f5fc96e0ed26331f7c5d86a0114b"
+   "size": 69107,
+   "sha256": "5b0a60fb56954ba347ec38dedd5482eec3783a5a4415e1fbfca6b7e51f76ed26"
   },
   {
    "path": "account.js",

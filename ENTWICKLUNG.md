@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v11`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v23`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,6 +12,17 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- 📨 Wunschliste vom Gastgeber: Formular-Datei (offline) verschicken, Antwort importieren, Songs werden der Bibliothek zugeordnet – Zeile für den CHANGELOG.
+- ♿ Tabs per Tastatur (Pfeiltasten, Pos1/Ende), besserer Kontrast – ggf. Zeile für den CHANGELOG.
+- 🎧 Live-Assistent: „Fremder Track“ – Anschluss-Tracks für Musik, die nicht in der eigenen Bibliothek ist (DJ vor dir, B2B) – Zeile für den CHANGELOG.
+- ✏️ Tracks bearbeiten (BPM, Tonart, Genre) mit 🥁 Tap-Tempo in der Bibliothek – Zeile für den CHANGELOG.
+- ⏱ Set-Länge anpassen: −15 / +15 / +30 min und „Ende um …“ – Zeile für den CHANGELOG.
+- 🎉 Wünsche & No-Gos pro Gig (Hochzeiten, Firmenfeiern) – Zeile für den CHANGELOG.
+- 🕙 Set-Uhrzeiten ab Beginn (Trackliste, PDF, Gig-Uhrzeit) + Zeitplan im Booth-Modus – Zeile für den CHANGELOG.
+- 🚫 „Nicht spielen“-Liste (auch über ⇄ → „Nie wieder“) – Zeile für den CHANGELOG.
+- ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
+- 📆 Gigs in den Kalender (.ics) & ⌨️ Tastatur im Live-Assistenten (1–9, ⌫, /, Pfeiltasten) – Zeile für den CHANGELOG.
+- 🌉 Brücke suchen direkt im Set + mit einem Klick einfügen, 🕘 Verlauf im Übergangs-Check – Zeile für den CHANGELOG.
 - ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
 - 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
 
@@ -19,9 +30,103 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-25 – Wunschliste vom Gastgeber (Branch `claude/2026-12-25-wunschliste`, gestapelt auf #20)
+- Neue Datei `app/wunsch.js` (SHELL + `tools/build-version.py`). Gig-Karte → „📨 Wunschliste vom Gastgeber“ (aufklappbar, bleibt nach dem Neuzeichnen offen).
+- **📨 Formular herunterladen**: eigenständige HTML-Datei (DE/EN nach App-Sprache, Setwerk-Optik, kein Internet, keine externen Dateien, Gig-Name/Datum/DJ-Name escaped). Gastgeber trägt Name, Wünsche, No-Gos und besondere Momente ein → „Antwort-Datei speichern“ lädt `…setwerk.json` herunter; zusätzlich Text zum Kopieren, falls Download nicht klappt.
+- **📥 Antwort importieren**: Datei wählen oder Text einfügen. Abgleich mit der Bibliothek (`matchLine`): normalisiert (Akzente, „(… Mix)“, feat./&/x), „Artist – Titel“ in beiden Reihenfolgen, „von/by“, Nummerierung, Präfix-Toleranz; Schwelle 0,72 und Titel ≥ 0,6. Vorschau mit Häkchen, dann „In den Gig übernehmen“ → `g.must`/`g.ban` (ohne Doppelte, Wunsch schlägt No-Go), nicht gefundene Songs + Momente in die Gig-Notizen (keine doppelten Einträge bei erneutem Import).
+- Englisch in `app/i18n.js` (Wörterbuch + Muster), CSS in `app/index.html`, SW v23.
+- Getestet: Playwright Desktop + Handy, DE + EN; Formular ohne externe Verweise, leeres Formular → Hinweis, Antwort-Download, Import per Datei und per Text, 3/5 Wünsche + 1/2 No-Gos korrekt (inkl. Kleinschreibung, vertauscht, „von“), Fremdsongs unerkannt, doppelter Import ohne Dubletten, ungültige Datei → Hinweis, Gig-Set enthält Wünsche und keine No-Gos; Regression (Set, 4 Exporte, Live, Übergangs-Check, Tabs, Fremder Track, Track-Editor, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
+### 2026-12-24 – Barrierefreie Tabs + Kontrast (Branch `claude/2026-12-24-tabs-barrierefrei`, gestapelt auf #19)
+- Hauptnavigation ist jetzt eine echte ARIA-Tableiste: `role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`/`aria-labelledby`, Roving-Tabindex (nur der aktive Tab ist per Tab-Taste erreichbar). ←/→ (mit Umlauf), Pos1/Ende wechseln den Tab; auf dem Handy scrollt die Leiste mit.
+- Ein zentraler Klick-Handler (`selectTab`) für alle Tabs, auch für den nachträglich eingefügten Tab „Dateien“ (account.js ruft `tabsInit()`). `goTab()` (Knöpfe auf der Seite, z. B. Home-Aktionen, „Set bauen“ in Crates) setzt den Fokus ins neue Panel, damit Screenreader und Tastatur dort weitermachen.
+- `--muted` von #8b93a7 auf #98a0b3: Kontrast jetzt ≥ 5 : 1 auf allen Flächen (vorher 4,3 : 1 auf `--line`).
+- SW v22, version.json. Keine neuen Texte.
+- Getestet: Playwright Desktop + Handy, DE + EN; Rollen/IDs, Pfeiltasten/Umlauf/Pos1/Ende, Tab verlässt die Leiste, Klick, goTab-Fokus, Hash-Links, Tab „Dateien“; Regression (Set, 4 Exporte, Live, Übergangs-Check, Fremder Track, Track-Editor, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
+### 2026-12-23 – Live: Fremder Track (Branch `claude/2026-12-23-fremder-track`, gestapelt auf #18)
+- Live-Assistent, linke Karte: aufklappbar „🎧 Läuft ein Track, den du nicht hast?“ – BPM (Feld, 🥁 Tippen ab 4 Schlägen, ½/×2), Tonart (Camelot-Auswahl oder „? unbekannt“), Energie 1–10, optional Name. „Als ‚läuft gerade‘ setzen“ macht daraus den aktuellen Track (`state.live.cur='ext'`, Werte in `state.live.ext`, bleibt nach Neuladen).
+- Vorschläge, Energie-Richtung und Tasten 1–9 funktionieren wie bei eigenen Tracks (`liveCur()` liefert einen virtuellen Track). Der fremde Track landet nicht in „Gespielt“ und nicht in „Als Set übernehmen“; ↶ geht zum letzten eigenen Track zurück; „✏️ Ändern“ öffnet das Formular wieder.
+- i18n: neues Muster für Pills mit unbekannter Tonart („?→6A Key unbekannt“ → „Key unknown“), englische Texte, SW v21.
+- Getestet: Playwright Desktop + Handy (Touch), DE + EN; Tippen, ½/×2, ohne BPM kein Setzen, Vorschläge sinnvoll (8A/126 → 8A/7A um 124–129), Taste 1, unbekannte Tonart, Ändern, Rückgängig, Neuladen; Regression (Set, 4 Exporte, Live, Übergangs-Check, Track-Editor, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
+### 2026-12-22 – Track bearbeiten + Tap-Tempo (Branch `claude/2026-12-22-tap-tempo`, gestapelt auf #17)
+- Neue Datei `app/tap.js` (in SHELL + `tools/build-version.py`): ✏️ in jeder Zeile der Bibliothek öffnet einen Editor für **BPM, Tonart, Genre**. Tracks ohne BPM zeigen in der BPM-Spalte den Knopf „⚠️ BPM“ – vorher fielen sie stillschweigend aus jedem Set.
+- **🥁 Tap-Tempo**: im Takt tippen (Knopf per Pointer, Leertaste oder T), ab 4 Schlägen BPM aus bis zu 16 Schlägen, nach 2 s Pause Neustart; Wert landet direkt im BPM-Feld. **½ / ×2** für Half-/Double-Time. Mit verbundenem Musikordner „▶ Anhören“ zum Mittippen.
+- Tonart als Text (8A, Am, F#m, 4d … über `parseKey`) oder per Camelot-Raster (12×2, auf dem Handy 6 Spalten), Genre mit Vorschlägen aus der Bibliothek. Prüfung: BPM 40–250, unbekannte Tonart → Hinweis.
+- „Speichern & nächster“ springt zum nächsten Track der aktuell gefilterten Liste – zusammen mit Library Health → „Unvollständige Tracks anzeigen“ schnell durcharbeiten.
+- Manuelle Werte merken sich `t.man`; `mergeTracks` behält sie bei einem neuen Import. Geschätzte Energie wird mit dem neuen BPM neu geschätzt.
+- Englisch in `app/i18n.js`, SW v20, version.json.
+- Getestet: Playwright Desktop + Handy (Touch), DE + EN; Tap per Pointer/Leertaste, ½/×2, Camelot-Raster, F#m → 11A, ungültige Werte, Esc, Re-Import behält Werte, Filter + „Speichern & nächster“, Track danach im Set nutzbar; Regression (Set, 4 Exporte, Live, Übergangs-Check, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
+### 2026-12-21 – Set-Länge anpassen (Branch `claude/2026-12-21-set-laenge`, gestapelt auf #15)
+- Neue Zeile „⏱ Länge“ unter „🕙 Beginn“ in der Set-Ansicht: **−15 min**, **+15 min**, **+30 min** und – sobald eine Beginn-Uhrzeit gesetzt ist – **„Ende um“** (Uhrzeit; über Mitternacht klappt). Für den Fall „Spiel bitte noch eine halbe Stunde“ oder „wir machen früher Schluss“, ohne das Set neu zu würfeln.
+- Verlängern (`setLenGrow`): endet das Set mit einem Cooldown, kommen die neuen Tracks vor den Cooldown (nach dem letzten Peak), sonst ans Ende. Auswahl greedy nach Übergangs-Score, Energie-Ziel (hält das Niveau bzw. führt zum nächsten Track hin), Stimmung des Kapitels; kein gleicher Artist direkt hintereinander, keine Songs doppelt, No-Gos (global + Gig) nie. Quelle = aktuelle Quelle, notfalls ganze Bibliothek. Energieziele und Kapitelgrenzen werden mitgeführt.
+- Kürzen (`setLenShrink`): entfernt nacheinander den Track, dessen Wegfall den besten neuen Übergang ergibt. Erster/letzter Track, 📌 Pins und ⭐ Must-Plays bleiben, Kapitel behalten mindestens 2 Tracks.
+- Rückgängig speichert jetzt auch Energieziele und Kapitel (`pushUndo`/`popUndo`, alte Einträge bleiben lesbar).
+- Englisch in `app/i18n.js`, SW v19, version.json.
+- Getestet: Playwright Desktop + Handy, DE + EN; +30/−15/Undo, Pins/Must-Plays bleiben, No-Gos nie, „Ende um“ über Mitternacht, Kapitel-Sets; Regression (Set, 4 Exporte, Live, Übergangs-Check, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
 ### 2026-12-20 – Reels Woche (Branch `claude/2026-12-20-reels`)
 - Drei neue Reels in `marketing/reels/`: `9-phrasing` (Tipp: 32 Takte, auf der Eins der Phrase starten), `10-gig-tasche` (Tipp: DJ-Tasche + Gig-Packliste aus dem Gigs-Tab), `11-pro` (Feature: Set-Doktor, Booth-Modus, Set-Story). Captions, Hashtags und Posting-Plan (Di/Do/Sa) in `marketing/TEXTE.md`. Kein App-Code geändert.
 
+### 2026-12-20 – Wünsche & No-Gos pro Gig (Branch `claude/2026-12-20-gig-wuensche`, baut auf PR #14 auf)
+- Gig-Formular: **„⭐ Wunschliste“** und **„🚫 No-Gos“** mit derselben Such-Komponente wie im Set-Builder. Die Komponente `TL` ist jetzt ganz generisch (`get`/`set`/`pair`/`persist` je Liste); das Formular arbeitet auf `gDraft`, „Gig speichern“ schreibt `gig.must`/`gig.ban`.
+- Gig-Kontext: `banned(gigId)` = globale Nicht-spielen-Liste + No-Gos des Gigs, `mustIds(gigId)` = globale Must-Plays + Wünsche. `generate()` setzt während des Bauens `genGig` (Wrapper um `genCore`), danach gilt der Gig des offenen Sets. Damit greifen die Gig-Listen beim Set bauen, Neu würfeln, in den Alternativen ⇄, beim Set-Doktor, im Live-Assistenten und bei Brücken – aber nur, solange ein Set dieses Gigs offen ist; normale Sets bleiben unberührt.
+- Gig-Karte zeigt „⭐ 3 Wünsche · 🚫 2 No-Gos“, der Kalender-Eintrag (.ics) listet Wünsche und No-Gos mit Artist – Titel. ⭐-Badge in der Trackliste auch für Gig-Wünsche.
+- SW v18.
+- Getestet: Playwright DE + EN, Desktop + Handy: Formular (Pfeiltasten, Exklusivität Wunsch ↔ No-Go, globale Listen unberührt), Speichern/Bearbeiten/Reload, 4 Gig-Builds ohne No-Go und mit allen Wünschen, Alternativen + Live ohne No-Gos, normales Set ohne Gig-Listen (39 gesperrt im Gig-Set, 0 im normalen), .ics-Inhalt; dazu alle Tests von #10–#14 + Pro + Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) ohne Fehler.
+
+### 2026-12-19 – Set-Uhrzeiten & Zeitplan im Booth-Modus (Branch `claude/2026-12-19-set-uhrzeiten`, baut auf PR #13 auf)
+- Set-Builder: Feld **„🕙 Beginn“** über der Trackliste (`state.set.start = 'HH:MM'`). Mit Beginn zeigen Tracks und Kapitel echte Uhrzeiten (auch über Mitternacht), daneben „Beginn – ca. Ende“; ✕ schaltet zurück auf Minuten ab Set-Start. Helfer `startMin()`, `clockOf()`, `slotTime(i)` in `app/index.html`.
+- Beginn bleibt bei „Neu würfeln“ und „Set bauen“ erhalten, wird in gespeicherten Sets mitgespeichert (`extra.js`) und bei „Set bauen“ für einen Gig automatisch aus der Gig-Uhrzeit übernommen.
+- **PDF:** Spalte „Zeit“ mit Uhrzeiten, Kopfzeile mit „23:20–00:20“ (Englisch inkl. Wörterbuch-Eintrag).
+- **Booth-Modus (Pro):** Pille mit geplanter Uhrzeit des laufenden Tracks und Abgleich mit der echten Uhr: „✓ im Plan“ (±2 min), „⏱ n min hinter/vor Plan“ (farbig), aktualisiert sich jede Sekunde; nur wenn die Abweichung unter 3 h liegt.
+- SW v17.
+- Getestet: Playwright DE + EN, Desktop + Handy: Zeiten 23:20 … 00:16, Info-Zeile, PDF-Text (mit pypdf geprüft), Neu würfeln/Set bauen behalten Beginn, Speichern + Öffnen, Löschen, Kapitel (22:00 / 22:20), Gig (21:30), Booth (10 min hinter / im Plan / 10 min vor); dazu alle Tests von #10–#13 + Pro + Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) ohne Fehler.
+
+### 2026-12-18 – Sammel-Branch (#10 + #11 + #12) & „Nicht spielen“-Liste (Branch `claude/2026-12-18-sammel-nicht-spielen`)
+- **Sammel-Branch:** main + PR #10 (Must-Plays/Pins) + #11 (Kalender/Tastatur) + #12 (Brücken im Set/Verlauf) zusammengeführt, Konflikte gelöst (ENTWICKLUNG.md, i18n.js: beide Seiten behalten; sw.js: höchste Version; version.json neu erzeugt). Alle Einzeltests der drei PRs + Regression laufen zusammen grün. Wird dieser PR gemergt, können #10–#12 geschlossen werden.
+- **🚫 „Nicht spielen“-Liste** (Set-Builder, eingeklappt unter den Must-Plays):
+  - Gleiche Such-Komponente wie die Must-Plays (der Must-Play-Code ist jetzt eine generische Track-Liste `TL` für `must` und `ban`; ein Track steht höchstens auf einer Liste).
+  - Gebannte Tracks kommen nirgends mehr vor: `sourceTracks()` filtert sie (Set bauen, Live-Assistent), dazu Alternativen ⇄, Set-Doktor-Ersatz, Brücken- und Partner-Vorschläge im Übergangs-Check. Gespeichert in `state.ban` (localStorage → Backup/Sync).
+  - Im Set: ⇄ → **„🚫 Nie wieder“** bannt den Track und tauscht ihn gegen den besten Ersatz (mit Rückgängig; der Track bleibt auf der Liste).
+- Handy: Alternativen-Liste (⇄) zweizeilig statt zusammengequetscht.
+- SW v16.
+- Getestet: Playwright DE + EN, Desktop + Handy: 0 gebannte Tracks in 6 Builds, in allen Alternativen und im Live-Assistenten; Must ↔ Ban exklusiv; „Nie wieder“ + Rückgängig; Reload; dazu alle Tests von #10/#11/#12 + Pro + Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) ohne Fehler.
+
+### 2026-12-17 – Brücken direkt im Set & Verlauf im Übergangs-Check (Branch `claude/2026-12-17-bruecken-im-set`)
+- Alles in `app/mixcheck.js` (+ CSS in `app/index.html`), damit es nicht mit den offenen PRs #10/#11 kollidiert.
+- **🌉 Brücke suchen im Set:** Übergänge unter 65 Punkten bekommen in der Trackliste einen Knopf. Er öffnet den Übergangs-Check mit A und B vorausgewählt (`renderSet` wird wie in pro.js umhüllt, Knöpfe per DOM ergänzt).
+- **Im Set einfügen:** Stehen A und B direkt hintereinander im aktuellen Set, zeigt der Check „Dieser Übergang ist Nr. n in deinem Set“ + „← Zurück zum Set“, und jeder Brücken-Track hat „🌉 Im Set einfügen“ (nur wenn er noch nicht im Set ist).
+  - Einfügen mit `pushUndo()`, Pool, Energieziele (Mittelwert) und Kapitelgrenzen werden mitgeführt (Brücke an einer Kapitelgrenze gehört zum vorderen Kapitel).
+  - Danach zurück zum Set, neuer Track kurz grün markiert, Toast mit den beiden neuen Übergangs-Scores.
+  - Brücken-Tracks haben jetzt auch ▶ zum Probehören.
+- **🕘 Zuletzt geprüft:** die letzten 8 Paare mit Score als Chips unter den Slots (bis zu 6 sichtbar), Klick stellt den Check wieder her, ✕ leert. Gespeichert unter eigenem Schlüssel `setwerk.mcHist` (nur Gerät, nicht Teil von Backup/Sync).
+- SW v15 (v13 in PR #10, v14 in PR #11 – beim Mergen die höchste Nummer behalten und `python3 tools/build-version.py` laufen lassen).
+- Getestet: Playwright DE + EN, Desktop + Handy: Knopf nur an schwachen Übergängen, Einfügen (z. B. 11 → 58 + 48), Reihenfolge A/B bleibt, Rückgängig, Kapitelgrenze (Summen stimmen), Verlauf inkl. Reload & Leeren; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
+
+### 2026-12-16 – Gigs in den Kalender & Tastatur im Live-Assistenten (Branch `claude/2026-12-16-kalender-tastatur`)
+- **📆 Kalender-Export** (`app/extra.js`, Gigs): Knopf „📆 Kalender“ an jedem Gig, oben „📆 Alle in den Kalender (n)“ für alle kommenden Gigs.
+  - .ics nach RFC 5545, komplett lokal erzeugt: CRLF, Zeilen ≤ 75 Bytes (UTF-8-sicher gefaltet), Sonderzeichen escaped, stabile UID (`gig-id@setwerk-app.de`) → erneutes Importieren aktualisiert den Termin statt ihn zu verdoppeln.
+  - Beginn „schwebend“ (Ortszeit wie eingetragen), Ende = Beginn + Länge (auch über Mitternacht). Ort, Beschreibung mit Stimmung/Kurve/Länge, verknüpftem Set + Flow-Score, Notizen, offenen Packlisten-Punkten. Zwei Erinnerungen: 1 Tag und 3 Stunden vorher.
+  - Inhalt der Datei auf Englisch, wenn die App auf Englisch läuft (`window.tr`).
+- **⌨️ Tastatur** (neue Datei `app/tasten.js`):
+  - Live-Assistent: `1`–`9` übernimmt Vorschlag 1–9 (Nummern-Badges an den Vorschlägen), `⌫` nimmt den letzten Track zurück (neuer Knopf „↶ Letzten zurücknehmen“), `/` springt in die Suche. Nicht aktiv beim Tippen, bei offenen Dialogen, im Booth-Modus oder mit Strg/⌘/Alt.
+  - Such-Listen im Live-Assistenten und Übergangs-Check: ↑/↓ wählt (mit Umbruch, `aria-activedescendant`), Enter übernimmt, Esc leert. Live-Suche jetzt mit `role=listbox/option` und Label.
+  - Tastatur-Hinweis und Badges auf Touch-Geräten ausgeblendet.
+- SW v14 (v13 ist in PR #10 – beim Mergen in sw.js/version.json die höhere Nummer behalten und `python3 tools/build-version.py` laufen lassen).
+- Getestet: Playwright DE + EN, Desktop + Handy; .ics mit Python-`icalendar` geparst (Mitternacht 23:00 + 2 h → 01:00, Komma/Semikolon/Zeilenumbruch, Emoji, lange Namen, 2 Alarme); Tastatur: `/`, Pfeiltasten + Enter, `3`, `⌫`, Ziffern im Eingabefeld ignoriert, Esc, Übergangs-Check mit Umbruch, Dialog blockiert; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
+### 2026-12-14 – Must-Plays & Tracks festpinnen (Branch `claude/2026-12-14-must-plays`)
+- Set-Builder, neuer Abschnitt **„⭐ Must-Plays“** über „Set bauen“: Track suchen (Titel/Artist, Pfeiltasten + Enter, Esc leert), als Chip anzeigen, ✕ entfernt. Gespeichert in `state.must` (localStorage, damit auch in Backup/Sync). Tracks ohne BPM werden abgelehnt.
+- `generate()` plant jetzt zuerst alle Kapitel (Länge + Energieziel), setzt feste Plätze und baut dann drumherum:
+  - Must-Plays kommen auf den Platz mit der kleinsten Abweichung Energie ↔ Kurve (+ Stimmung des Kapitels, nicht direkt neben anderen festen Tracks, ungern ganz am Anfang/Ende). Sie zählen auch, wenn sie nicht in der gewählten Quelle sind.
+  - `buildSeq()` kennt `fixed` (Platz → Track) und `reserved`; der Beam plant schon auf den nächsten festen Track hin (Lookahead), damit der Übergang *in* den Must-Play passt.
+  - Passen nicht alle ins Set → Hinweis „Set länger machen“.
+- **📌 Anpinnen** pro Track im Set: Pin wandert mit ↑/↓, „🎲 Neu würfeln“ lässt angepinnte Tracks an ihrem Platz und würfelt den Rest neu. Markierung ⭐/📌 in der Trackliste.
+- Set-Doktor (Pro) respektiert beides: angepinnte Tracks bleiben stehen, Must-Plays werden nie ersetzt.
+- Handy: Track-Zeilen im Set brechen jetzt um (6 Knöpfe passten nicht mehr).
+- Getestet: Playwright DE + EN, Desktop + Handy; Must-Plays landen energiegerecht (z. B. Energie 10 auf Ziel 9,8), Pins bleiben über 4× Neu würfeln + nach Verschieben, Kapitelmodus, zu kurzes Set (Warnung), Reload; Regression (Set, 4 Exporte, Live, Übergangs-Check, A11y) und Pro ohne Fehler.
 ### 2026-12-13 – Setwerk Pro (Branch `claude/2026-12-13-setwerk-pro`)
 - Neue Datei `app/pro.js`: Karte „✨ Setwerk Pro“ unter der Energiekurve im Set-Builder. Freigeschaltet, sobald man angemeldet ist (`loginGate()`); ohne Anmeldung zeigen die Knöpfe 🔒 und öffnen einen Hinweis mit „Kostenlos anmelden“. Ohne Supabase-Konfiguration ist Pro für alle offen.
 - **🩺 Set-Doktor**: Simulated Annealing über die Reihenfolge (nur innerhalb eines Kapitels, erster/letzter Track optional fest), danach Ersatz schwacher Übergänge (< 62) durch bessere Tracks aus der Quelle, ohne Doppelte. Zeigt Score vorher/nachher, umgestellte/ersetzte Tracks, Key-Clashes und Tempo-Sprünge; „Übernehmen“ mit Rückgängig. Test: zufällig gemischtes Demo-Set 67–83 → 93.
@@ -84,6 +189,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Bewusst **nicht** umgestellt: Auto-Update-Feed der Mac-/Windows-App (`defaultFeed`/`DefaultFeed`, bleibt `setwerk-app.github.io` – funktioniert über die Umleitung und auch dann noch, falls die Domain einmal ausläuft), Umzugs-Code (`umzug.js`, `sw.js`), GitHub-Repo-/API-Adressen, Ordnerbaum in der Anleitung.
 - Offen: `docs/Setwerk-Anleitung.pdf` ist noch Stand 1.4.1 mit alter Adresse – beim nächsten Anleitungs-Update neu erzeugen. Supabase: `https://setwerk-app.de/**` als Redirect-URL (Finn).
 
+### 2026-12-13 – Drei neue Reels (Branch `claude/2026-12-13-reels`)
+- `marketing/reels/`: 6 Energiekurve (Tipp: Warm-up → Peak → Cooldown, die 5 Kurven aus dem Set-Builder), 7 Tempo-Sprung (Tipp: 3 %/6 %-Faustregel, schrittweise, Echo-Out, Halftime; echter Mix-Tipp-Text aus `mixTip()`), 8 Live-Assistent (Feature: Suche, Richtung Halten → Peak, „Als Nächstes ✓“, „Als Set übernehmen“; Werte aus der Demo-Bibliothek).
+- Captions, Hashtags, englische Kurzfassung und Posting-Plan (Di/Do/Sa) in `marketing/TEXTE.md` unter „Reels Woche 2026-12-13“.
+
 ## Übergabe für die nächste Sitzung (Stand 2026-12-04)
 - **PR #3** (1.6.0: Auto-Update Mac/Windows, Mix-Vorschau, Update-Symbol, Build-Workflow) – alle Checks grün, wartet auf Finns Merge. Danach: Actions → „Mac & Windows bauen“ → Run workflow mit Haken „Release-Entwurf“ → Entwurf prüfen → Publish.
 - **PR „Daten sichern“** baut auf PR #3 auf → erst PR #3 mergen.
@@ -95,14 +204,13 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
-- **Set-Builder:** „Track festpinnen“ (Slot bleibt beim Neu-Würfeln), Pflicht-Tracks/„Must-Plays“ für Gigs.
-- **Live:** Tastaturkürzel für die Vorschläge (1–9), Pfeiltasten in den Such-Dropdowns (Live + Übergangs-Check).
-- **Übergangs-Check:** Brücke direkt als Set (A → Brücke → B) übernehmen; Verlauf der letzten Checks.
-- **Kapitelplanung:** Kapitel per Drag & Drop umsortieren, Uhrzeit-Anzeige ab Gig-Beginn.
-- **Library Health:** Tracks ohne BPM/Key auflisten und gezielt nachbearbeiten.
-- **Gigs:** .ics-Export für den Kalender (offline, kein Dienst nötig).
+- **Gigs:** Wunschliste – nicht gefundene Wünsche als Einkaufsliste exportieren; manuelle Zuordnung im Import („anderen Track wählen“).
+- **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
+- **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
+- **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).
+- **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
-- **Barrierefreiheit:** Tabs als echte `tablist` mit Pfeiltasten, Kontrast der `muted`-Farbe prüfen, Fokus nach Tabwechsel.
+- **Barrierefreiheit:** Modals mit Fokusfalle und Fokus-Rückgabe (Track-Editor, Set-Doktor, Hinweise).
 - **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).
 
 ## Offene Baustellen / Beobachtungen

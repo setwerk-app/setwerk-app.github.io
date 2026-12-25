@@ -201,8 +201,9 @@ function acctModal(){
 (()=>{
   const nav=$('header nav');
   if(!$('nav button[data-tab="files"]')){const b=document.createElement('button');b.dataset.tab='files';b.textContent='Dateien';$('nav button[data-tab="school"]').before(b);
-    b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-files'));renderFiles();scrollTo(0,0)}}
+  }
   if(!$('#tab-files')){const s=document.createElement('section');s.className='tab';s.id='tab-files';s.innerHTML='<div id="files"></div>';$('main').appendChild(s)}
+  if(typeof tabsInit==='function')tabsInit(); // Rollen/IDs auch für den neuen Tab (Klicks laufen über die Tableiste)
   loadMyFiles().then(()=>{renderAll();if(location.hash==='#files')$('nav button[data-tab="files"]').click()});
   sbInit();
 })();

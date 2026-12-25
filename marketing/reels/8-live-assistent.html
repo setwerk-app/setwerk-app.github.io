@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 8 – Live-Assistent: Was spiele ich als Nächstes?</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.cur{position:absolute;left:28px;right:28px;top:150px;padding:16px 20px;background:linear-gradient(135deg,#ff5c3922,#ffb23812);border:1.5px solid #ff5c39;border-radius:18px}
+.cur .lab{font-size:13px;letter-spacing:.12em;color:#9aa2b5;font-weight:800}
+.cur .ti{font-size:25px;font-weight:850;letter-spacing:-.02em;margin-top:4px}
+.cur .meta{display:flex;align-items:center;gap:10px;margin-top:8px;font-weight:800;font-size:18px}
+.search{position:absolute;left:28px;right:28px;top:150px;padding:16px 18px;font-size:22px;font-weight:700;color:#e8ebf2}
+.search .ph{color:#6b7385}.caret{display:inline-block;width:2px;height:24px;background:#ffb238;vertical-align:-4px;margin-left:2px}
+.dd{position:absolute;left:28px;right:28px;top:224px;padding:6px}
+.dd div{padding:12px 14px;border-radius:12px;font-size:18px}.dd div.on{background:#ff5c3922}
+.dirs{position:absolute;left:28px;right:28px;top:300px;display:flex;gap:6px;flex-wrap:nowrap}
+.dir{border:1.5px solid #2a3040;background:#151922;border-radius:999px;padding:8px 11px;font-weight:800;font-size:15.5px;white-space:nowrap;color:#d5dae5}
+.dir.on{border-color:#ff5c39;background:#ff5c3926;color:#ffb238}
+.list{position:absolute;left:28px;right:28px;top:368px}
+.sg{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:16px;border:1px solid #2a3040;background:#151922;position:absolute;left:0;right:0;height:96px}
+.sg .sc{flex:none;width:52px;height:52px;border-radius:12px;background:#3ddc97;color:#0b0d11;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.sg .ti{font-size:18px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg .ar{font-size:14px;color:#9aa2b5;margin-top:1px}
+.sg .ps{display:flex;gap:6px;margin-top:6px}
+.sg .ps span{border:1.5px solid #3ddc97;border-radius:999px;padding:2px 8px;font-size:13px;font-weight:800;white-space:nowrap}
+.sg .ps span.n{border-color:#2a3040}
+.sg .bt{flex:none;margin-left:auto;background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05;font-weight:850;border-radius:10px;padding:8px 10px;font-size:14px}
+.tap{position:absolute;width:46px;height:46px;border-radius:50%;background:#ffffff55;border:3px solid #fff;pointer-events:none;opacity:0}
+.hist{position:absolute;left:28px;right:28px;top:300px;padding:18px 20px}
+.hist .r{padding:9px 0;border-bottom:1px solid #2a3040;font-size:18px;font-weight:700}
+.hist .r span{color:#9aa2b5;font-weight:600}
+.btnx{display:inline-block;margin-top:16px;border:1.5px solid #ffb238;color:#ffb238;border-radius:12px;padding:10px 16px;font-weight:850;font-size:18px}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:54px" id="h1a">Mitten im Set.</h1>
+    <h1 style="font-size:54px;margin-top:6px" id="h1b"><span class="g">Was spielst du<br>als Nächstes?</span> 😰</h1>
+    <div class="sub" style="font-size:21px;margin-top:18px" id="h1c">Der Live-Assistent in Setwerk weiß es.</div>
+  </div>
+  <!-- 2 Suche + Vorschläge -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Live-Assistent</span></div>
+    <div class="card search" id="srch"><span id="q"></span><span class="caret" id="crt"></span></div>
+    <div class="card dd" id="dd"><div class="on"><b>Hollow Signal (Original Mix)</b> <span class="sub">· Orisa · 4A · 126</span></div><div><span class="sub">Hollow Voltage (Original Mix) · 6A · 126</span></div></div>
+    <div class="cur" id="cur"><div class="lab">LÄUFT GERADE</div><div class="ti" id="cti">Hollow Signal (Original Mix)</div><div class="sub" style="font-size:16px" id="car">Orisa · Tech House</div>
+      <div class="meta" id="cme">126 BPM <script>document.write(keyHtml('4A'))</script> <span class="sub" style="font-size:16px">Energie 5</span></div></div>
+    <div class="dirs" id="dirs"><span class="dir" id="d0">⬇ Runterfahren</span><span class="dir on" id="d1">➡ Halten</span><span class="dir" id="d2">⬆ Hochfahren</span><span class="dir" id="d3">⚡ Peak</span></div>
+    <div class="list" id="list"></div>
+    <div id="nt" style="position:absolute;left:28px;right:28px;top:700px;font-size:25px;font-weight:850;letter-spacing:-.02em;line-height:1.25"></div>
+    <div class="tap" id="tap"></div>
+  </div>
+  <!-- 3 Nach dem Gig -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:40px" id="h3">Nach dem Gig:<br><span class="g">gespielte Tracks als Set übernehmen.</span></h1>
+    </div>
+    <div class="card hist" id="hs">
+      <div style="font-size:14px;letter-spacing:.12em;color:#9aa2b5;font-weight:800">GESPIELT (3)</div>
+      <div class="r" id="h0">1. Orisa – Hollow Signal <span>· 4A · 126</span></div>
+      <div class="r" id="h1">2. Oriis – Lost Bloom <span>· 4A · 127</span></div>
+      <div class="r" id="h2">3. Irarin – Electric Signal <span>· 5A · 127</span></div>
+      <span class="btnx" id="hb">Als Set übernehmen</span>
+    </div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=19;
+// Werte aus der Demo-Bibliothek (Live-Assistent, „Läuft gerade“: Hollow Signal, 126 BPM, 4A, Energie 5)
+const S={
+  hold:[[97,'Liquid Fever (Extended Mix)','Neoara · Tech House','4A→4A Perfekt','BPM −0.8%','Energie +1'],
+        [91,'Lost Bloom (Dub)','Oriis · Progressive House','4A→4A Perfekt','BPM +0.8%','Energie +2'],
+        [90,'Electric Orbit (Vocal Mix)','Norrin · House','4A→3A Harmonisch','BPM −0.8%','Energie +1']],
+  peak:[[96,'Lost Bloom (Dub)','Oriis · Progressive House','4A→4A Perfekt','BPM +0.8%','Energie +2'],
+        [95,'Liquid Fever (Extended Mix)','Neoara · Tech House','4A→4A Perfekt','BPM −0.8%','Energie +1'],
+        [94,'Electric Signal (Extended Mix)','Irarin · Tech House','4A→5A Harmonisch','BPM +0.8%','Energie +2']],
+};
+const ALL=['Liquid Fever (Extended Mix)','Lost Bloom (Dub)','Electric Orbit (Vocal Mix)','Electric Signal (Extended Mix)'];
+const byTitle={};for(const k in S)for(const r of S[k])byTitle[r[1]]=byTitle[r[1]]||r;
+$('list').innerHTML=ALL.map((ti,i)=>{const r=byTitle[ti];return`<div class="sg" id="g${i}"><span class="sc" id="gs${i}">${r[0]}</span><div style="min-width:0;flex:1"><div class="ti">${r[1]}</div><div class="ar">${r[2]}</div><div class="ps"><span>${r[3]}</span><span class="n">${r[4]}</span><span class="n" id="ge${i}">${r[5]}</span></div></div><span class="bt">Als Nächstes ✓</span></div>`}).join('');
+const ROW=106;
+function placeList(mode,lt,t0){
+  const list=S[mode],e=inout((lt-t0)/.6);
+  ALL.forEach((ti,i)=>{
+    const el=$('g'+i),ih=S.hold.findIndex(r=>r[1]===ti),ip=S.peak.findIndex(r=>r[1]===ti);
+    const from=ih<0?3:ih,to=ip<0?3:ip,pos=mode==='hold'?from:from+(to-from)*e;
+    const vis=mode==='hold'?(ih<0?0:1):(ih<0?e:ip<0?1-e:1);
+    el.style.top=(pos*ROW)+'px';el.dataset.vis=vis;
+    const r=(mode==='peak'&&e>.5?S.peak:S.hold).find(r=>r[1]===ti);if(r)$('gs'+i).textContent=r[0];
+  });
+}
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,2.8,t);
+  if(lt>=0){appear('h1a',0,lt);appear('h1b',.4,lt);appear('h1c',1,lt)}
+  lt=scene('L2',2.8,13.6,t);
+  if(lt>=0){
+    // Tippen
+    const word='hollow',n=Math.min(word.length,Math.floor(Math.max(0,lt-.4)/.12));
+    $('q').innerHTML=n?word.slice(0,n):'<span class="ph">Track suchen: Titel, Artist, 8A, 126 …</span>';
+    $('crt').style.opacity=Math.floor(lt*3)%2?1:.2;
+    const typed=lt>=1.3,picked=lt>=2.4;
+    $('srch').style.opacity=picked?1-clamp((lt-2.4)/.25):appear('srch',0,lt);
+    $('dd').style.opacity=typed&&!picked?1:picked?1-clamp((lt-2.4)/.25):0;
+    const ce=picked?pop("cur",2.5,lt):($('cur').style.opacity=0,0);
+    // Richtung + Vorschläge
+    const de=appear("dirs",2.8,lt,16);
+    const peak=lt>=6.6;
+    $('d1').classList.toggle('on',!peak);$('d3').classList.toggle('on',peak);
+    // Tipp-Kreise: Peak (6.4), Als Nächstes (9.6)
+    const tap=$('tap');let to=0;
+    if(lt>6.1&&lt<6.9){to=1-Math.abs(lt-6.5)/.4;tap.style.left='433px';tap.style.top='295px'}
+    if(lt>9.3&&lt<10.1){to=1-Math.abs(lt-9.7)/.4;tap.style.left='410px';tap.style.top='393px'}
+    tap.style.opacity=to;tap.style.transform=`scale(${.7+.3*to})`;
+    placeList(peak?'peak':'hold',lt,6.6);
+    for(let i=0;i<4;i++){const el=$('g'+i),a=ease((lt-(3+i*.15))/.5);el.style.opacity=a*(+el.dataset.vis);el.style.transform=`translateX(${(1-a)*50}px)`}
+    const nt=$('nt');nt.innerHTML=lt<9.8?(peak?'⚡ Peak gewählt:<br><span class="g">mehr Energie rückt nach oben.</span>':'Die besten nächsten Tracks –<br><span class="sub" style="font-size:20px;font-weight:600">nach Tonart, Tempo und Energie.</span>'):'✓ Läuft jetzt.<br><span class="sub" style="font-size:20px;font-weight:600">Die nächsten Vorschläge kommen sofort.</span>';
+    nt.style.opacity=lt<3.4?0:clamp((lt-3.4)/.4)*(lt>6.4&&lt<6.8?.3:lt>9.6&&lt<10?.3:1);
+    // „Als Nächstes ✓“ auf Lost Bloom → wird „Läuft gerade“
+    if(lt>=9.8){$('cti').textContent='Lost Bloom (Dub)';$('car').textContent='Oriis · Progressive House';$('cme').innerHTML='127 BPM '+keyHtml('4A')+' <span class="sub" style="font-size:16px">Energie 7</span>';
+      const f=clamp((lt-9.8)/.3);$('list').style.opacity=1-f;$('cur').style.transform=`scale(${1+.04*Math.sin(f*Math.PI)})`}
+    else{$('cti').textContent='Hollow Signal (Original Mix)';$('car').textContent='Orisa · Tech House';$('cme').innerHTML='126 BPM '+keyHtml('4A')+' <span class="sub" style="font-size:16px">Energie 5</span>';$('list').style.opacity=1}
+  }
+  lt=scene('L3',13.6,16.4,t);
+  if(lt>=0){appear('h3',0,lt);appear('hs',.3,lt);for(let i=0;i<3;i++)slide('h'+i,.5+i*.15,lt,-30);pop('hb',1.1,lt)}
+  renderCta(t,16.4,TOTAL,'Live-Assistent: Sag, was läuft – Setwerk zeigt, was als Nächstes passt.');
+}
+</script></body></html>

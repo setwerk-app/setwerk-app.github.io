@@ -146,6 +146,54 @@ Fünf Reels im Format 9:16 (1080×1920, ohne Ton, je 16–18 s). **Ton:** beim P
 
 ---
 
+## 🎬 Reels Woche 2026-12-13 (`marketing/reels/6–8`)
+
+Drei neue Reels, 9:16, je 19 s, ohne Ton. **Sound beim Posten in Instagram/TikTok auswählen** (House-/Techno-Instrumental). Das erste Bild ist der Hook und taugt als Cover.
+
+**Reel 6 – Energiekurve** (`6-energiekurve.mp4`) · *Tipp-Video*
+> Um 1 Uhr ist die Tanzfläche leer? 😬 Dann stimmt deine Energiekurve nicht.
+> Wer in der ersten Stunde alle Banger spielt, hat nach 45 Minuten nichts mehr in der Hinterhand. Besser:
+> 1⃣ Warm-up mit Energie 3–5, Groove statt Drops
+> 2⃣ Pro Übergang höchstens ±2 Energie
+> 3⃣ Den Peak erst im letzten Drittel
+> 📌 Speichern fürs nächste Set! In Setwerk wählst du einfach die Kurve (Warm-up → Peak → Cooldown, Stetiger Aufbau, Peak Time, Wellen oder Sunset) und das Set wird danach gebaut.
+> 👉 Link in Bio
+>
+> #djtips #djset #warmupset #peaktime #djlernen #djanfänger #clubdj #djlife #housemusic #techno
+
+**Reel 7 – Tempo-Sprung** (`7-tempo-sprung.mp4`) · *Tipp-Video*
+> 124 → 136 BPM. Wie kommst du da sauber rüber? 🤔
+> Faustregel: Bis 3 % kannst du einfach pitchen. Zwischen 3 und 6 % geht es noch, aber man hört es. Alles darüber ist für einen einzigen Übergang zu viel.
+> Drei Wege für große Sprünge: Track A über ein paar Takte langsam hochziehen, per Echo-Out wechseln oder Halftime/Double-Time nutzen (70 ↔ 140).
+> 📌 Speichern! Setwerk rechnet dir bei jedem Übergang den Pitch in Prozent aus und warnt dich, wenn der Sprung zu groß ist.
+> 👉 Link in Bio
+>
+> #djtips #beatmatching #bpm #djtutorial #djanfänger #echoout #mixingtips #controllerdj #djlernen
+
+**Reel 8 – Live-Assistent** (`8-live-assistent.mp4`) · *Feature-Video*
+> Mitten im Set – und kein Plan, was als Nächstes kommt? 😰
+> Im Live-Assistenten von Setwerk suchst du den Track, der gerade läuft, und bekommst sofort die besten nächsten Tracks aus deiner Bibliothek, mit Score für Tonart, Tempo und Energie. Du sagst, wohin es gehen soll: runterfahren, halten, hochfahren oder Peak. Nach dem Gig übernimmst du alles, was du gespielt hast, als Set.
+> 👉 Link in Bio
+>
+> #djlife #djtools #djset #harmonicmixing #camelotwheel #serato #rekordbox #traktor #djtok
+
+**Posting-Plan diese Woche**
+
+| Tag | Reel | Uhrzeit |
+|---|---|---|
+| Di 15.12. | Reel 7 – Tempo-Sprung (Tipp) | 18–21 Uhr |
+| Do 17.12. | Reel 6 – Energiekurve (Tipp, passt vor dem Wochenende) | 18–21 Uhr |
+| Sa 19.12. | Reel 8 – Live-Assistent (Feature) | 18–21 Uhr |
+
+Bei TikTok und YouTube Shorts dieselben Videos am selben Tag hochladen.
+
+**Englische Kurzfassung (TikTok, optional)**
+- Reel 6: *Dancefloor empty at 1am? Fix your energy curve: warm-up at 3–5, max ±2 per transition, peak in the last third. Setwerk builds your set along the curve. Free 👉 link in bio* #djtips #djset #warmupset #peaktime #djlife
+- Reel 7: *124 → 136 BPM – how do you get there? Up to 3 % just pitch, 3–6 % works but you'll hear it, more than that: ride the tempo up, echo out or go halftime. Setwerk calculates the pitch for every transition. 👉 link in bio* #djtips #beatmatching #djtutorial #bpm #djtok
+- Reel 8: *Mid-set and no idea what's next? Setwerk's live assistant shows the best next tracks from your own library – key, tempo, energy. 👉 link in bio* #djtools #djlife #harmonicmixing #djtok #djset
+
+---
+
 ## 👥 Facebook-Gruppen & Foren
 
 > Hi zusammen! 👋 Ich habe ein kostenloses Tool gebaut, das aus der eigenen Serato-, Rekordbox- oder Traktor-Bibliothek DJ-Sets plant: harmonisch nach Camelot, mit passendem Tempo und Energiekurve. Für Anfänger gibt es zu jedem Übergang einen Mix-Tipp (Startpunkt, Pitch, Bass-Swap). Läuft auf Mac, Windows, im Browser und auf dem iPhone, den Set-Builder gibt es ohne Anmeldung, und die Bibliothek bleibt auf dem eigenen Rechner.
@@ -179,7 +227,7 @@ Fünf Reels im Format 9:16 (1080×1920, ohne Ton, je 16–18 s). **Ton:** beim P
 ## 🎬 Reels Woche 2026-12-20 (`marketing/reels/9–11`)
 
 Drei neue Reels, 9:16, je 19 s, ohne Ton. **Sound beim Posten in Instagram/TikTok auswählen** (House-/Techno-Instrumental). Das erste Bild ist der Hook und taugt als Cover. Neu rendern: `node marketing/reels/render.js 9-phrasing 10-gig-tasche 11-pro`.
-*(Die Reels 6–8 liegen im noch offenen PR „Reels Woche 2026-12-13“, deshalb geht es hier mit 9 weiter.)*
+*(Die Reels 6–8 stehen oben unter „Reels Woche 2026-12-13“.)*
 
 **Reel 9 – Phrasing / 32 Takte** (`9-phrasing.mp4`) · *Tipp-Video, gut zum Speichern*
 > Beat sitzt – und trotzdem klingt's falsch? 😬 Dann stimmt dein Phrasing nicht.

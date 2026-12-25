@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 6 – Energiekurve: Warm-up bis Peak</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.chartbox{position:absolute;left:28px;right:28px;top:200px;height:340px;padding:44px 16px 30px 44px}
+.chartbox svg{width:100%;height:100%;overflow:visible}
+.ylab{position:absolute;left:12px;font-size:13px;font-weight:800;color:#9aa2b5}
+.xlab{position:absolute;bottom:8px;font-size:13px;font-weight:800;color:#9aa2b5}
+.zone{position:absolute;top:14px;bottom:30px;border-left:1px dashed #ffffff22}
+.zone span{position:absolute;top:-2px;left:6px;font-size:13px;font-weight:850;letter-spacing:.06em;color:#9aa2b5;white-space:nowrap}
+.note{position:absolute;left:28px;right:28px;font-size:25px;font-weight:850;letter-spacing:-.02em;line-height:1.25}
+.rule{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;border:1px solid #2a3040;background:#151922;margin-bottom:10px;font-size:19px;font-weight:750}
+.rule .n{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05;display:flex;align-items:center;justify-content:center;font-weight:900}
+.cv{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;border:1px solid #2a3040;background:#151922;margin-bottom:10px}
+.cv svg{flex:none;width:70px;height:34px}.cv b{font-size:19px}.cv div div{font-size:14px;color:#9aa2b5;margin-top:2px}
+.cv.on{border-color:#ffb238;background:#231d15}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:58px" id="h1a">Um 1 Uhr ist<br>die Tanzfläche<br>leer? 😬</h1>
+    <h1 style="font-size:40px;margin-top:18px" id="h1b"><span class="g">Dann stimmt deine Energiekurve nicht.</span></h1>
+  </div>
+  <!-- 2 Falsch -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag" style="color:#ff5470;border-color:#ff547077;background:#ff547022">❌ So nicht</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:140px;font-size:28px;font-weight:850;letter-spacing:-.02em" id="t2">Alle Banger in der ersten Stunde</div>
+    <div class="card chartbox" id="c2">
+      <span class="ylab" style="top:36px">10</span><span class="ylab" style="top:168px">5</span><span class="ylab" style="bottom:26px">1</span>
+      <span class="xlab" style="left:44px">22 Uhr</span><span class="xlab" style="right:16px">2 Uhr</span>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="bad" fill="none" stroke="#ff5470" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points=""/></svg>
+    </div>
+    <div class="note" id="n2" style="top:560px">Energie 9 ab Minute 1 –<br><span class="bad">nach 45 Minuten ist die Luft raus.</span><br><span class="sub" style="font-size:20px;font-weight:600">Wo soll es danach noch hingehen?</span></div>
+  </div>
+  <!-- 3 Richtig -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag" style="color:#3ddc97;border-color:#3ddc9777;background:#3ddc9722">✅ So geht's</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:140px;font-size:28px;font-weight:850;letter-spacing:-.02em" id="t3">Warm-up → Peak → Cooldown</div>
+    <div class="card chartbox" id="c3">
+      <span class="ylab" style="top:36px">10</span><span class="ylab" style="top:168px">5</span><span class="ylab" style="bottom:26px">1</span>
+      <span class="xlab" style="left:44px">22 Uhr</span><span class="xlab" style="right:16px">2 Uhr</span>
+      <div class="zone" id="z0" style="left:44px"><span>WARM-UP</span></div>
+      <div class="zone" id="z1" style="left:calc(44px + (100% - 60px)*.3)"><span>AUFBAU</span></div>
+      <div class="zone" id="z2" style="left:calc(44px + (100% - 60px)*.55)"><span class="mid">PEAK</span></div>
+      <div class="zone" id="z3" style="left:calc(44px + (100% - 60px)*.74)"><span>COOLDOWN</span></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#4ea9ec"/><stop offset=".6" stop-color="#ffb238"/><stop offset="1" stop-color="#ff5c39"/></linearGradient></defs>
+        <polyline id="good" fill="none" stroke="url(#gg)" stroke-width="3.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" points=""/></svg>
+    </div>
+    <div style="position:absolute;left:28px;right:28px;top:556px">
+      <div class="rule" id="r0"><span class="n">1</span>Warm-up: Energie 3–5, Groove statt Drops</div>
+      <div class="rule" id="r1"><span class="n">2</span>Pro Übergang höchstens ±2 Energie</div>
+      <div class="rule" id="r2"><span class="n">3</span>Peak erst im letzten Drittel</div>
+    </div>
+  </div>
+  <!-- 4 Setwerk -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:38px" id="h4"><span class="g">Setwerk baut dein Set<br>entlang der Kurve.</span></h1>
+      <div class="sub" style="font-size:18px;margin-top:10px" id="s4">Kurve wählen → „Set bauen“ → fertig.</div>
+    </div>
+    <div style="position:absolute;left:28px;right:28px;top:280px" id="cvs"></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=19;
+// Energie-Kurven wie im Set-Builder (CURVES in app/index.html)
+const CURVES=[
+  ['Warm-up → Peak → Cooldown','Der klassische Club-Bogen',t=>t<.7?.12+.88*Math.pow(t/.7,1.25):1-.6*((t-.7)/.3)],
+  ['Stetiger Aufbau','Opener / Warm-up-Slot',t=>.08+.92*t],
+  ['Peak Time','Hoch einsteigen, oben bleiben',t=>.72+.28*Math.sin(Math.min(1,t*1.5)*Math.PI/2)-(t>.85?(t-.85)*1.2:0)],
+  ['Wellen','Spannung, Breaks, neue Peaks',t=>.55+.36*Math.sin(t*Math.PI*3.5-Math.PI/2)*(.55+.45*t)],
+  ['Sunset / Cooldown','Closing & Afterhour',t=>.95-.87*t],
+];
+const pts=(f,n,upto)=>{const o=[];for(let i=0;i<=n*upto;i++){const x=i/n;o.push(`${(x*100).toFixed(2)},${(100-clamp(f(x))*100).toFixed(2)}`)}return o.join(' ')};
+// „Falsch“: sofort auf 9, dann sackt es ab
+const badF=t=>t<.06?.45+.45*(t/.06):t<.3?.9+.02*Math.sin(t*40):t<.55?.9-.5*((t-.3)/.25):.4-.12*((t-.55)/.45)+.03*Math.sin(t*30);
+const goodF=CURVES[0][2];
+$('cvs').innerHTML=CURVES.map((c,i)=>`<div class="cv" id="cv${i}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#ffb238" stroke-width="3" vector-effect="non-scaling-stroke" points="${pts(c[2],40,1)}"/></svg><div><b>${c[0]}</b><div>${c[1]}</div></div></div>`).join('');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){appear('h1a',0,lt);appear('h1b',.7,lt)}
+  lt=scene('L2',3,7.6,t);
+  if(lt>=0){
+    appear('t2',0,lt);appear('c2',.2,lt);
+    $('bad').setAttribute('points',pts(badF,80,clamp((lt-.5)/2.2)));
+    appear('n2',2.4,lt);
+  }
+  lt=scene('L3',7.6,13.6,t);
+  if(lt>=0){
+    appear('t3',0,lt);appear('c3',.2,lt);
+    $('good').setAttribute('points',pts(goodF,80,clamp((lt-.5)/2)));
+    for(let i=0;i<4;i++)appear('z'+i,.6+i*.5,lt,8);
+    for(let i=0;i<3;i++)slide('r'+i,2.6+i*.6,lt,-40);
+  }
+  lt=scene('L4',13.6,16.4,t);
+  if(lt>=0){
+    appear('h4',0,lt);appear('s4',.3,lt);
+    for(let i=0;i<5;i++){slide('cv'+i,.4+i*.12,lt,50)}
+    const on=Math.min(4,Math.floor(Math.max(0,lt-1.2)/.3));
+    for(let i=0;i<5;i++)$('cv'+i).classList.toggle('on',lt>1.2&&i===on);
+  }
+  renderCta(t,16.4,TOTAL,'Fünf Energiekurven, harmonisch nach Camelot, mit Mix-Tipp für jeden Übergang.');
+}
+</script></body></html>

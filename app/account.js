@@ -8,8 +8,8 @@ function lockHtml(kind){
   const t=kind==='school'?{ic:'🎓',h:'Melde dich an, um die DJ-Schule zu nutzen',p:'Lektionen, Camelot-Rad, Werkzeuge und dein Lernfortschritt – auf all deinen Geräten.'}
     :{ic:'📁',h:'Melde dich an, um „Meine Dateien“ zu nutzen',p:'Lege Musik, PDFs, Rider und Notizen ab. Die Dateien selbst bleiben trotzdem nur auf diesem Gerät.'};
   return`<div class="card" style="max-width:640px;margin:40px auto;text-align:center;padding:40px 28px"><div style="font-size:54px">${t.ic}</div><h2 style="font-size:26px;margin:12px 0 8px">${t.h}</h2><p class="sub" style="font-size:16px">${t.p}</p>
-    <ul style="list-style:none;padding:0;margin:18px auto 24px;display:inline-grid;gap:8px;text-align:left;color:var(--muted)"><li>✓ Kostenlos</li><li>✓ Kein Passwort – Anmeldung per Code aus der E-Mail</li><li>✓ Set-Builder, Bibliothek & Live bleiben ohne Konto nutzbar</li></ul>
-    <div><button class="btn pri big" style="max-width:320px" data-login="1">👤 Mit E-Mail anmelden</button></div></div>`;
+    <ul style="list-style:none;padding:0;margin:18px auto 24px;display:inline-grid;gap:8px;text-align:left;color:var(--muted)"><li>✓ Kostenlos</li><li>✓ Registrieren in einer Minute – mit E-Mail und Passwort</li><li>✓ Set-Builder, Bibliothek & Live bleiben ohne Konto nutzbar</li></ul>
+    <div><button class="btn pri big" style="max-width:320px" data-login="1">👤 Anmelden oder registrieren</button></div></div>`;
 }
 function loadingHtml(){return'<div class="empty"><div class="big">⏳</div>Anmeldung wird geprüft …</div>'}
 document.addEventListener('click',e=>{if(e.target.closest('[data-login]'))acctModal()});
@@ -163,38 +163,70 @@ function acctModal(){
     document.body.appendChild(m);m.querySelector('button').onclick=()=>m.remove();return}
   const m=document.createElement('div');m.className='modal';document.body.appendChild(m);
   const close=()=>m.remove();m.onclick=e=>{if(e.target===m)close()};
+  let otpType='email';
+  const pwRow=(id,ph,ac)=>`<div style="position:relative;margin-top:8px"><input type="password" id="${id}" placeholder="${ph}" autocomplete="${ac}" style="width:100%;padding-right:44px"><button type="button" class="btn sm" data-pweye="${id}" aria-label="Passwort anzeigen" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:0;padding:4px 8px">👁</button></div>`;
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-pweye]');if(!b)return;const i=m.querySelector('#'+b.dataset.pweye);i.type=i.type==='password'?'text':'password'});
+  const legal=()=>`<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="aOk" style="margin-top:2px;width:auto"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="${SITE_URL}nutzungsbedingungen/" target="_blank" style="color:var(--accent2)">Nutzungsbedingungen</a>. Die <a href="${SITE_URL}datenschutz/" target="_blank" style="color:var(--accent2)">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.</span></label>`;
+  const redirect=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE_URL+'app/';
+  const errBox=msg=>msg?`<div class="small" role="alert" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:'';
+  const authTabs=on=>`<div class="seg" role="tablist" style="display:flex;gap:6px;margin:4px 0 14px"><button class="btn${on==='login'?' pri':''}" style="flex:1" data-amode="login" role="tab" aria-selected="${on==='login'}">Einloggen</button><button class="btn${on==='register'?' pri':''}" style="flex:1" data-amode="register" role="tab" aria-selected="${on==='register'}">Registrieren</button></div>`;
   const draw=(step,email,msg)=>{
     if(acct.user){m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Dein Konto</h2><p class="sub">${esc(acct.user.email)}</p>
       <div class="small muted" style="margin-bottom:14px">Abgeglichen werden DJ-Schule-Fortschritt, Sets, Gigs, Smart Crates und Branding. Deine Bibliothek und deine Dateien bleiben nur auf diesem Gerät.${acct.lastSync?`<br>Zuletzt abgeglichen: ${new Date(acct.lastSync).toLocaleTimeString('de-DE')}`:''}</div>
+      <details style="margin-bottom:14px"><summary class="small" style="cursor:pointer">🔑 Passwort festlegen oder ändern</summary>${pwRow('aPw1','Neues Passwort (mind. 8 Zeichen)','new-password')}${pwRow('aPw2','Passwort wiederholen','new-password')}<div id="aPwMsg"></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" id="aPwSave">Passwort speichern</button></div></details>
       <div class="row" style="justify-content:space-between"><div class="row" style="gap:6px"><button class="btn" id="aOut">Abmelden</button><button class="btn" id="aDel" style="color:var(--bad)">Konto löschen</button></div><div class="row" style="gap:6px"><button class="btn" id="aSync">☁️ Jetzt abgleichen</button><button class="btn pri" id="aClose">Fertig</button></div></div></div>`;
       m.querySelector('#aOut').onclick=async()=>{await acct.sb.auth.signOut();close();toast('Abgemeldet – deine Dateien bleiben auf diesem Gerät gespeichert')};
       m.querySelector('#aDel').onclick=async(ev)=>{const b=ev.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich löschen? Nochmal klicken';return}
         b.disabled=true;b.textContent='Wird gelöscht …';const{error}=await acct.sb.rpc('delete_my_account');
         if(error){b.disabled=false;b.textContent='Konto löschen';toast('Löschen fehlgeschlagen – schreib mir: finnkuehn09@icloud.com');return}
         try{await acct.sb.auth.signOut({scope:'local'})}catch(_){};acct.user=null;close();refreshGated();toast('🗑️ Konto und Online-Daten gelöscht – lokale Daten bleiben auf diesem Gerät')};
+      m.querySelector('#aPwSave').onclick=async()=>{const a=$('#aPw1').value,b=$('#aPw2').value,box=$('#aPwMsg');if(a.length<8){box.innerHTML=errBox('Das Passwort braucht mindestens 8 Zeichen.');return}if(a!==b){box.innerHTML=errBox('Die Passwörter stimmen nicht überein.');return}
+        const{error}=await acct.sb.auth.updateUser({password:a});if(error){box.innerHTML=errBox('Speichern fehlgeschlagen: '+error.message);return}close();toast('🔑 Passwort gespeichert – ab jetzt kannst du dich damit anmelden')};
       m.querySelector('#aSync').onclick=async()=>{await pushSync();toast('☁️ Abgeglichen');close()};m.querySelector('#aClose').onclick=close;return}
-    if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Code eingeben</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${SB().codeInEmail?'Gib den Code aus der Mail ein – oder klick einfach auf „Jetzt anmelden“. Keine Mail? Schau im Spam-/Werbung-Ordner nach.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
+    if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 ${otpType==='signup'?'E-Mail bestätigen':'Code eingeben'}</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${otpType==='signup'?'Bestätige damit dein neues Konto – ':''}${SB().codeInEmail?'Gib den Code aus der Mail ein – oder klick einfach auf „Jetzt anmelden“. Keine Mail? Schau im Spam-/Werbung-Ordner nach.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
       <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
       ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
-      <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aBack">← Andere E-Mail</button><button class="btn pri" id="aVerify">Anmelden</button></div></div>`;
-      $('#aCode').focus();m.querySelector('#aBack').onclick=()=>draw('email',email);
-      m.querySelector('#aVerify').onclick=async()=>{const token=$('#aCode').value.replace(/\s/g,'');const{error}=await acct.sb.auth.verifyOtp({email,token,type:'email'});if(error)return draw('code',email,'Code ungültig oder abgelaufen.');close();toast('👋 Angemeldet als '+email)};return}
-    m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Mit E-Mail anmelden</h2><p class="sub">Mit deinem Konto nutzt du die DJ-Schule und „Meine Dateien“ – und dein Fortschritt, deine Sets und Gigs sind auf allen Geräten gleich. Kein Passwort: du bekommst einen Code per E-Mail.</p>
+      <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aBack">← Zurück</button><button class="btn pri" id="aVerify">Anmelden</button></div></div>`;
+      $('#aCode').focus();m.querySelector('#aBack').onclick=()=>draw(otpType==='signup'?'register':'login',email);
+      m.querySelector('#aVerify').onclick=async()=>{const token=$('#aCode').value.replace(/\s/g,'');const{error}=await acct.sb.auth.verifyOtp({email,token,type:otpType});if(error)return draw('code',email,'Code ungültig oder abgelaufen.');close();toast('👋 Angemeldet als '+email)};return}
+    if(step==='login'||step==='register'){const reg=step==='register';
+      m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 ${reg?'Konto erstellen':'Einloggen'}</h2>${authTabs(step)}
+      <p class="sub" style="margin-top:0">${reg?'Kostenlos: DJ-Schule, „Meine Dateien“, Setwerk Pro und die Live-Kiste – und deine Sets und Gigs sind auf allen Geräten gleich.':'Willkommen zurück! Melde dich mit E-Mail und Passwort an.'}</p>
+      <form id="aForm" novalidate><input type="email" id="aEmail" placeholder="deine@email.de" autocomplete="${reg?'email':'username'}" value="${esc(email||'')}" style="width:100%">
+      ${pwRow('aPw',reg?'Passwort (mind. 8 Zeichen)':'Passwort',reg?'new-password':'current-password')}${reg?pwRow('aPw2','Passwort wiederholen','new-password'):''}
+      ${errBox(msg)}${reg?legal():''}
+      ${reg?'<div class="small muted" style="margin-top:8px">Deine Musik und Dateien werden nie hochgeladen. Du kannst dein Konto jederzeit selbst löschen.</div>':`<div class="small" style="margin-top:10px"><a href="#" id="aCodeLink" style="color:var(--accent2)">Passwort vergessen? Mit Code per E-Mail anmelden</a></div>`}
+      <div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="aCancel">Abbrechen</button><button type="submit" class="btn pri" id="aGo">${reg?'Registrieren':'Einloggen'}</button></div></form></div>`;
+      m.querySelectorAll('[data-amode]').forEach(x=>x.onclick=()=>draw(x.dataset.amode,$('#aEmail').value.trim()));
+      (email?$('#aPw'):$('#aEmail')).focus();m.querySelector('#aCancel').onclick=close;
+      if(!reg)m.querySelector('#aCodeLink').onclick=e=>{e.preventDefault();draw('email',$('#aEmail').value.trim())};
+      m.querySelector('#aForm').onsubmit=async ev=>{ev.preventDefault();const btn=$('#aGo');if(btn.disabled)return;const em=$('#aEmail').value.trim(),pw=$('#aPw').value;
+        if(!/^\S+@\S+\.\S+$/.test(em))return draw(step,em,'Bitte eine gültige E-Mail-Adresse eingeben.');
+        if(reg){if(pw.length<8)return draw(step,em,'Das Passwort braucht mindestens 8 Zeichen.');if(pw!==$('#aPw2').value)return draw(step,em,'Die Passwörter stimmen nicht überein.');if(!$('#aOk').checked)return draw(step,em,'Bitte bestätige Alter und Nutzungsbedingungen.')}
+        else if(!pw)return draw(step,em,'Bitte dein Passwort eingeben.');
+        btn.disabled=true;btn.textContent=reg?'Wird erstellt …':'Anmelden …';
+        if(reg){const{data,error}=await acct.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:redirect()}});
+          if(error){if(/already|registered|exists/i.test(error.message))return draw('login',em,'Diese E-Mail ist schon registriert – melde dich an.');if(error.status===429||/rate|security purposes/i.test(error.message))return draw(step,em,'Zu viele Versuche – bitte kurz warten.');return draw(step,em,'Registrieren fehlgeschlagen: '+error.message)}
+          if(data&&data.session){close();toast('🎉 Willkommen bei Setwerk, '+em.split('@')[0]+'!');return}
+          if(data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return draw('login',em,'Diese E-Mail ist schon registriert – melde dich an.');
+          otpType='signup';return draw('code',em,'',true)}
+        const{error}=await acct.sb.auth.signInWithPassword({email:em,password:pw});
+        if(error){if(/confirm/i.test(error.message))return draw('login',em,'Bitte bestätige zuerst deine E-Mail-Adresse (Link oder Code in der Mail).');if(error.status===429)return draw(step,em,'Zu viele Versuche – bitte kurz warten.');return draw(step,em,'E-Mail oder Passwort falsch. Noch kein Passwort? Nutze „Passwort vergessen“.')}
+        close();toast('👋 Angemeldet als '+em)};
+      return}
+    m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Mit Code anmelden</h2><p class="sub">Passwort vergessen oder noch keins? Du bekommst einen Anmelde-Code per E-Mail. Danach kannst du unter „Dein Konto“ ein neues Passwort festlegen.</p>
       <input type="email" id="aEmail" placeholder="deine@email.de" value="${esc(email||'')}" style="width:100%">
-      ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
-      <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="aOk" style="margin-top:2px;width:auto"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="${SITE_URL}nutzungsbedingungen/" target="_blank" style="color:var(--accent2)">Nutzungsbedingungen</a>. Die <a href="${SITE_URL}datenschutz/" target="_blank" style="color:var(--accent2)">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.</span></label>
-      <div class="small muted" style="margin-top:8px">Deine Musik und Dateien werden nie hochgeladen. Du kannst dein Konto jederzeit selbst löschen.</div>
-      <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="aCancel">Abbrechen</button><button class="btn pri" id="aSend">Code senden</button></div></div>`;
-    $('#aEmail').focus();m.querySelector('#aCancel').onclick=close;
+      ${errBox(msg)}${legal()}
+      <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aCancel">← Zurück</button><button class="btn pri" id="aSend">Code senden</button></div></div>`;
+    $('#aEmail').focus();m.querySelector('#aCancel').onclick=()=>draw('login',$('#aEmail').value.trim());
     m.querySelector('#aSend').onclick=async(ev)=>{const btn=ev.currentTarget;if(btn.disabled)return;const em=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return draw('email',em,'Bitte eine gültige E-Mail-Adresse eingeben.');
       if(!$('#aOk').checked)return draw('email',em,'Bitte bestätige Alter und Nutzungsbedingungen.');
-      const redirect=/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE_URL+'app/';
-      btn.disabled=true;btn.textContent='Wird gesendet …';
-      const{error}=await acct.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect}});
+      btn.disabled=true;btn.textContent='Wird gesendet …';otpType='email';
+      const{error}=await acct.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect()}});
       if(error){if(error.status===429||/rate|security purposes/i.test(error.message))return draw('code',em,'Eine Mail wurde gerade schon verschickt – bitte kurz warten und im Spam-Ordner nachsehen.');return draw('email',em,'Senden fehlgeschlagen: '+error.message)}
       draw('code',em)};
   };
-  draw('email');
+  draw('login');
 }
 
 /* ================= Einbindung ================= */

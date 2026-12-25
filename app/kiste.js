@@ -9,7 +9,7 @@
   function renderKiste(){
     const box=$('#kiste'),g=loginGate();
     if(g==='loading'){box.innerHTML=loadingHtml();return}
-    const btn=g?'<button class="btn pri big" style="max-width:320px" data-login="1">👤 Mit E-Mail anmelden</button>'
+    const btn=g?'<button class="btn pri big" style="max-width:320px" data-login="1">👤 Anmelden oder registrieren</button>'
       :HERE?'<button class="btn pri big" style="max-width:320px" id="kOpen">Live-Kiste öffnen</button>'
       :`<a class="btn pri big" style="max-width:320px;display:inline-block;text-decoration:none" href="${SITE_URL}live-kiste/" target="_blank">Live-Kiste im Browser öffnen</a>`;
     box.innerHTML=`<div class="card" style="max-width:680px;margin:32px auto;text-align:center;padding:36px 26px">${art}<h2 style="font-size:26px;margin:0 0 8px">${g?'Melde dich an, um die Live-Kiste zu nutzen':'Live-Kiste'}</h2>

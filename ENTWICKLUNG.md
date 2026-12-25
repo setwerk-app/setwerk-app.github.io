@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v26`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v27`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,12 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-25 – Anmelden mit Passwort & Registrieren
+- Konto-Fenster mit zwei Reitern **Einloggen / Registrieren** (E-Mail + Passwort, Auge zum Anzeigen, Wiederholung, Alter/AGB-Haken beim Registrieren).
+- Registrieren über `signUp`; ist in Supabase „Confirm email“ an, folgt der Schritt „E-Mail bestätigen“ (Code `type:'signup'` oder Link).
+- „Passwort vergessen? Mit Code per E-Mail anmelden“ = bisheriger Code-Login als Rückfall. Bestehende Konten melden sich so an und legen unter „Dein Konto → 🔑 Passwort festlegen“ ein Passwort fest (`updateUser`).
+- Offen (nur Finn, Supabase-Dashboard): Authentication → Providers → Email: „Confirm email“ an lassen; Vorlage „Confirm signup“ um `{{ .Token }}` ergänzen. Datenschutzerklärung erwähnt evtl. nur den Code-Login → auf Wunsch anpassen.
+
 ### 2026-12-25 – Live-Kiste in Setwerk (auf Finns Wunsch)
 - Neuer Ordner `live-kiste/`: eigenständige Groovebox (eigener Service Worker, eigenes Manifest). Wird außerhalb dieses Repos gebaut, hier nicht von Hand ändern.
 - Zugang nur mit Setwerk-Konto (`live-kiste/gate.js`, gleiche Supabase-Sitzung) oder über Finns persönlichen Link. Im Code steht davon nur die SHA-256-Prüfsumme.

@@ -525,10 +525,11 @@ $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[da
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.7.0';
 const SITE_URL='https://setwerk-app.de/';
 const RELEASES_API='https://api.github.com/repos/setwerk-app/setwerk-app.github.io/releases/latest';
 const CHANGELOG={
+  '1.7.0':['✨ Setwerk Pro – kostenlos mit Konto: Set-Doktor, Booth-Modus fürs DJ-Pult und Set-Story zum Teilen','⭐ Must-Plays, 📌 festgepinnte Tracks und 🚫 „Nicht spielen“-Liste im Set-Builder','🎉 Wünsche & No-Gos pro Gig – und 📨 Wunschliste vom Gastgeber als Formular zum Verschicken','🕙 Set mit echten Uhrzeiten und ⏱ Set-Länge anpassen (−15 / +15 / +30 min, „Ende um …“)','✏️ BPM, Tonart und Genre selbst bearbeiten – mit 🥁 Tap-Tempo','🎧 Live-Assistent: „Fremder Track“ für den DJ vor dir, Tastaturkürzel 1–9','🌉 Brücken-Tracks direkt im Set einfügen, 📆 Gigs in den Kalender','♿ Bessere Bedienung mit Tastatur und Screenreader, besserer Kontrast'],
   '1.6.0':['🔀 Übergangs-Check im Live-Tab: zwei beliebige Tracks prüfen – mit Bewertung, Mix-Tipp und Hörprobe','🌉 Brücken-Tracks: Setwerk findet Tracks, die zwischen zwei schwer mixbaren Tracks vermitteln','🎧 Als Mix anhören: das ganze Set am Stück – mit Übergängen und Bass-Swap wie im Mix-Coach','🔄 Mac & Windows aktualisieren sich jetzt automatisch, sobald du online bist','💾 Daten sichern & wiederherstellen: Bibliothek, Sets und Gigs als Datei (Bibliothek → Daten sichern)','♿ Bessere Bedienung mit Tastatur und Screenreader'],
   '1.5.0':['🕘 Gespielt-Verlauf: Serato- und Traktor-Verlauf importieren, meistgespielte Tracks und vergessene Favoriten','🔁 Set-Builder kann zuletzt gespielte Tracks meiden','🇬🇧 Setwerk gibt es jetzt auch auf Englisch'],
   '1.4.1':['🗑️ Konto jederzeit selbst löschen (unter „Konto“)','🔒 Mehr Datenschutz: alle Bibliotheken kommen jetzt direkt von Setwerk statt von fremden Servern','📄 Neue Nutzungsbedingungen und überarbeitete Datenschutzerklärung'],

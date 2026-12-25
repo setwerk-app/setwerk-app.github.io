@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v23`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v24`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,21 +12,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
-- 📨 Wunschliste vom Gastgeber: Formular-Datei (offline) verschicken, Antwort importieren, Songs werden der Bibliothek zugeordnet – Zeile für den CHANGELOG.
-- ♿ Tabs per Tastatur (Pfeiltasten, Pos1/Ende), besserer Kontrast – ggf. Zeile für den CHANGELOG.
-- 🎧 Live-Assistent: „Fremder Track“ – Anschluss-Tracks für Musik, die nicht in der eigenen Bibliothek ist (DJ vor dir, B2B) – Zeile für den CHANGELOG.
-- ✏️ Tracks bearbeiten (BPM, Tonart, Genre) mit 🥁 Tap-Tempo in der Bibliothek – Zeile für den CHANGELOG.
-- ⏱ Set-Länge anpassen: −15 / +15 / +30 min und „Ende um …“ – Zeile für den CHANGELOG.
-- 🎉 Wünsche & No-Gos pro Gig (Hochzeiten, Firmenfeiern) – Zeile für den CHANGELOG.
-- 🕙 Set-Uhrzeiten ab Beginn (Trackliste, PDF, Gig-Uhrzeit) + Zeitplan im Booth-Modus – Zeile für den CHANGELOG.
-- 🚫 „Nicht spielen“-Liste (auch über ⇄ → „Nie wieder“) – Zeile für den CHANGELOG.
-- ⭐ Must-Plays & 📌 Tracks festpinnen im Set-Builder – Zeile für den CHANGELOG.
-- 📆 Gigs in den Kalender (.ics) & ⌨️ Tastatur im Live-Assistenten (1–9, ⌫, /, Pfeiltasten) – Zeile für den CHANGELOG.
-- 🌉 Brücke suchen direkt im Set + mit einem Klick einfügen, 🕘 Verlauf im Übergangs-Check – Zeile für den CHANGELOG.
-- ✨ Setwerk Pro (kostenlos mit Konto): Set-Doktor, Booth-Modus, Set-Story – Zeile für den CHANGELOG / „Neu in Setwerk“.
-- 🏠 Umzug auf setwerk-app.de: Daten mitnehmen per Klick (`app/umzug.js`) – ggf. als Zeile in den CHANGELOG.
+- (noch nichts)
 
 ## Releases
+- **1.7.0** (2026-12-25, auf Finns Wunsch: „merge das, release das“): alle PRs #8–#21 gemergt. Setwerk Pro, Must-Plays/Pins/Nicht-spielen, Wünsche & No-Gos pro Gig + Wunschliste vom Gastgeber, Set-Uhrzeiten + Set-Länge, Track-Editor mit Tap-Tempo, Live: Fremder Track + Tastatur, Brücken im Set, Kalender-Export, barrierefreie Tabs. `APP_VERSION` 1.7.0, „Neu in Setwerk“-Text (DE/EN), Versionsangaben auf der Website. Der nie veröffentlichte 1.6.0-Entwurf ist darin aufgegangen.
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt

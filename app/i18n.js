@@ -41,6 +41,16 @@ const D=new Map(Object.entries({
 'Fremder Track':'Unknown track','LÄUFT GERADE · 🎧 NICHT IN DEINER BIBLIOTHEK':'NOW PLAYING · 🎧 NOT IN YOUR LIBRARY','✏️ Ändern':'✏️ Change',
 'BPM bitte zwischen {n} und {n} – oder im Takt tippen':'BPM must be between {n} and {n} – or tap along',
 '🎧 Fremder Track gesetzt – hier sind deine Anschluss-Tracks':'🎧 Unknown track set – here are your follow-up tracks',
+'📨 Wunschliste vom Gastgeber':'📨 Request list from the host','📨 Formular herunterladen':'📨 Download form','📥 Antwort importieren':'📥 Import reply',
+'Formular herunterladen und dem Brautpaar/Gastgeber schicken (läuft ohne Internet). Die Antwort-Datei hier importieren – Setwerk findet die Songs in deiner Bibliothek.':'Download the form and send it to the couple/host (works offline). Import the reply file here – Setwerk finds the songs in your library.',
+'Wunschliste':'Request-list','📨 Formular gespeichert – jetzt dem Gastgeber schicken (z. B. per WhatsApp oder E-Mail)':'📨 Form saved – now send it to the host (e.g. via WhatsApp or email)',
+'📥 Wunschliste importieren':'📥 Import request list','📂 Datei wählen':'📂 Choose file','…oder Text hier einfügen':'…or paste the text here','Antwort als Text einfügen':'Paste reply as text',
+'nicht in deiner Bibliothek':'not in your library','⭐ Wünsche':'⭐ Requests','🚫 No-Gos':'🚫 No-gos','💬 Momente':'💬 Moments','Momente':'Moments',
+'Nicht gefundene Songs und Momente kommen in die Notizen des Gigs – so hast du sie beim Vorbereiten im Blick.':'Songs not found and moments go into the gig notes – so you have them in view while preparing.',
+'✓ In den Gig übernehmen':'✓ Add to gig','Wünsche, nicht in der Bibliothek':'Requests not in library','No-Gos, nicht in der Bibliothek':'No-gos not in library',
+'Keine Setwerk-Wunschliste erkannt':'No Setwerk request list found','Datei zu groß':'File too large',
+'📨 {n} Wünsche und {n} No-Gos übernommen':'📨 {n} requests and {n} no-gos added','📨 {n} Wünsche und {n} No-Gos übernommen · {n} nicht in der Bibliothek (siehe Notizen)':'📨 {n} requests and {n} no-gos added · {n} not in library (see notes)',
+'⭐ {n}/{n} Wünsche gefunden · 🚫 {n}/{n} No-Gos gefunden':'⭐ {n}/{n} requests found · 🚫 {n}/{n} no-gos found',
 '⏱ Länge':'⏱ Length','−{n} min':'−{n} min','+{n} min':'+{n} min','Ende um':'End at','Set-Länge anpassen':'Adjust set length',
 'Set um ca. {n} Minuten kürzen – die schwächsten Übergänge fliegen raus':'Shorten the set by about {n} minutes – the weakest transitions go first',
 'Set um ca. {n} Minuten verlängern – passende Tracks werden eingefügt':'Extend the set by about {n} minutes – matching tracks are added',
@@ -399,6 +409,10 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^Für „(.+)“: Antwort-Datei des Gastgebers wählen – oder den kopierten Text einfügen\.$/,m=>`For “${m[1]}”: choose the host’s reply file – or paste the copied text.`],
+ [/^⚠️ Die Datei gehört zum Gig „(.+)“ – sie wird trotzdem hier übernommen\.$/,m=>`⚠️ The file belongs to the gig “${m[1]}” – it will be added here anyway.`],
+ [/^Von (.+?) · (⭐ .+)$/,m=>`From ${m[1]} · ${T(m[2])}`],
+ [/^📨 Wunschliste vom Gastgeber · (.+)$/,m=>`📨 Request list from the host · ${m[1]}`],
  [/^⭐ „(.+)“ steht auf der Wunschliste$/,m=>`⭐ “${m[1]}” is on the wish list`],
  [/^🚫 „(.+)“ ist ein No-Go für diesen Gig$/,m=>`🚫 “${m[1]}” is a no-go for this gig`],
  [/^Wunsch (.+) entfernen$/,m=>`Remove wish ${m[1]}`],[/^No-Go (.+) entfernen$/,m=>`Remove no-go ${m[1]}`],

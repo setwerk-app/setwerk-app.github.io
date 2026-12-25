@@ -145,13 +145,22 @@ function openBooth(){
   document.body.appendChild(BO.el);document.body.style.overflow='hidden';
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{if(BO)BO.wake=w;else w.release()}).catch(()=>{})}catch(_){}
-  BO.timer=setInterval(()=>{const c=BO&&BO.el.querySelector('#bClock');if(c)c.textContent=clockTxt()},1000);
+  BO.timer=setInterval(()=>{const c=BO&&BO.el.querySelector('#bClock');if(c)c.textContent=clockTxt();const pl=BO&&BO.el.querySelector('.bplan');if(pl){const h=planHtml(BO.i);if(pl.outerHTML!==h)pl.outerHTML=h}},1000);
   drawBooth();
 }
 function closeBooth(){
   if(!BO)return;clearInterval(BO.timer);try{BO.wake&&BO.wake.release()}catch(_){}
   try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}
   BO.el.remove();BO=null;document.body.style.overflow='';
+}
+// Zeitplan: mit Set-Beginn zeigt der Booth-Modus die geplante Uhrzeit und ob man im Plan liegt
+function planHtml(i){
+  const S=state.set,m0=typeof startMin==='function'?startMin(S):null;if(m0==null)return'';
+  const plan=m0+i*S.ppt,d=new Date(),now=d.getHours()*60+d.getMinutes();
+  let diff=now-plan;diff=((diff+720)%1440+1440)%1440-720; // nächstgelegene Richtung über Mitternacht
+  const far=Math.abs(diff)>180,cls=far?'':Math.abs(diff)<=2?'ok':diff>0?'late':'early';
+  const txt=far?'':Math.abs(diff)<=2?'✓ im Plan':diff>0?`⏱ ${Math.round(diff)} min hinter Plan`:`⏱ ${Math.round(-diff)} min vor Plan`;
+  return`<span class="bplan ${cls}" title="Geplanter Beginn dieses Tracks">🕙 ${clockOf(plan)}${txt?' · '+txt:''}</span>`;
 }
 function clockTxt(){if(!BO||!BO.start)return'▶ Start';return fmtTime((Date.now()-BO.start)/1000)}
 function miniCurve(ev,cur){
@@ -172,7 +181,7 @@ function drawBooth(){
       <div>⏱ ${Math.abs(pct)<.3?'Gleiches Tempo – nur Beats übereinanderlegen':`Pitch B: <b>${pct>0?'+':''}${pct.toFixed(1)} %</b>`}${x.bp.hd?' · ½/2×':''}</div>
       <div>${stripTags(tip.keyNote)}</div></div></div>`}
   const later=ev.tracks.slice(i+2,i+5).map((u,k)=>`<div class="blater"><span class="muted">${i+3+k}</span> <b>${esc(u.title)}</b> <span class="muted">· ${Math.round(u.bpm)} · ${esc(u.key||'?')}</span></div>`).join('');
-  BO.el.innerHTML=`<div class="btop"><span class="probadge">PRO</span><b class="bset">${esc(setName())}</b><span class="muted">Track ${i+1}/${n} · noch ca. ${fmtDur(left)}</span>
+  BO.el.innerHTML=`<div class="btop"><span class="probadge">PRO</span><b class="bset">${esc(setName())}</b><span class="muted">Track ${i+1}/${n} · noch ca. ${fmtDur(left)}</span>${planHtml(i)}
       <span style="flex:1"></span><button class="btn bclock" id="bClock" title="Set-Uhr starten">${clockTxt()}</button><button class="btn" id="bExit" aria-label="Booth-Modus beenden">✕</button></div>
     <div class="bmain"><div class="bnow"><div class="blab">LÄUFT GERADE</div><div class="bti">${esc(t.title)}</div><div class="bar1">${esc(t.artist||'')}</div>
       <div class="bchips big"><span>${t.bpm.toFixed(1)} BPM</span>${keyHtml(t.key)}<span>⚡ ${t.energy}</span>${t.genre?`<span>${esc(t.genre)}</span>`:''}</div>

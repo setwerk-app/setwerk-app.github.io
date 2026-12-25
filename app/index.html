@@ -87,6 +87,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tr .ti{font-weight:700}.tr .ar{color:var(--muted);font-size:13px}
 .tr .meta{display:flex;gap:10px;align-items:center}
 .tr .act{display:flex;gap:4px}
+.setclock{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:13px}.setclock label{font-weight:700}.setclock input{width:auto;padding:4px 8px}
 .tr.pinned{box-shadow:inset 3px 0 0 var(--accent)}.tr .badge{font-size:12px;margin-left:6px;vertical-align:1px}
 .mustlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.mustlist:empty{display:none}
 .mchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;font-size:13px;max-width:100%}
@@ -149,6 +150,7 @@ input.rename{background:none;border:1px solid transparent;font-weight:700;font-s
 .procard{margin:14px 0 4px;padding:14px 16px;background:linear-gradient(135deg,#ff5c3914,#ffb2380d);border-color:#ff5c3955}
 .drres{display:flex;gap:18px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.drres .small div{margin:2px 0}
 .drsc{display:flex;gap:8px;align-items:baseline;font-size:34px;font-weight:900;white-space:nowrap}
+.bplan{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.bplan.ok{color:var(--good);border-color:var(--good)}.bplan.late{color:var(--bad);border-color:var(--bad)}.bplan.early{color:var(--mid);border-color:var(--mid)}
 .booth{position:fixed;inset:0;z-index:90;background:#07080b;color:var(--text);display:flex;flex-direction:column;padding:18px 22px;gap:14px;overflow:auto}
 .btop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bset{font-size:18px}.bclock{font-variant-numeric:tabular-nums;font-weight:800;min-width:96px}
 .bmain{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:18px;min-height:0}
@@ -738,7 +740,7 @@ function generate(seed=Date.now(),opts={}){
   });
   if(seq.length<2){toast('Zu wenige passende Tracks');return}
   const inSet=new Set(seq.map(t=>t.id));
-  state.set={ids:seq.map(t=>t.id),pool:[...poolAll],mood:chapters[0].mood,curve:chapters[0].curve,ppt,ms:performance.now()-t0,seed,targets,chapters:bounds,gigId:opts.gigId||null,savedId:null,pins:pins.map(p=>p.t.id).filter(id=>inSet.has(id))};
+  state.set={ids:seq.map(t=>t.id),pool:[...poolAll],mood:chapters[0].mood,curve:chapters[0].curve,ppt,ms:performance.now()-t0,seed,targets,chapters:bounds,gigId:opts.gigId||null,savedId:null,start:opts.start!=null?opts.start:(state.set&&state.set.start)||'',pins:pins.map(p=>p.t.id).filter(id=>inSet.has(id))};
   undoStack=[];openAlt=-1;openCoach.clear();save();renderSet();
   const miss=[...reserved].filter(id=>!inSet.has(id)).length+lost.length;
   if(miss)toast(`⚠️ ${miss} Must-Play(s) passen nicht ins Set – Set länger machen`);
@@ -837,14 +839,14 @@ function exportPDF(){
     if(b.logo){try{const fmt=b.logo.startsWith('data:image/png')?'PNG':'JPEG';doc.addImage(b.logo,fmt,14,6,22,22);x=42}catch(e){}}
     doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(b.dj||'DJ',x,16);
     doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text([setName(),b.event].filter(Boolean).join('  ·  '),x,24);
-    doc.setFontSize(9);doc.text(`${ev.tracks.length} Tracks · ${Math.round(ev.tracks.length*state.set.ppt)} min · Flow-Score ${Math.round(ev.score)}/100`,x,30)};
+    doc.setFontSize(9);doc.text(`${ev.tracks.length} Tracks · ${startMin(state.set)!=null?`${state.set.start}–${clockOf(startMin(state.set)+ev.tracks.length*state.set.ppt)} · `:''}${Math.round(ev.tracks.length*state.set.ppt)} min · Flow-Score ${Math.round(ev.score)}/100`,x,30)};
   header();
   let y=44;doc.setTextColor(120);doc.setFontSize(8);doc.setFont('helvetica','bold');
   const head=()=>{doc.text('#',14,y);doc.text('ZEIT',22,y);doc.text('ARTIST – TITEL',38,y);doc.text('BPM',160,y);doc.text('KEY',174,y);doc.text('E',188,y);y+=3;doc.setDrawColor(220);doc.line(14,y,196,y);y+=5};head();
   ev.tracks.forEach((t,i)=>{
     if(y>282){doc.addPage();header();y=44;doc.setTextColor(120);doc.setFontSize(8);doc.setFont('helvetica','bold');head()}
     doc.setFont('helvetica','bold');doc.setTextColor(...col);doc.setFontSize(9);doc.text(String(i+1).padStart(2,'0'),14,y);
-    doc.setFont('helvetica','normal');doc.setTextColor(110);doc.text(fmtTime(i*state.set.ppt*60),22,y);
+    doc.setFont('helvetica','normal');doc.setTextColor(110);doc.text(slotTime(i),22,y);
     doc.setTextColor(20);let line=`${t.artist} – ${t.title}`;while(doc.getTextWidth(line)>118&&line.length>4)line=line.slice(0,-2);if(line!==`${t.artist} – ${t.title}`)line+='…';
     doc.text(line,38,y);doc.setTextColor(90);doc.text(String(Math.round(t.bpm)),160,y);doc.text(t.key||'–',174,y);doc.text(String(t.energy),188,y);
     y+=7;});
@@ -946,19 +948,20 @@ function renderSet(){
     <div class="parts">${[['🔑 Tonarten',P.keys],['⏱ Tempo',P.tempo],['⚡ Energie',P.energy],['🎵 Genre',P.genre]].map(([l,v])=>`<div class="part"><div class="row" style="justify-content:space-between"><span>${l}</span><b style="color:${scoreColor(v)}">${Math.round(v)}</b></div><div class="pbar"><i style="width:${v}%;background:${scoreColor(v)}"></i></div></div>`).join('')}</div>
     ${weakest[1]<90?`<div class="hintbox">💡 <b>Die meisten Punkte verloren bei: ${weakest[0]}.</b> ${weakest[2]}</div>`:''}
     <div class="small muted" style="margin-bottom:6px">${chOk?`🌙 ${S.chapters.length} Kapitel`:`${ev.mood.name} · ${ev.curve.name}`} · ${clashes} Key-Clash${clashes===1?'':'es'} · ${jumps} große Tempo-Sprünge${gig?` · 📅 für Gig „${esc(gig.name)}“`:''}</div>
+    <div class="setclock"><label for="setStart">🕙 Beginn</label><input type="time" id="setStart" value="${esc(S.start||'')}" aria-describedby="setClockInfo">${S.start?`<button class="btn sm" id="setStartClr" title="Uhrzeit entfernen – wieder Minuten ab Set-Start zeigen" aria-label="Uhrzeit entfernen">✕</button>`:''}<span class="small muted" id="setClockInfo">${startMin(S)!=null?`${esc(S.start)} – ca. ${clockOf(startMin(S)+n*S.ppt)} · Zeiten in der Trackliste und im PDF sind jetzt Uhrzeiten`:'Uhrzeit eintragen → Trackliste und PDF zeigen, wann welcher Track läuft'}</span></div>
     ${chartSvg(ev)}
     <div class="row" style="margin:16px 0 8px;justify-content:space-between">
       <h3 style="margin:0">Trackliste</h3>
       <div class="row" style="gap:6px"><button class="btn sm" id="undo" ${undoStack.length?'':'disabled'}>↶ Rückgängig</button><button class="btn sm" id="playSet">▶ Set abspielen</button><button class="btn sm ${anyAudio?'':'dim'}" id="mixSet" title="Das ganze Set als durchgehenden Mix anhören – mit Übergängen wie im Mix-Coach">🎧 Als Mix anhören</button><button class="btn sm ${S.savedId?'':'pri'}" id="saveSet">${S.savedId?'💾 Änderungen speichern':'💾 Set speichern'}</button><button class="btn sm" id="reroll">🎲 Neu würfeln</button></div>
     </div><div>`;
   ev.tracks.forEach((t,i)=>{
-    if(chAt&&chAt.has(i)){const[c,ci]=chAt.get(i);h+=`<div class="chap">Kapitel ${ci+1}${c.label?': '+esc(c.label):''} <span class="muted small" style="font-weight:500">· ${(MOODS.find(m=>m.id===c.mood)||{}).name||''} · ${(CURVES.find(x=>x.id===c.curve)||{}).name||''} · ${fmtTime(i*S.ppt*60)}</span></div>`}
+    if(chAt&&chAt.has(i)){const[c,ci]=chAt.get(i);h+=`<div class="chap">Kapitel ${ci+1}${c.label?': '+esc(c.label):''} <span class="muted small" style="font-weight:500">· ${(MOODS.find(m=>m.id===c.mood)||{}).name||''} · ${(CURVES.find(x=>x.id===c.curve)||{}).name||''} · ${slotTime(i)}</span></div>`}
     if(i>0){const x=ev.tx[i-1],tc=Math.round(x.total),d=x.bp.d;
       h+=`<div class="tx"><span class="sc" style="background:${scoreColor(tc)}">${tc}</span><span class="pill" style="border-color:${x.k.s>=.8?'var(--good)':x.k.s>=.45?'var(--mid)':'var(--bad)'}">${ev.tracks[i-1].key||'?'} → ${t.key||'?'} · ${x.k.l}</span><span class="pill" style="border-color:${x.bp.s>=.8?'var(--good)':x.bp.s>=.5?'var(--mid)':'var(--bad)'}">BPM ${d>=0?'+':''}${d.toFixed(1)}%${x.bp.hd?' (½/2×)':''}</span><span class="pill" style="border-color:${x.es>=.75?'var(--good)':x.es>=.5?'var(--mid)':'var(--bad)'}">Energie ${ev.tracks[i-1].energy}→${t.energy} (Ziel ${ev.targets[i].toFixed(1)})</span>${x.g<.5?'<span class="pill" style="border-color:var(--mid)">Genre-Wechsel</span>':''}</div>`;
       h+=coachHtml(i,ev.tracks[i-1],t,x)}
     const hasF=typeof fileFor==='function'&&fileFor(t);
     const pin=(S.pins||[]).includes(t.id),mp=(state.must||[]).includes(t.id);
-    h+=`<div class="tr${pin?' pinned':''}"><div class="n">${i+1}</div><div style="min-width:0"><div class="ti">${esc(t.title)}${mp?'<span class="badge" title="Must-Play">⭐</span>':''}${pin?'<span class="badge" title="Angepinnt">📌</span>':''}</div><div class="ar">${esc(t.artist)} · ${esc(t.genre||'—')} · <span class="small">${fmtTime(i*S.ppt*60)}</span></div></div>
+    h+=`<div class="tr${pin?' pinned':''}"><div class="n">${i+1}</div><div style="min-width:0"><div class="ti">${esc(t.title)}${mp?'<span class="badge" title="Must-Play">⭐</span>':''}${pin?'<span class="badge" title="Angepinnt">📌</span>':''}</div><div class="ar">${esc(t.artist)} · ${esc(t.genre||'—')} · <span class="small">${slotTime(i)}</span></div></div>
       <div class="meta"><span>${t.bpm.toFixed(1)}</span>${keyHtml(t.key)}${eHtml(t.energy)}<div class="act"><button class="btn sm ${hasF?'':'dim'}" data-play="${t.id}" title="Abspielen">▶</button><button class="btn sm ${pin?'pri':''}" data-pin="${t.id}" title="${pin?'Lösen':'Anpinnen – bleibt beim Neu-Würfeln an diesem Platz'}" aria-pressed="${pin}">📌</button><button class="btn sm" data-up="${i}" title="nach oben" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-dn="${i}" title="nach unten" ${i===n-1?'disabled':''}>↓</button><button class="btn sm ${openAlt===i?'pri':''}" data-alt="${i}" title="3 Alternativen für diesen Slot">⇄</button><button class="btn sm" data-rm="${i}" title="entfernen">✕</button></div></div></div>`;
     if(openAlt===i)h+=altHtml(i);
   });
@@ -982,6 +985,10 @@ function renderSet(){
   </div>`;
   box.innerHTML=h;
 }
+// Set-Uhrzeit: mit Beginn (state.set.start = 'HH:MM') echte Uhrzeit, sonst Minuten ab Set-Start
+const startMin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s&&s.start||'');return m?(+m[1])*60+(+m[2]):null};
+const clockOf=min=>{min=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')};
+function slotTime(i,S=state.set){const m0=startMin(S);return m0==null?fmtTime(i*S.ppt*60):clockOf(m0+i*S.ppt)}
 const fmtDur=min=>{min=Math.round(min);return min>=60?`${Math.floor(min/60)}h${min%60?String(min%60).padStart(2,'0'):''}`:min+'′'};
 function renderAll(){renderControls();renderLib();renderCrates();if(state.set)renderSet();if(typeof renderExtras==='function')renderExtras()}
 
@@ -1045,6 +1052,7 @@ $('#result').addEventListener('click',e=>{
   if(d.pin){const P=state.set.pins=(state.set.pins||[]).filter(id=>ids.includes(id)),k=P.indexOf(d.pin);if(k>=0)P.splice(k,1);else P.push(d.pin);save();return renderSet()}
   if(b.id==='exM3u')return exportM3U();if(b.id==='exRb')return exportRekordbox();if(b.id==='exSer')return exportSeratoCrate();if(b.id==='exPdf')return exportPDF();
   if(b.id==='bLogoRm'){state.brand.logo='';save();return renderSet()}
+  if(b.id==='setStartClr'){state.set.start='';save();return renderSet()}
   if(b.id==='saveSet')return saveCurrentSet();
   if(b.id==='undo'){if(undoStack.length){state.set.ids=undoStack.pop();openAlt=-1;save();renderSet()}return}
   if(b.id==='playSet')return playSetFrom(0);
@@ -1060,6 +1068,7 @@ $('#result').addEventListener('click',e=>{
 $('#result').addEventListener('toggle',e=>{const dd=e.target;if(dd.dataset&&dd.dataset.ci!=null){dd.open?openCoach.add(+dd.dataset.ci):openCoach.delete(+dd.dataset.ci)}},true);
 $('#result').addEventListener('change',e=>{
   const id=e.target.id,B=state.brand;
+  if(id==='setStart'){state.set.start=e.target.value;save();renderSet();$('#setStart')?.focus();return}
   if(id==='bDj')B.dj=e.target.value;else if(id==='bTitle')B.title=e.target.value;else if(id==='bEvent')B.event=e.target.value;else if(id==='bColor')B.color=e.target.value;
   else if(id==='bLogo'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{B.logo=r.result;save();renderSet();$('#result details').open=true};r.readAsDataURL(f);return}
   save();

@@ -24,7 +24,7 @@ function setSummary(ids){
 }
 function saveCurrentSet(){
   const S=state.set;if(!S)return;const ev=evalSet();const gig=S.gigId&&state.gigs.find(g=>g.id===S.gigId);
-  const data={ids:S.ids.slice(),pool:(S.pool||[]).slice(0,500),mood:S.mood,curve:S.curve,ppt:S.ppt,targets:S.targets?resample(S.targets,S.ids.length):null,chapters:S.chapters||null,score:Math.round(ev.score),gigId:S.gigId||null,updated:Date.now()};
+  const data={ids:S.ids.slice(),pool:(S.pool||[]).slice(0,500),mood:S.mood,curve:S.curve,ppt:S.ppt,targets:S.targets?resample(S.targets,S.ids.length):null,chapters:S.chapters||null,score:Math.round(ev.score),gigId:S.gigId||null,start:S.start||'',updated:Date.now()};
   let rec=S.savedId&&state.sets.find(x=>x.id===S.savedId);
   if(rec)Object.assign(rec,data);
   else{rec={id:uid(),created:Date.now(),name:gig?`${gig.name} – Set`:(S.chapters&&S.chapters.length>1?`Nacht · ${S.chapters.length} Kapitel`:`${nameOf(MOODS,S.mood)} · ${nameOf(CURVES,S.curve)}`)+` · ${new Date().toLocaleDateString('de-DE')}`,...data};state.sets.unshift(rec);S.savedId=rec.id}
@@ -33,7 +33,7 @@ function saveCurrentSet(){
 }
 function openSet(id){
   const r=state.sets.find(x=>x.id===id);if(!r)return;
-  state.set={ids:r.ids.slice(),pool:(r.pool||[]).slice(),mood:r.mood,curve:r.curve,ppt:r.ppt,ms:0,seed:0,targets:r.targets?r.targets.slice():null,chapters:r.chapters||null,gigId:r.gigId||null,savedId:r.id};
+  state.set={ids:r.ids.slice(),pool:(r.pool||[]).slice(),mood:r.mood,curve:r.curve,ppt:r.ppt,ms:0,seed:0,targets:r.targets?r.targets.slice():null,chapters:r.chapters||null,gigId:r.gigId||null,savedId:r.id,start:r.start||''};
   undoStack=[];openAlt=-1;openCoach.clear();save();goTab('build');renderSet();
 }
 function renderSets(){
@@ -136,7 +136,7 @@ function buildForGig(id){
   if(!state.tracks.length){toast('Zuerst eine Bibliothek importieren');return goTab('lib')}
   state.mood=g.mood;state.curve=g.curve;state.chaptersOn=false;$('#chOn').checked=false;
   const len=clamp(Math.round(g.len/5)*5,15,240);$('#len').value=len;$('#lenV').textContent=len+' min';
-  renderControls();renderChapters();goTab('build');generate(Date.now(),{gigId:g.id});
+  renderControls();renderChapters();goTab('build');generate(Date.now(),{gigId:g.id,start:g.time||''});
 }
 
 /* ================= Library Health ================= */

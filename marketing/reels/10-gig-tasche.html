@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 10 – Was in jede DJ-Tasche gehört</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.it{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:16px;border:1px solid #2a3040;background:#151922;margin-bottom:11px}
+.it .bx{flex:none;width:34px;height:34px;border-radius:10px;border:2px solid #3a4152;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#0b0d11}
+.it.ok .bx{background:#3ddc97;border-color:#3ddc97}
+.it b{font-size:21px}.it div div{font-size:16px;color:#9aa2b5;margin-top:3px}
+.gig{position:absolute;left:28px;right:28px;top:250px;padding:18px;display:flex;gap:14px}
+.datebox{flex:none;width:64px;height:70px;border-radius:14px;background:#ff5c3922;border:1px solid #ff5c3977;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.datebox b{font-size:28px;font-weight:900;line-height:1}.datebox span{font-size:13px;font-weight:800;color:#ffb238}
+.pbar{height:10px;border-radius:5px;background:#ffffff14;overflow:hidden;margin:8px 0 10px}.pbar i{display:block;height:100%;background:#ffb238}
+.ck{font-size:15px;color:#c3c9d6;margin:5px 0;display:flex;gap:8px;align-items:center}
+.ck i{width:18px;height:18px;border-radius:5px;border:2px solid #3a4152;flex:none}.ck.on i{background:#3ddc97;border-color:#3ddc97}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <div style="font-size:84px" id="h1i">💀</div>
+    <h1 style="font-size:58px;margin-top:6px" id="h1a">USB-Stick tot.<br><span class="g">Gig in 10 Minuten.</span></h1>
+    <div class="sub" style="font-size:23px;margin-top:20px;font-weight:700" id="h1b">Das passiert dir nicht, wenn das in deiner Tasche ist:</div>
+  </div>
+  <!-- 2 Tasche -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">🎒 Die DJ-Tasche</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:146px" id="list"></div>
+  </div>
+  <!-- 3 Vorher klären -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Und vorher klären</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:150px">
+      <h1 style="font-size:40px" id="q0">Was steht da?<br><span class="sub" style="font-size:22px;font-weight:600;letter-spacing:0">Controller, CDJs, welcher Mixer, gibt's einen Monitor?</span></h1>
+      <h1 style="font-size:40px;margin-top:34px" id="q1">Wann & wer?<br><span class="sub" style="font-size:22px;font-weight:600;letter-spacing:0">Ankunft, Soundcheck, Ansprechpartner vor Ort.</span></h1>
+      <h1 style="font-size:40px;margin-top:34px" id="q2">Nichts streamen.<br><span class="sub" style="font-size:22px;font-weight:600;letter-spacing:0">Club-WLAN ist der Feind. Alle Tracks offline.</span></h1>
+    </div>
+  </div>
+  <!-- 4 Setwerk -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:38px" id="h4"><span class="g">Die Packliste steckt<br>in jedem Gig.</span></h1>
+      <div class="sub" style="font-size:18px;margin-top:10px" id="s4">Setwerk → Gigs: abhaken, fertig.</div>
+    </div>
+    <div class="card gig" id="gc"><div class="datebox"><b>9</b><span>JAN</span></div>
+      <div style="flex:1;min-width:0"><b style="font-size:19px">Hochzeit Lena &amp; Tom</b>
+        <div style="font-size:15px;color:#9aa2b5;margin-top:3px">Gutshaus · 19:00 · 5h · <b class="mid">in 2 Tagen</b></div>
+        <div style="font-size:15px;font-weight:800;margin-top:12px">🎒 Packliste <span id="pn">0</span>/10</div>
+        <div class="pbar"><i id="pb" style="width:0"></i></div>
+        <div id="cks"></div></div></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=19;
+const ITEMS=[['💾','Ersatz-USB-Stick','Set auf zwei Sticks exportieren'],['🎧','Kopfhörer + Adapter','3,5 ↔ 6,3 mm – fehlt ständig'],['🔌','Kabel','Cinch, Klinke, im Zweifel XLR'],['🔋','Netzteil + Steckdosenleiste','Die Steckdose ist nie da, wo du stehst'],['📱','Notfall-Playlist','Auf dem Handy, falls alles abstürzt'],['🦻','Gehörschutz','Du willst das noch 20 Jahre machen']];
+$('list').innerHTML=ITEMS.map(([e,a,b],i)=>`<div class="it" id="it${i}"><span class="bx" id="bx${i}"></span><div><b>${e} ${a}</b><div>${b}</div></div></div>`).join('');
+const CK=['Set exportiert & auf USB-Stick','Kopfhörer + Adapter (3,5 ↔ 6,3 mm)','Kabel: Cinch, Klinke, ggf. XLR','Laptop-Netzteil & Mehrfachsteckdose','Alle Tracks offline'];
+$('cks').innerHTML=CK.map((c,i)=>`<div class="ck" id="ck${i}"><i></i>${c}</div>`).join('');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){pop('h1i',0,lt);appear('h1a',.25,lt);appear('h1b',1,lt)}
+  lt=scene('L2',3,9.6,t);
+  if(lt>=0){for(let i=0;i<6;i++){slide('it'+i,.1+i*.9,lt,-50);const on=lt>.6+i*.9;$('it'+i).className='it'+(on?' ok':'');$('bx'+i).textContent=on?'✓':''}}
+  lt=scene('L3',9.6,14,t);
+  if(lt>=0){appear('q0',.1,lt);appear('q1',1.2,lt);appear('q2',2.3,lt)}
+  lt=scene('L4',14,16.6,t);
+  if(lt>=0){appear('h4',0,lt);appear('s4',.3,lt);appear('gc',.5,lt);
+    const n=lt<.9?0:Math.min(10,Math.floor((lt-.9)/.13)+1);
+    $('pn').textContent=n;$('pb').style.width=n*10+'%';$('pb').style.background=n===10?'#3ddc97':'#ffb238';
+    CK.forEach((_,i)=>$('ck'+i).className='ck'+(n>i?' on':''));}
+  renderCta(t,16.6,TOTAL,'Gigs planen, Packliste abhaken, Set bauen – an einem Ort.');
+}
+</script></body></html>

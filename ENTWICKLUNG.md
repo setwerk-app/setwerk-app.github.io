@@ -67,6 +67,9 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Englisch in `app/i18n.js`, SW v19, version.json.
 - Getestet: Playwright Desktop + Handy, DE + EN; +30/−15/Undo, Pins/Must-Plays bleiben, No-Gos nie, „Ende um“ über Mitternacht, Kapitel-Sets; Regression (Set, 4 Exporte, Live, Übergangs-Check, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
 
+### 2026-12-20 – Reels Woche (Branch `claude/2026-12-20-reels`)
+- Drei neue Reels in `marketing/reels/`: `9-phrasing` (Tipp: 32 Takte, auf der Eins der Phrase starten), `10-gig-tasche` (Tipp: DJ-Tasche + Gig-Packliste aus dem Gigs-Tab), `11-pro` (Feature: Set-Doktor, Booth-Modus, Set-Story). Captions, Hashtags und Posting-Plan (Di/Do/Sa) in `marketing/TEXTE.md`. Kein App-Code geändert.
+
 ### 2026-12-20 – Wünsche & No-Gos pro Gig (Branch `claude/2026-12-20-gig-wuensche`, baut auf PR #14 auf)
 - Gig-Formular: **„⭐ Wunschliste“** und **„🚫 No-Gos“** mit derselben Such-Komponente wie im Set-Builder. Die Komponente `TL` ist jetzt ganz generisch (`get`/`set`/`pair`/`persist` je Liste); das Formular arbeitet auf `gDraft`, „Gig speichern“ schreibt `gig.must`/`gig.ban`.
 - Gig-Kontext: `banned(gigId)` = globale Nicht-spielen-Liste + No-Gos des Gigs, `mustIds(gigId)` = globale Must-Plays + Wünsche. `generate()` setzt während des Bauens `genGig` (Wrapper um `genCore`), danach gilt der Gig des offenen Sets. Damit greifen die Gig-Listen beim Set bauen, Neu würfeln, in den Alternativen ⇄, beim Set-Doktor, im Live-Assistenten und bei Brücken – aber nur, solange ein Set dieses Gigs offen ist; normale Sets bleiben unberührt.

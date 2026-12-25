@@ -15,6 +15,27 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Nicht spielen
+'🚫 Nicht spielen':'🚫 Do not play','– kommen nie ins Set':'– never go into a set','Nicht spielen':'Do not play','Track suchen, der nie laufen soll …':'Search a track that should never play …','Nicht-spielen-Track suchen':'Search do-not-play track',
+'Gilt überall: Set bauen, Alternativen ⇄, Set-Doktor, Live-Assistent und Brücken-Tracks. Praktisch für ausgenudelte Hits, Tracks mit schlechter Qualität oder Songs, die der Veranstalter nicht will. Auch direkt im Set über ⇄ → „🚫 Nie wieder“.':'Applies everywhere: building sets, alternatives ⇄, Set Doctor, Live assistant and bridge tracks. Handy for overplayed hits, low-quality files or songs the promoter does not want. Also right in the set via ⇄ → “🚫 Never again”.',
+'🚫 Nie wieder':'🚫 Never again','Track kommt auf die Nicht-spielen-Liste und wird durch den besten Ersatz getauscht':'Puts the track on the do-not-play list and swaps in the best replacement',
+// Must-Plays & Pins
+'⭐ Must-Plays':'⭐ Must-plays','– kommen garantiert ins Set':'– guaranteed to be in the set','Must-Plays':'Must-plays','Must-Play':'Must-play',
+'Track suchen und hinzufügen …':'Search and add a track …','Must-Play suchen':'Search must-play','Treffer':'Results','Kein Track gefunden':'No track found','ohne BPM':'no BPM','Entfernen':'Remove',
+'Setwerk setzt sie dorthin, wo ihre Energie zur Kurve passt, und baut die Übergänge drumherum. Im fertigen Set hält 📌 einen Track beim Neu-Würfeln an seinem Platz.':'Setwerk places them where their energy fits the curve and builds the transitions around them. In the finished set, 📌 keeps a track in its slot when you re-roll.',
+'Dieser Track hat keine BPM – erst in der Bibliothek ergänzen':'This track has no BPM – add it in the library first',
+'Angepinnt':'Pinned','Lösen':'Unpin','Anpinnen – bleibt beim Neu-Würfeln an diesem Platz':'Pin – stays in this slot when you re-roll',
+'⚠️ {n} Must-Play(s) passen nicht ins Set – Set länger machen':'⚠️ {n} must-play(s) do not fit into the set – make the set longer',
+'🎲 Neu gewürfelt – {n} angepinnte Tracks bleiben an ihrem Platz':'🎲 Re-rolled – {n} pinned tracks stay in their slot',
+// Kalender & Tastatur
+'📆 Kalender':'📆 Calendar','Termin mit Erinnerung in deinen Kalender (Apple, Google, Outlook)':'Add the date with reminders to your calendar (Apple, Google, Outlook)',
+'📆 Alle in den Kalender ({n})':'📆 All to calendar ({n})','📆 Kalender-Datei erstellt – öffnen, um den Termin zu übernehmen':'📆 Calendar file created – open it to add the event',
+'📆 {n} Gigs als Kalender-Datei exportiert':'📆 {n} gigs exported as a calendar file',
+'⌨️ Tastatur:':'⌨️ Keyboard:','= Vorschlag übernehmen ·':'= take suggestion ·','= letzten zurück ·':'= undo last ·','= Suche':'= search',
+'↶ Letzten zurücknehmen':'↶ Undo last track','Letzten gespielten Track zurücknehmen (Taste ⌫)':'Take back the last played track (key ⌫)',
+'Track suchen, der gerade läuft':'Search the track that is playing now',
+'Noch kein Set – in Setwerk unter Gigs auf „Set bauen“ klicken.':'No set yet – click “Build set” under Gigs in Setwerk.','Notizen:':'Notes:','Packliste offen:':'Packing list open:','Packliste komplett ✓':'Packing list complete ✓',
+'Morgen:':'Tomorrow:','Set & Packliste checken':'check set & packing list','In 3 Stunden:':'In 3 hours:',
 // Setwerk Pro
 '✨ Setwerk Pro':'✨ Setwerk Pro','🩺 Set-Doktor':'🩺 Set Doctor','🎛️ Booth-Modus':'🎛️ Booth mode','📸 Set-Story':'📸 Set story',
 'Set-Doktor':'Set Doctor','Booth-Modus':'Booth mode','Set-Story':'Set story',
@@ -45,6 +66,11 @@ const D=new Map(Object.entries({
 'DJ-Name, Event und Akzentfarbe kommen aus „Branding für PDF“ unter dem Set.':'DJ name, event and accent colour come from “Branding for PDF” below the set.',
 '⬇ Bild speichern':'⬇ Save image','📤 Teilen':'📤 Share','📸 Set-Story gespeichert':'📸 Set story saved','Vorschau der Set-Story':'Set story preview',
 'MEIN SET':'MY SET','Mein Set':'My set','ENERGIEKURVE':'ENERGY CURVE','TRACKLISTE':'TRACKLIST','weitere Tracks':'more tracks','Geplant mit Setwerk':'Planned with Setwerk',
+// Übergangs-Check: Brücken im Set & Verlauf
+'🌉 Brücke suchen':'🌉 Find bridge','Brücken-Tracks und Mix-Tipp für diesen Übergang':'Bridge tracks and mix tip for this transition',
+'🌉 Im Set einfügen':'🌉 Insert into set','← Zurück zum Set':'← Back to set','Dieser Übergang ist':'This transition is','in deinem aktuellen Set.':'in your current set.','Nr. {n}':'No. {n}',
+'Diese Tracks passen zu beiden – ein Klick setzt die Brücke im Set zwischen A und B:':'These tracks fit both – one click puts the bridge between A and B in your set:',
+'🕘 Zuletzt geprüft:':'🕘 Recently checked:','Verlauf leeren':'Clear history',
 // Kopf & Navigation
 'Setwerk – DJ-Set-Planer':'Setwerk – DJ set planner',
 'Sets, in denen jeder Übergang sitzt.':'Sets where every transition lands.',
@@ -331,6 +357,13 @@ const D=new Map(Object.entries({
 const NOTE={c:'C',d:'D',e:'E',f:'F',g:'G',a:'A',h:'B',b:'B♭'};
 function keyName(s){const m=s.match(/^([a-hA-H])(is|es|s)?-(Dur|Moll)$/);if(!m)return null;let n=NOTE[m[1].toLowerCase()];if(m[2]==='is')n+='♯';else if(m[2]==='es'||m[2]==='s')n=(m[1].toLowerCase()==='h'?'B':n)+'♭';return n+(m[3]==='Dur'?' major':' minor')}
 const RX=[
+ [/^🚫 „(.+)“ kommt nie mehr ins Set$/,m=>`🚫 “${m[1]}” will never go into a set again`],
+ [/^Nicht spielen (.+) entfernen$/,m=>`Remove ${m[1]} from do-not-play`],
+ [/^⭐ „(.+)“ ist jetzt Must-Play$/,m=>`⭐ “${m[1]}” is now a must-play`],
+ [/^Must-Play (.+) entfernen$/,m=>`Remove must-play ${m[1]}`],
+ [/^↶ „(.+)“ zurückgenommen$/,m=>`↶ “${m[1]}” taken back`],
+ [/^▶ (\d): „(.+)“ läuft jetzt$/,m=>`▶ ${m[1]}: “${m[2]}” is playing now`],
+ [/^🌉 „(.+)“ eingefügt · Übergänge jetzt (\d+) und (\d+) · ↶ Rückgängig im Set$/,m=>`🌉 “${m[1]}” inserted · transitions now ${m[2]} and ${m[3]} · ↶ Undo in the set`],
  [/^🔒 (.+)$/,m=>{const x=T(m[1]);return x===m[1]?null:'🔒 '+x}],
  [/^Track (\d+)\/(\d+) · noch ca\. (.+)$/,m=>`Track ${m[1]}/${m[2]} · approx. ${m[3]} left`],
  [/^(.+) ist Teil von Setwerk Pro$/,m=>`${T(m[1])} is part of Setwerk Pro`],

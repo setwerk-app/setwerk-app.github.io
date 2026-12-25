@@ -82,7 +82,7 @@ function gigCard(g){
       <details style="margin-top:6px"><summary style="margin:4px 0">🎒 Packliste ${done}/${CHECK.length}</summary>
         <div class="pbar" style="margin:0 0 8px"><i style="width:${done/CHECK.length*100}%;background:${done===CHECK.length?'var(--good)':'var(--accent2)'}"></i></div>
         ${CHECK.map(([k,l])=>`<label class="check"><input type="checkbox" data-gchk="${g.id}:${k}" ${g.check&&g.check[k]?'checked':''}> ${l}</label>`).join('')}
-      </details></div></div>`;
+      </details>${typeof wishBox==='function'?wishBox(g):''}</div></div>`;
 }
 function renderGigs(){
   $('#gigsCnt').textContent=state.gigs.filter(g=>daysUntil(g.date)>=0).length;

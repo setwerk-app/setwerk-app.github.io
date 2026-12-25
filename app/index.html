@@ -178,6 +178,8 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(-
 .sugg .kn{position:absolute;top:-7px;left:-7px;font-size:10px;padding:2px 4px;color:var(--muted)}
 .dd [aria-selected=true]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
 @media(hover:none){.kbdhint,.sugg .kn{display:none}}
+.wicard{max-width:620px!important;width:100%;max-height:calc(100vh - 32px);overflow:auto}.wilist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.wilist h3{margin:4px 0 6px}
+.wirow{display:flex;gap:10px;align-items:flex-start;padding:6px 2px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.wirow:last-child{border-bottom:0}.wirow input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--accent)}.wirow.miss{cursor:default}.wino{color:var(--mid)}
 .lxbox{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.lxbox summary{cursor:pointer;font-weight:700;font-size:14px}
 .lxgrid{display:grid;grid-template-columns:64px 1fr;gap:8px 10px;align-items:center}.lxgrid label{font-weight:700;font-size:13px}.lxgrid select,.lxgrid input[type=text]{width:100%;max-width:280px}
 .livecur{background:linear-gradient(135deg,#ff5c3922,#ffb23812);border:1px solid var(--accent);border-radius:14px;padding:16px}
@@ -1265,5 +1267,6 @@ const openHash=()=>{const t=location.hash.slice(1);const b=$(`nav button[data-ta
 <script src="pro.js"></script>
 <script src="tasten.js"></script>
 <script src="tap.js"></script>
+<script src="wunsch.js"></script>
 </body>
 </html>

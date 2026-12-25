@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v22`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v23`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- 📨 Wunschliste vom Gastgeber: Formular-Datei (offline) verschicken, Antwort importieren, Songs werden der Bibliothek zugeordnet – Zeile für den CHANGELOG.
 - ♿ Tabs per Tastatur (Pfeiltasten, Pos1/Ende), besserer Kontrast – ggf. Zeile für den CHANGELOG.
 - 🎧 Live-Assistent: „Fremder Track“ – Anschluss-Tracks für Musik, die nicht in der eigenen Bibliothek ist (DJ vor dir, B2B) – Zeile für den CHANGELOG.
 - ✏️ Tracks bearbeiten (BPM, Tonart, Genre) mit 🥁 Tap-Tempo in der Bibliothek – Zeile für den CHANGELOG.
@@ -29,6 +30,13 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-25 – Wunschliste vom Gastgeber (Branch `claude/2026-12-25-wunschliste`, gestapelt auf #20)
+- Neue Datei `app/wunsch.js` (SHELL + `tools/build-version.py`). Gig-Karte → „📨 Wunschliste vom Gastgeber“ (aufklappbar, bleibt nach dem Neuzeichnen offen).
+- **📨 Formular herunterladen**: eigenständige HTML-Datei (DE/EN nach App-Sprache, Setwerk-Optik, kein Internet, keine externen Dateien, Gig-Name/Datum/DJ-Name escaped). Gastgeber trägt Name, Wünsche, No-Gos und besondere Momente ein → „Antwort-Datei speichern“ lädt `…setwerk.json` herunter; zusätzlich Text zum Kopieren, falls Download nicht klappt.
+- **📥 Antwort importieren**: Datei wählen oder Text einfügen. Abgleich mit der Bibliothek (`matchLine`): normalisiert (Akzente, „(… Mix)“, feat./&/x), „Artist – Titel“ in beiden Reihenfolgen, „von/by“, Nummerierung, Präfix-Toleranz; Schwelle 0,72 und Titel ≥ 0,6. Vorschau mit Häkchen, dann „In den Gig übernehmen“ → `g.must`/`g.ban` (ohne Doppelte, Wunsch schlägt No-Go), nicht gefundene Songs + Momente in die Gig-Notizen (keine doppelten Einträge bei erneutem Import).
+- Englisch in `app/i18n.js` (Wörterbuch + Muster), CSS in `app/index.html`, SW v23.
+- Getestet: Playwright Desktop + Handy, DE + EN; Formular ohne externe Verweise, leeres Formular → Hinweis, Antwort-Download, Import per Datei und per Text, 3/5 Wünsche + 1/2 No-Gos korrekt (inkl. Kleinschreibung, vertauscht, „von“), Fremdsongs unerkannt, doppelter Import ohne Dubletten, ungültige Datei → Hinweis, Gig-Set enthält Wünsche und keine No-Gos; Regression (Set, 4 Exporte, Live, Übergangs-Check, Tabs, Fremder Track, Track-Editor, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
 ### 2026-12-24 – Barrierefreie Tabs + Kontrast (Branch `claude/2026-12-24-tabs-barrierefrei`, gestapelt auf #19)
 - Hauptnavigation ist jetzt eine echte ARIA-Tableiste: `role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`/`aria-labelledby`, Roving-Tabindex (nur der aktive Tab ist per Tab-Taste erreichbar). ←/→ (mit Umlauf), Pos1/Ende wechseln den Tab; auf dem Handy scrollt die Leiste mit.
 - Ein zentraler Klick-Handler (`selectTab`) für alle Tabs, auch für den nachträglich eingefügten Tab „Dateien“ (account.js ruft `tabsInit()`). `goTab()` (Knöpfe auf der Seite, z. B. Home-Aktionen, „Set bauen“ in Crates) setzt den Fokus ins neue Panel, damit Screenreader und Tastatur dort weitermachen.
@@ -189,7 +197,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
-- **Gigs:** Wunschliste per Link/QR vom Gastgeber ausfüllen lassen (offline als Datei, ohne Dienst).
+- **Gigs:** Wunschliste – nicht gefundene Wünsche als Einkaufsliste exportieren; manuelle Zuordnung im Import („anderen Track wählen“).
 - **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
 - **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).

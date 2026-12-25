@@ -1,19 +1,19 @@
 {
- "web": 20,
+ "web": 21,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 122098,
-   "sha256": "8bc46ef8ecff50daf6f4ae51bc2816f31059db4e0eca3834caac4c7ed52244ff"
+   "size": 122430,
+   "sha256": "07ecc89a944d7794fd504072060b0e68070f37a40fecac8415f605ed47b0d945"
   },
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 64427,
-   "sha256": "665c337490e29e0dfdc03d698df72fa4671eabe0c19e42196f9380eb7f20ea05"
+   "size": 68050,
+   "sha256": "a18a9c734aa298d2f833efa485eca1e99f43664e7b1bd3717e651d0e8eba9c7e"
   },
   {
    "path": "account.js",
@@ -72,14 +72,14 @@
   {
    "path": "tap.js",
    "url": "app/tap.js",
-   "size": 8566,
-   "sha256": "91a5cbaee8ea5d6de2045eb4e7533a6731c2ad700447a0db3b4cbd00e34ba175"
+   "size": 8728,
+   "sha256": "0bda20b28f4eb35f47ecb775427e45109a4459739c5d1c050f8218a1be4aaa16"
   },
   {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 72739,
-   "sha256": "19655852faa3af06caec12c3561126de23c64e2fba2acd956583bd5820e350e7"
+   "size": 75293,
+   "sha256": "a2c882edf6e6f45441273bccc6d1bb57dbb934ae00c948cfaab4e13d78c7eb65"
   },
   {
    "path": "manifest.webmanifest",

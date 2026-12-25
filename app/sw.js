@@ -1,5 +1,5 @@
 // Setwerk service worker: makes the app installable and fully usable offline.
-const VERSION = 'setwerk-app-v19';
+const VERSION = 'setwerk-app-v20';
 // Adressen, die auf setwerk-app.de umziehen (siehe Navigation unten)
 const MOVED_FROM = ['setwerk-app.github.io'];
 const SHELL = [
@@ -16,6 +16,7 @@ const SHELL = [
   './umzug.js',
   './pro.js',
   './tasten.js',
+  './tap.js',
   './version.json',
   './vendor/jspdf.umd.min.js',
   './vendor/supabase.min.js',

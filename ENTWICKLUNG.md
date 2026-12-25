@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v19`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v20`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -12,6 +12,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - `APP_VERSION` (app/extra.js), Releases, Installer, `config.js` und Rechtstexte nicht anfassen.
 
 ## Für nächstes Release
+- ✏️ Tracks bearbeiten (BPM, Tonart, Genre) mit 🥁 Tap-Tempo in der Bibliothek – Zeile für den CHANGELOG.
 - ⏱ Set-Länge anpassen: −15 / +15 / +30 min und „Ende um …“ – Zeile für den CHANGELOG.
 - 🎉 Wünsche & No-Gos pro Gig (Hochzeiten, Firmenfeiern) – Zeile für den CHANGELOG.
 - 🕙 Set-Uhrzeiten ab Beginn (Trackliste, PDF, Gig-Uhrzeit) + Zeitplan im Booth-Modus – Zeile für den CHANGELOG.
@@ -26,6 +27,15 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-22 – Track bearbeiten + Tap-Tempo (Branch `claude/2026-12-22-tap-tempo`, gestapelt auf #17)
+- Neue Datei `app/tap.js` (in SHELL + `tools/build-version.py`): ✏️ in jeder Zeile der Bibliothek öffnet einen Editor für **BPM, Tonart, Genre**. Tracks ohne BPM zeigen in der BPM-Spalte den Knopf „⚠️ BPM“ – vorher fielen sie stillschweigend aus jedem Set.
+- **🥁 Tap-Tempo**: im Takt tippen (Knopf per Pointer, Leertaste oder T), ab 4 Schlägen BPM aus bis zu 16 Schlägen, nach 2 s Pause Neustart; Wert landet direkt im BPM-Feld. **½ / ×2** für Half-/Double-Time. Mit verbundenem Musikordner „▶ Anhören“ zum Mittippen.
+- Tonart als Text (8A, Am, F#m, 4d … über `parseKey`) oder per Camelot-Raster (12×2, auf dem Handy 6 Spalten), Genre mit Vorschlägen aus der Bibliothek. Prüfung: BPM 40–250, unbekannte Tonart → Hinweis.
+- „Speichern & nächster“ springt zum nächsten Track der aktuell gefilterten Liste – zusammen mit Library Health → „Unvollständige Tracks anzeigen“ schnell durcharbeiten.
+- Manuelle Werte merken sich `t.man`; `mergeTracks` behält sie bei einem neuen Import. Geschätzte Energie wird mit dem neuen BPM neu geschätzt.
+- Englisch in `app/i18n.js`, SW v20, version.json.
+- Getestet: Playwright Desktop + Handy (Touch), DE + EN; Tap per Pointer/Leertaste, ½/×2, Camelot-Raster, F#m → 11A, ungültige Werte, Esc, Re-Import behält Werte, Filter + „Speichern & nächster“, Track danach im Set nutzbar; Regression (Set, 4 Exporte, Live, Übergangs-Check, Länge, Must/Ban/Uhrzeiten/Gig-Wünsche/Brücken/Kalender/Pro) ohne Fehler.
+
 ### 2026-12-21 – Set-Länge anpassen (Branch `claude/2026-12-21-set-laenge`, gestapelt auf #15)
 - Neue Zeile „⏱ Länge“ unter „🕙 Beginn“ in der Set-Ansicht: **−15 min**, **+15 min**, **+30 min** und – sobald eine Beginn-Uhrzeit gesetzt ist – **„Ende um“** (Uhrzeit; über Mitternacht klappt). Für den Fall „Spiel bitte noch eine halbe Stunde“ oder „wir machen früher Schluss“, ohne das Set neu zu würfeln.
 - Verlängern (`setLenGrow`): endet das Set mit einem Cooldown, kommen die neuen Tracks vor den Cooldown (nach dem letzten Peak), sonst ans Ende. Auswahl greedy nach Übergangs-Score, Energie-Ziel (hält das Niveau bzw. führt zum nächsten Track hin), Stimmung des Kapitels; kein gleicher Artist direkt hintereinander, keine Songs doppelt, No-Gos (global + Gig) nie. Quelle = aktuelle Quelle, notfalls ganze Bibliothek. Energieziele und Kapitelgrenzen werden mitgeführt.
@@ -167,7 +177,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Gigs:** Wunschliste per Link/QR vom Gastgeber ausfüllen lassen (offline als Datei, ohne Dienst).
 - **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
-- **Library Health:** gibt es schon (Bibliothek-Tab) – Ausbau: fehlende BPM/Key direkt in der Tabelle eintragen.
+- **Tap-Tempo** auch im Live-Assistenten (unbekannter Track vom Vorgänger-DJ).
 - **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.

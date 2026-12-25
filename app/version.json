@@ -1,13 +1,13 @@
 {
- "web": 19,
+ "web": 20,
  "app": "1.6.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 121559,
-   "sha256": "d2785a38c820255ff55330f75622aec2b757ab4023d101160a027fc29fd8c36e"
+   "size": 122098,
+   "sha256": "8bc46ef8ecff50daf6f4ae51bc2816f31059db4e0eca3834caac4c7ed52244ff"
   },
   {
    "path": "extra.js",
@@ -68,6 +68,12 @@
    "url": "app/tasten.js",
    "size": 2782,
    "sha256": "cdf9a5c36bb2a1946a9bdccc693db19e91966074b423ef09dd0307c33fa0615c"
+  },
+  {
+   "path": "tap.js",
+   "url": "app/tap.js",
+   "size": 8566,
+   "sha256": "91a5cbaee8ea5d6de2045eb4e7533a6731c2ad700447a0db3b4cbd00e34ba175"
   },
   {
    "path": "i18n.js",

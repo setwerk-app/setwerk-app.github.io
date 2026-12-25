@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v24`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v25`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -19,6 +19,13 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-25 – Live-Kiste in Setwerk (auf Finns Wunsch)
+- Neuer Ordner `live-kiste/`: eigenständige Groovebox (eigener Service Worker, eigenes Manifest). Wird außerhalb dieses Repos gebaut, hier nicht von Hand ändern.
+- Zugang nur mit Setwerk-Konto (`live-kiste/gate.js`, gleiche Supabase-Sitzung) oder über Finns persönlichen Link. Im Code steht davon nur die SHA-256-Prüfsumme.
+- Neue Datei `app/kiste.js` (SHELL + `tools/build-version.py`): Tab „Live-Kiste“, Kachel auf Home, Vollbild-Fenster. In der Mac-/Windows-App öffnet sie sich im Browser.
+- `app/sw.js` löscht die Caches `live-kiste-*` nicht mehr mit. SW v25, Englisch in `app/i18n.js`.
+- Offen: Datenschutzerklärung und Nutzungsbedingungen nennen als Konto-Funktionen bisher nur DJ-Schule und „Meine Dateien“.
+
 ### 2026-12-25 – Wunschliste vom Gastgeber (Branch `claude/2026-12-25-wunschliste`, gestapelt auf #20)
 - Neue Datei `app/wunsch.js` (SHELL + `tools/build-version.py`). Gig-Karte → „📨 Wunschliste vom Gastgeber“ (aufklappbar, bleibt nach dem Neuzeichnen offen).
 - **📨 Formular herunterladen**: eigenständige HTML-Datei (DE/EN nach App-Sprache, Setwerk-Optik, kein Internet, keine externen Dateien, Gig-Name/Datum/DJ-Name escaped). Gastgeber trägt Name, Wünsche, No-Gos und besondere Momente ein → „Antwort-Datei speichern“ lädt `…setwerk.json` herunter; zusätzlich Text zum Kopieren, falls Download nicht klappt.

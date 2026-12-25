@@ -15,6 +15,10 @@ document.documentElement.lang='en';
 
 /* ---------- Wörterbuch: Deutsch → English ({n} = Zahl) ---------- */
 const D=new Map(Object.entries({
+// Live-Kiste
+'Melde dich an, um die Live-Kiste zu nutzen':'Sign in to use the Live-Kiste','Live-Kiste öffnen':'Open Live-Kiste','Live-Kiste im Browser öffnen':'Open Live-Kiste in your browser','Beats bauen und live spielen':'Build beats and play live',
+'Eine Techno-Groovebox im Browser: Beats bauen, eigene Songs und Vocals drüberlegen, mit Effekten und Drops live spielen.':'A techno groovebox in your browser: build beats, layer your own songs and vocals, and play live with effects and drops.',
+'Kostenlos mit deinem Setwerk-Konto. Am besten auf einem Tablet im Querformat. Songs und Beats bleiben nur auf deinem Gerät.':'Free with your Setwerk account. Works best on a tablet in landscape (the groovebox itself is in German). Songs and beats stay on your device only.',
 // Gig-Wünsche & No-Gos
 '⭐ Wunschliste':'⭐ Wish list','– kommt garantiert ins Set dieses Gigs':'– guaranteed in this gig’s set','🚫 No-Gos':'🚫 No-gos','– läuft bei diesem Gig nie':'– never plays at this gig',
 'Wunsch-Track suchen …':'Search wish track …','Wunsch-Track für diesen Gig suchen':'Search wish track for this gig','No-Go-Track suchen …':'Search no-go track …','No-Go-Track für diesen Gig suchen':'Search no-go track for this gig',

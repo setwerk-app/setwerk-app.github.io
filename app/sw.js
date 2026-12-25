@@ -1,5 +1,5 @@
 // Setwerk service worker: makes the app installable and fully usable offline.
-const VERSION = 'setwerk-app-v24';
+const VERSION = 'setwerk-app-v25';
 // Adressen, die auf setwerk-app.de umziehen (siehe Navigation unten)
 const MOVED_FROM = ['setwerk-app.github.io'];
 const SHELL = [
@@ -18,6 +18,7 @@ const SHELL = [
   './tasten.js',
   './tap.js',
   './wunsch.js',
+  './kiste.js',
   './version.json',
   './vendor/jspdf.umd.min.js',
   './vendor/supabase.min.js',
@@ -38,7 +39,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== VERSION && !k.startsWith('live-kiste-')) await caches.delete(k); // die Live-Kiste hat ihren eigenen Offline-Speicher
     await self.clients.claim();
   })());
 });

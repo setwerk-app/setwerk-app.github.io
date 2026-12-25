@@ -1,13 +1,13 @@
 {
- "web": 24,
+ "web": 25,
  "app": "1.7.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 124335,
-   "sha256": "31f56f3d0766ae01dd19dd6af3e6087316c3241da9d9ed2874b4210368d1d0a4"
+   "size": 124368,
+   "sha256": "ce1fb196df4f0bdd43f4311f1306df64070f365eaba12176b277940f0ec96e5b"
   },
   {
    "path": "extra.js",
@@ -82,10 +82,16 @@
    "sha256": "ce608e46923c611852b9f05f1fa5fbfc6cf04ebc380f2dc588e6a864fa171acc"
   },
   {
+   "path": "kiste.js",
+   "url": "app/kiste.js",
+   "size": 3613,
+   "sha256": "d507e048b910ed6805017f8bee0a75752cba44b1ef47a2ee46f5282c80ef763d"
+  },
+  {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 79136,
-   "sha256": "ad35809f1fa05f97794165f8b4a189a84b46a24d6823307cc4c835cb30e34e28"
+   "size": 79916,
+   "sha256": "c73ff2a7e78f4917014cce58a23197b44dabd5b002901bc153d6b6c25191935e"
   },
   {
    "path": "manifest.webmanifest",

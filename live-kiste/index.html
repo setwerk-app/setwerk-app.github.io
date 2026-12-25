@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#26282b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Live-Kiste">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<script>if (!/[?&]k=/.test(location.search)) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }</script><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>@font-face{font-family:'Saira Semi Condensed';font-weight:500;font-display:swap;src:url(saira-500.woff2) format('woff2')}@font-face{font-family:'Saira Semi Condensed';font-weight:600;font-display:swap;src:url(saira-600.woff2) format('woff2')}@font-face{font-family:'Saira Semi Condensed';font-weight:700;font-display:swap;src:url(saira-700.woff2) format('woff2')}@font-face{font-family:'Share Tech Mono';font-display:swap;src:url(mono.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:dark;--ink:#eceae4;--dim:#a9a69e;--led:#ff5a3c;--lcd:#ffdcae;--cut:0 1px 0 #ffffff14,inset 0 2px 4px #000a}
@@ -32,7 +32,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[role=slider]:focu
 </style>
 </head>
 <body>
-<main id="box">
+<main id="box" inert>
 <style>
 h1{margin:0;font-size:25px;line-height:1;font-weight:700}h1+p{margin:3px 0 0;font-size:13px;color:var(--dim)}
 .plate{padding:2px 4px 4px;display:flex;justify-content:space-between;align-items:flex-start}
@@ -158,6 +158,7 @@ dialog h2{font-size:23px;margin:0 0 8px;overflow-wrap:anywhere}dialog p{margin:0
   <p>Kommt auf die letzten Patterns, bei 4 Takten also 5 bis 8, und überschreibt die. Danach springt er von allein auf deinen Beat zurück. Jeden Schlag kannst du hinterher auf den Pads ändern.</p>
   <div class="f"><button id="bo" class="pri">Einbauen</button><button id="bx">Abbrechen</button></div></dialog>
 <dialog id="hd"><h2>So spielst du damit</h2>
+  <div class="f"><span id="konto"></span><button id="raus" hidden>Abmelden</button></div>
   <p><b>Beat bauen:</b> Oben einen Kanal antippen (Kick, Rumble, Clap …), dann unten auf den 16 Pads setzen. Mit den Reglern im Kanal passt du den Klang an. Doppeltipp auf einen Regler setzt ihn zurück.</p>
   <p><b>Schneller oder langsamer:</b> Die großen Tasten :2 und ×2 links machen die Hats halb oder doppelt so schnell. Darüber schaltest du auf Snare oder Kick um. Hin und zurück geht nichts verloren.</p>
   <p><b>Kits:</b> Im Display wählst du mit ◀ ▶ das Song-Kit. Dein Beat bleibt dabei stehen. „Kit-Groove“ holt den Original-Groove. Darunter kannst du der gewählten Spur einen Sound aus einem anderen Song oder ein eigenes Sample geben. Kick und Rumble lass am besten vom selben Song.</p>
@@ -417,7 +418,7 @@ $('rec').onclick = async () => {
 const tp = new Map(), ate = new WeakMap(); addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const b = e.target.closest?.('button'); if (b) ate.delete(b); tp.set(e.pointerId, { b, m: tp.size > 0 }); if (tp.size > 1) for (const v of tp.values()) v.m = true; }, true);
 addEventListener('pointercancel', e => tp.delete(e.pointerId), true); addEventListener('pointerup', e => { const v = tp.get(e.pointerId); tp.delete(e.pointerId); if (!v?.b || !v.m || v.b.closest('#pads,#rolls') || v.b.id === 'tap' || document.elementFromPoint(e.clientX, e.clientY)?.closest('button') !== v.b) return; ate.set(v.b, e.timeStamp); v.b.click(); }, true);
 addEventListener('click', e => { const b = e.target.closest?.('button'); if (e.isTrusted && b && e.detail && e.timeStamp - (ate.get(b) ?? -1e9) < 600) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
-addEventListener('keydown', e => { if (e.target.matches('input,select') || document.querySelector('dialog[open]')) return; if (e.code === 'Space') { e.preventDefault(); toggle(); } if (e.key >= '1' && e.key <= '8') pick8(e.key - 1); });
+addEventListener('keydown', e => { if ($('box').inert || e.target.matches('input,select') || document.querySelector('dialog[open]')) return; if (e.code === 'Space') { e.preventDefault(); toggle(); } if (e.key >= '1' && e.key <= '8') pick8(e.key - 1); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume(); }); for (const t of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(t, () => { if (ctx) { if (ctx.state !== 'running') ctx.resume(); unmute(); } }, true); document.addEventListener('gesturestart', e => e.preventDefault());
 
 // Anzeige
@@ -436,6 +437,21 @@ all(); frame(); addEventListener('resize', () => { dirty = true; }); document.fo
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S })); hot?.ready?.(d => { if (d?.S && !E) { merge(JSON.parse(JSON.stringify(d.S))); all(); } });
 }
 </script>
+<style>
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#0d0d0ee6;overflow:auto}#gate[hidden]{display:none}
+#gate>div{width:min(430px,100%);border-radius:14px;padding:22px;background:linear-gradient(170deg,#3a3b3e,#252628 45%,#1c1d1f);box-shadow:0 0 0 3px #0a0a0a,0 24px 70px #000;font-size:16px;line-height:1.4}
+#gate h2{margin:0 0 6px;font-size:25px}#gate p{margin:0 0 14px;color:#cfccc4}#gate [hidden]{display:none}
+#gate input:not([type=checkbox]){width:100%;height:48px;font-size:18px;background:#0c0b0a;border:1px solid #000;border-radius:7px;padding:0 12px;color:var(--lcd);user-select:text;-webkit-user-select:text}#gk{letter-spacing:.3em;text-align:center}
+#gate label{display:flex;gap:10px;margin:14px 0;font-size:15px}#gate label input{flex:none;width:24px;height:24px;margin:0;accent-color:#ff5a3c}#gate a{color:#ffb199}
+#gate .w{width:100%;min-height:48px;font-size:17px;margin-top:10px}#gate .t{background:none;border:0;box-shadow:none;color:#ffb199;text-decoration:underline;padding:0 4px;margin-top:8px;min-height:44px}
+#ge{min-height:22px;margin-top:10px;color:#ff9b6b}
+</style>
+<div id="gate" hidden><div role="dialog" aria-modal="true" aria-labelledby="gh"><h2 id="gh">Live-Kiste</h2>
+<div data-v="mail"><p>Melde dich mit deinem kostenlosen Setwerk-Konto an. Du kriegst einen Code per E-Mail, ein Passwort brauchst du nicht.</p><input type="email" id="gm" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail"><label><input type="checkbox" id="gc"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="../nutzungsbedingungen/" target="_blank">Nutzungsbedingungen</a>. Es gilt die <a href="../datenschutz/" target="_blank">Datenschutzerklärung</a>.</span></label><button id="gs" class="pri w">Code senden</button><button id="gl" class="t">Ich habe einen Zugangslink</button></div>
+<div data-v="code" hidden><p>Gib den Code ein, den wir an <b id="gt"></b> geschickt haben.</p><input id="gk" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" aria-label="Code aus der E-Mail"><button id="gv" class="pri w">Anmelden</button><button id="gb" class="t">Andere E-Mail</button></div>
+<div data-v="link" hidden><p>Füge deinen persönlichen Zugangslink ein.</p><input id="gz" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Zugangslink"><button id="gy" class="pri w">Öffnen</button><button id="gx" class="t">Zurück zur Anmeldung</button></div>
+<div id="ge" role="status"></div></div></div>
+<script src="gate.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

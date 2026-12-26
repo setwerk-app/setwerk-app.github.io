@@ -117,15 +117,55 @@ host.addEventListener('click',e=>{
   else if(el.id==='mcHistClr'){hist=[];try{localStorage.removeItem(HK)}catch(_){}renderMixCheck()}
   else if(el.id==='mcToSet')backToSet(setPos(byId(MC.a),byId(MC.b)));
   else if(d.mcins){const a=byId(MC.a),b=byId(MC.b),c=byId(d.mcins),i=a&&b?setPos(a,b):-1;if(!c||i<0)return;
-    pushUndo();state.set.ids.splice(i,0,c.id);if(state.set.pool&&!state.set.pool.includes(c.id))state.set.pool.push(c.id);
-    if(state.set.chapters)for(const ch of state.set.chapters){if(i>ch.start&&i<=ch.start+ch.n)ch.n++;else if(ch.start>=i)ch.start++}
-    if(state.set.targets&&state.set.targets.length>=i)state.set.targets.splice(i,0,(state.set.targets[i-1]+state.set.targets[i]||c.energy*2)/2);
+    pushUndo();insertAt(i,c);
     openAlt=-1;save();renderSet();backToSet(i,true);
     const ev=evalSet(),s1=Math.round(ev.tx[i-1].total),s2=Math.round(ev.tx[i].total);toast(`🌉 „${c.title}“ eingefügt · Übergänge jetzt ${s1} und ${s2} · ↶ Rückgängig im Set`)}
 });
 // Zurück zum Set-Builder und den Übergang zeigen
 function backToSet(i,flash){goTab('build');requestAnimationFrame(()=>{const tx=$$('#result .tx')[Math.max(0,i-1)];if(!tx)return;tx.scrollIntoView({block:'center',behavior:'smooth'});
   if(flash){const n=$$('#result .tr')[i];if(n){n.classList.add('flash');setTimeout(()=>n.classList.remove('flash'),2200)}}})}
+// Track c an Position i ins Set einfügen (Pool, Kapitel und Energie-Ziele mitziehen)
+function insertAt(i,c){
+  const S=state.set;S.ids.splice(i,0,c.id);if(S.pool&&!S.pool.includes(c.id))S.pool.push(c.id);
+  if(S.chapters)for(const ch of S.chapters){if(i>ch.start&&i<=ch.start+ch.n)ch.n++;else if(ch.start>=i)ch.start++}
+  if(S.targets&&S.targets.length>=i)S.targets.splice(i,0,(S.targets[i-1]+S.targets[i]||c.energy*2)/2);
+}
+/* ===== 🩹 Ganzes Set reparieren: für jeden schwachen Übergang die beste Brücke – alles in einem Rutsch ===== */
+const WEAK=65;
+function repairPlan(){
+  const ev=evalSet();if(!ev)return[];const ids=state.set.ids,used=new Set(ids.map(id=>songKey(byId(id)||{})));const plan=[];
+  ev.tx.forEach((x,k)=>{if(x.total>=WEAK)return;const a=byId(ids[k]),b=byId(ids[k+1]);if(!a||!b)return;
+    const tc=(ev.targets[k]+ev.targets[k+1])/2,tb=ev.targets[k+1]; // mit den echten Energie-Zielen des Sets nachrechnen
+    const o=bridges(a,b,15).filter(o=>!ids.includes(o.t.id)&&!used.has(songKey(o.t))).map(o=>({t:o.t,sc:Math.min(trans(a,o.t,tc).total,trans(o.t,b,tb).total)})).sort((p,q)=>q.sc-p.sc).find(o=>o.sc>=x.total+8);
+    plan.push({k,a,b,old:Math.round(x.total),o});if(o)used.add(songKey(o.t))});
+  return plan;
+}
+function repairBar(){
+  const ev=state.set&&evalSet();if(!ev)return;const n=ev.tx.filter(x=>x.total<WEAK).length,row=$('#result .setlen');if(!row||$('#repairBar'))return;
+  if(!n)return;
+  row.insertAdjacentHTML('afterend',`<div class="setclock" id="repairBar"><b>🩹 ${n===1?'1 schwacher Übergang':n+' schwache Übergänge'}</b><button class="btn sm pri" id="repairGo" title="Für jeden schwachen Übergang einen passenden Brücken-Track vorschlagen">Ganzes Set reparieren</button></div>`);
+}
+function repairModal(){
+  const plan=repairPlan(),fix=plan.filter(p=>p.o),ppt=state.set.ppt||4;
+  const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','repH');
+  const tl=t=>`<b>${esc(t.title)}</b> <span class="muted">${esc(t.artist||'')}</span>`;
+  m.innerHTML=`<div class="card" style="max-width:640px;max-height:88vh;overflow:auto"><h2 id="repH">🩹 Ganzes Set reparieren</h2>
+    <p class="sub">${fix.length?`Für ${fix.length===1?'einen schwachen Übergang':fix.length+' schwache Übergänge'} hat Setwerk einen Brücken-Track gefunden, der zwischen beiden Tracks vermittelt. Hak ab, was rein soll.`:'Für die schwachen Übergänge gibt es in deiner Bibliothek leider keinen Brücken-Track, der es deutlich besser macht. Tipp: ⇄ Alternativen im Set ausprobieren.'}</p>
+    <div class="replist">${plan.map((p,j)=>`<label class="reprow${p.o?'':' dim'}"><input type="checkbox" data-rep="${j}" ${p.o?'checked':'disabled'}><span style="min-width:0"><span class="small muted">Übergang ${p.k+1} → ${p.k+2}</span><br>${tl(p.a)} → ${p.o?`<span class="repbr">🌉 ${tl(p.o.t)}</span> → `:''}${tl(p.b)}</span>
+      <span class="repsc"><b style="color:${scoreColor(p.old)}">${p.old}</b>${p.o?` → <b style="color:${scoreColor(p.o.sc)}">${Math.round(p.o.sc)}</b>`:'<br><span class="small muted">keine Brücke</span>'}</span></label>`).join('')}</div>
+    <div class="small muted" id="repInfo" style="margin-top:10px"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="repNo">Abbrechen</button>${fix.length?'<button class="btn pri" id="repYes">Brücken einfügen</button>':''}</div></div>`;
+  document.body.appendChild(m);const prev=document.activeElement,close=()=>{m.remove();prev&&prev.focus&&prev.focus()};
+  m.onclick=e=>{if(e.target===m)close()};m.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  const info=()=>{const c=m.querySelectorAll('[data-rep]:checked').length;const ri=m.querySelector('#repInfo');ri.textContent=c?`+${c} ${c===1?'Track':'Tracks'} · Set wird ca. ${c*ppt} min länger · ↶ Rückgängig jederzeit möglich`:'Nichts ausgewählt';const y=m.querySelector('#repYes');if(y)y.disabled=!c};
+  m.addEventListener('change',info);info();m.querySelector('#repNo').onclick=close;(m.querySelector('#repYes')||m.querySelector('#repNo')).focus();
+  const y=m.querySelector('#repYes');if(y)y.onclick=()=>{
+    const sel=[...m.querySelectorAll('[data-rep]:checked')].map(c=>plan[+c.dataset.rep]).sort((p,q)=>q.k-p.k);if(!sel.length)return;
+    const before=Math.round(evalSet().score);pushUndo();for(const p of sel)insertAt(p.k+1,p.o.t);
+    openAlt=-1;save();renderSet();close();const ev=evalSet(),left=ev.tx.filter(x=>x.total<WEAK).length;
+    toast(`🩹 ${sel.length} ${sel.length===1?'Brücke':'Brücken'} eingefügt · Set-Score ${before} → ${Math.round(ev.score)}${left?` · noch ${left} schwach`:''} · ↶ Rückgängig im Set`)};
+}
+$('#result').addEventListener('click',e=>{if(e.target.closest('#repairGo')){e.stopPropagation();repairModal()}});
 // Im Set: schwache Übergänge bekommen „🌉 Brücke suchen“
 function bridgeButtons(){
   const ev=state.set&&evalSet();if(!ev)return;
@@ -133,7 +173,7 @@ function bridgeButtons(){
     tx.insertAdjacentHTML('beforeend',`<button class="btn sm txbridge" data-mcbridge="${k+1}" title="Brücken-Tracks und Mix-Tipp für diesen Übergang">🌉 Brücke suchen</button>`)});
 }
 const _renderSet=renderSet;
-renderSet=function(){const r=_renderSet.apply(this,arguments);bridgeButtons();return r};
+renderSet=function(){const r=_renderSet.apply(this,arguments);bridgeButtons();repairBar();return r};
 $('#result').addEventListener('click',e=>{const b=e.target.closest('[data-mcbridge]');if(!b||!state.set)return;e.stopPropagation();
   const i=+b.dataset.mcbridge,ids=state.set.ids;MC.a=ids[i-1];MC.b=ids[i];MC.qa=MC.qb='';goTab('live');
   requestAnimationFrame(()=>{renderMixCheck();$('#mixCheck').scrollIntoView({block:'start',behavior:'smooth'})})});

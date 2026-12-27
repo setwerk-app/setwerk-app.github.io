@@ -95,31 +95,61 @@ function openImport(gid){
 function closeImport(){if(IM){IM.el.remove();IM=null}}
 function showResult(r){
   const g=state.gigs.find(x=>x.id===IM.gid);if(!g)return;
-  const B=new Set(),tracks=state.tracks.filter(t=>t.title);
+  const tracks=state.tracks.filter(t=>t.title);
   const W=r.wish.map(l=>matchLine(l,tracks)).filter(Boolean),N=r.nogo.map(l=>matchLine(l,tracks)).filter(Boolean);
-  IM.res={r,W,N};
-  const row=(x,k,i)=>`<label class="wirow ${x.t?'':'miss'}"><input type="checkbox" data-wi="${k}:${i}" ${x.t?'checked':'disabled'}><span><span class="muted">${esc(x.line)}</span><br>${x.t?`→ <b>${esc(x.t.artist)} – ${esc(x.t.title)}</b>`:`<span class="wino">✗ ${L('nicht in deiner Bibliothek')}</span>`}</span></label>`;
+  [...W,...N].forEach(x=>x.on=!!x.t);
+  IM.res={r,W,N};IM.pick=null;drawResult();
+}
+function pickResults(q){
+  const tracks=state.tracks.filter(t=>t.title);if(!norm(q))return[];
+  const res=tracks.map(t=>({t,sc:Math.max(sim(q,t.artist+' '+t.title),sim(q,t.title))})).filter(o=>o.sc>.25).sort((x,y)=>y.sc-x.sc);const seen=new Set(),out=[];
+  for(const o of res){const k=typeof songKey==='function'?songKey(o.t):o.t.id;if(seen.has(k))continue;seen.add(k);out.push(o.t);if(out.length>=6)break}return out;
+}
+function pickHtml(key,q){
+  const res=pickResults(q);
+  return`<div class="wipick"><input type="search" id="wiQ" data-wq="${key}" value="${esc(q)}" placeholder="${L('Track suchen: Titel oder Artist')}" autocomplete="off" aria-label="${L('Track suchen: Titel oder Artist')}" style="width:100%">
+    <div class="wipres" id="wiPres">${pickList(key,res)}</div></div>`;
+}
+function pickList(key,res){
+  return(res.length?res.map(t=>`<button type="button" class="wipopt" data-wset="${key}|${t.id}"><b>${esc(t.title)}</b> <span class="muted">${esc(t.artist||'')}</span>${t.key?` <span class="small muted">${esc(t.key)}</span>`:''}</button>`).join(''):`<div class="small muted" style="padding:6px 2px">${L('Kein passender Track gefunden')}</div>`)
+    +`<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm" data-wset="${key}|">${L('✗ Nicht zuordnen')}</button><button type="button" class="btn sm" data-wpickx="1">${L('Fertig')}</button></div>`;
+}
+function drawResult(){
+  const g=state.gigs.find(x=>x.id===IM.gid),{r,W,N}=IM.res;if(!g)return;
+  const row=(x,k,i)=>{const key=k+':'+i,open=IM.pick===key;
+    return`<div class="wirow ${x.t?'':'miss'}"><input type="checkbox" data-wi="${key}" ${x.on?'checked':''} ${x.t?'':'disabled'} aria-label="${esc(x.line)}"><span style="min-width:0;flex:1"><span class="muted">${esc(x.line)}</span><br>${x.t?`→ <b>${esc(x.t.artist)} – ${esc(x.t.title)}</b>${x.manual?` <span class="small muted">(${L('von dir gewählt')})</span>`:''}`:`<span class="wino">✗ ${L('nicht in deiner Bibliothek')}</span>`}
+      ${open?pickHtml(key,x.q??x.line):''}</span>${open?'':`<button type="button" class="btn sm" data-wpick="${key}" title="${L('Anderen Track aus deiner Bibliothek wählen')}">${x.t?L('✎ Ändern'):L('🔎 Zuordnen')}</button>`}</div>`};
   const other=r.gig&&r.gig!==g.id?`<div class="hintbox">⚠️ Die Datei gehört zum Gig „${esc(r.gigName)}“ – sie wird trotzdem hier übernommen.</div>`:'';
   IM.el.querySelector('#wiRes').innerHTML=`${other}<div class="small muted" style="margin:10px 0 6px">${r.from?`Von ${esc(r.from)} · `:''}⭐ ${W.filter(x=>x.t).length}/${W.length} Wünsche gefunden · 🚫 ${N.filter(x=>x.t).length}/${N.length} No-Gos gefunden</div>
     <div class="wilist">${W.length?`<h3>⭐ Wünsche</h3>${W.map((x,i)=>row(x,'w',i)).join('')}`:''}${N.length?`<h3 style="margin-top:12px">🚫 No-Gos</h3>${N.map((x,i)=>row(x,'n',i)).join('')}`:''}${r.moments?`<h3 style="margin-top:12px">💬 Momente</h3><div class="small" style="white-space:pre-wrap">${esc(r.moments)}</div>`:''}</div>
-    <div class="small muted" style="margin-top:10px">Nicht gefundene Songs und Momente kommen in die Notizen des Gigs – so hast du sie beim Vorbereiten im Blick.</div>
+    <div class="small muted" style="margin-top:10px">Falsch erkannt? Mit „✎ Ändern“ wählst du selbst den richtigen Track. Nicht gefundene Wünsche kommen auf die 🛒 Einkaufsliste des Gigs, Momente in die Notizen.</div>
     <div class="row" style="justify-content:flex-end;gap:6px;margin-top:12px"><button class="btn" data-wix="1">Abbrechen</button><button class="btn pri" id="wiApply">✓ In den Gig übernehmen</button></div>`;
+  if(IM.pick){const q=IM.el.querySelector('#wiQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
 function apply(){
   const g=state.gigs.find(x=>x.id===IM.gid),{r,W,N}=IM.res;if(!g)return closeImport();
-  const on=(k,i)=>IM.el.querySelector(`[data-wi="${k}:${i}"]`)?.checked;
   const must=new Set(g.must||[]),ban=new Set(g.ban||[]);let nw=0,nb=0;
-  W.forEach((x,i)=>{if(x.t&&on('w',i)&&!must.has(x.t.id)){must.add(x.t.id);ban.delete(x.t.id);nw++}});
-  N.forEach((x,i)=>{if(x.t&&on('n',i)&&!ban.has(x.t.id)&&!must.has(x.t.id)){ban.add(x.t.id);nb++}});
+  W.forEach(x=>{if(x.t&&x.on&&!must.has(x.t.id)){must.add(x.t.id);ban.delete(x.t.id);nw++}});
+  N.forEach(x=>{if(x.t&&x.on&&!ban.has(x.t.id)&&!must.has(x.t.id)){ban.add(x.t.id);nb++}});
   g.must=[...must];g.ban=[...ban];
   const missW=W.filter(x=>!x.t).map(x=>x.line),missN=N.filter(x=>!x.t).map(x=>x.line),parts=[];
-  if(missW.length)parts.push(`📨 ${L('Wünsche, nicht in der Bibliothek')}: ${missW.join(' · ')}`);
+  if(missW.length){const m=new Set((g.wishMissing||[]).map(norm)),add=missW.filter(l=>!m.has(norm(l)));g.wishMissing=[...(g.wishMissing||[]),...add].slice(0,200)}
   if(missN.length)parts.push(`📨 ${L('No-Gos, nicht in der Bibliothek')}: ${missN.join(' · ')}`);
   if(r.moments)parts.push(`💬 ${L('Momente')}: ${r.moments.replace(/\s*\n\s*/g,' · ')}`);
   if(parts.length){const add=parts.join('\n');if(!(g.notes||'').includes(add))g.notes=((g.notes||'').trim()+(g.notes?'\n':'')+add).slice(0,6000)}
   g.wishFrom=r.from||g.wishFrom||'';
   save();closeImport();if(typeof gEdit!=='undefined'&&gEdit===g.id&&typeof fillGigForm==='function')fillGigForm(g);renderExtras();if(state.set&&state.set.gigId===g.id)renderSet();
-  toast(`📨 ${nw} Wünsche und ${nb} No-Gos übernommen${missW.length+missN.length?` · ${missW.length+missN.length} nicht in der Bibliothek (siehe Notizen)`:''}`);
+  toast(`📨 ${nw} Wünsche und ${nb} No-Gos übernommen${missW.length?` · ${missW.length} auf der Einkaufsliste`:''}`);
+}
+/* ---------- 🛒 Einkaufsliste: Wünsche, die noch nicht in der Bibliothek sind ---------- */
+function shopState(g){ // prüft bei jedem Zeichnen neu – gekaufte und importierte Songs werden automatisch erkannt
+  const tracks=state.tracks.filter(t=>t.title),miss=[],found=[];
+  for(const l of g.wishMissing||[]){const x=matchLine(l,tracks);(x&&x.t?found:miss).push({line:l,t:x&&x.t})}
+  return{miss,found};
+}
+function shopText(g,miss){
+  const d=g.date?new Date(g.date+'T12:00').toLocaleDateString(EN?'en-GB':'de-DE'):'';
+  return`🛒 ${L('Einkaufsliste')} – ${g.name||'Gig'}${d?' ('+d+')':''}\n${g.wishFrom?L('Wünsche von')+' '+g.wishFrom+'\n':''}\n${miss.map(x=>'☐ '+x.line).join('\n')}\n`;
 }
 function readText(txt){const r=parseReply(txt);if(!r){toast(L('Keine Setwerk-Wunschliste erkannt'));return}showResult(r)}
 
@@ -128,17 +158,38 @@ const wishOpen=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('wibox')&&d.dataset.gid){d.open?wishOpen.add(d.dataset.gid):wishOpen.delete(d.dataset.gid)}},true);
 window.wishBox=g=>`<details class="wibox" data-gid="${g.id}" ${wishOpen.has(g.id)?'open':''} style="margin-top:2px"><summary style="margin:4px 0">📨 Wunschliste vom Gastgeber${g.wishFrom?` · ${esc(g.wishFrom)}`:''}</summary>
   <div class="small muted" style="margin:2px 0 8px">Formular herunterladen und dem Brautpaar/Gastgeber schicken (läuft ohne Internet). Die Antwort-Datei hier importieren – Setwerk findet die Songs in deiner Bibliothek.</div>
-  <div class="row" style="gap:6px"><button class="btn sm" data-wdl="${g.id}">📨 Formular herunterladen</button><button class="btn sm" data-wim="${g.id}">📥 Antwort importieren</button></div></details>`;
+  <div class="row" style="gap:6px"><button class="btn sm" data-wdl="${g.id}">📨 Formular herunterladen</button><button class="btn sm" data-wim="${g.id}">📥 Antwort importieren</button></div>${shopHtml(g)}</details>`;
+function shopHtml(g){
+  if(!(g.wishMissing||[]).length)return'';const{miss,found}=shopState(g);
+  return`<div class="wishop">${found.length?`<div class="wifound">✅ <b>${found.length===1?L('1 Wunsch ist jetzt in deiner Bibliothek'):found.length+' '+L('Wünsche sind jetzt in deiner Bibliothek')}</b>: ${found.map(x=>esc(x.t.artist+' – '+x.t.title)).join(' · ')} <button class="btn sm pri" data-wfound="${g.id}">${L('⭐ Als Wünsche übernehmen')}</button></div>`:''}
+    ${miss.length?`<div class="row" style="justify-content:space-between;gap:6px;margin-top:8px"><b>🛒 ${miss.length===1?L('1 Song fehlt noch'):miss.length+' '+L('Songs fehlen noch')}</b><span class="row" style="gap:6px"><button class="btn sm" data-wbuy="${g.id}">${L('⬇ Einkaufsliste')}</button><button class="btn sm" data-wcopy="${g.id}">${L('📋 Kopieren')}</button><button class="btn sm" data-wclr="${g.id}" title="${L('Einkaufsliste leeren')}" aria-label="${L('Einkaufsliste leeren')}">✕</button></span></div>
+    <ul class="wishlist">${miss.map(x=>`<li>${esc(x.line)}</li>`).join('')}</ul>`:''}</div>`;
+}
 document.addEventListener('click',e=>{
   const dl=e.target.closest('[data-wdl]');if(dl){const g=state.gigs.find(x=>x.id===dl.dataset.wdl);if(!g)return;
     download(`${L('Wunschliste')}-${fileSlug(g.name)||'gig'}.html`,formHtml(g),'text/html');toast(L('📨 Formular gespeichert – jetzt dem Gastgeber schicken (z. B. per WhatsApp oder E-Mail)'));return}
   const im=e.target.closest('[data-wim]');if(im){openImport(im.dataset.wim);return}
+  const sh=e.target.closest('[data-wbuy],[data-wcopy],[data-wclr],[data-wfound]');if(sh){const d=sh.dataset,g=state.gigs.find(x=>x.id===(d.wbuy||d.wcopy||d.wclr||d.wfound));if(!g)return;const{miss,found}=shopState(g);
+    if(d.wbuy){download(`${L('Einkaufsliste').replace(/\s+/g,'-')}-${fileSlug(g.name)||'gig'}.txt`,shopText(g,miss),'text/plain');toast(L('🛒 Einkaufsliste gespeichert'))}
+    else if(d.wcopy){const t=shopText(g,miss);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(L('📋 Einkaufsliste kopiert')),()=>{download(`${L('Einkaufsliste').replace(/\s+/g,'-')}-${fileSlug(g.name)||'gig'}.txt`,t,'text/plain')})}
+    else if(d.wclr){if(!sh.dataset.sure){sh.dataset.sure=1;sh.textContent=L('Leeren?');return}g.wishMissing=[];save();renderExtras();toast(L('🛒 Einkaufsliste geleert'))}
+    else if(d.wfound){const must=new Set(g.must||[]),ban=new Set(g.ban||[]);found.forEach(x=>{must.add(x.t.id);ban.delete(x.t.id)});g.must=[...must];g.ban=[...ban];
+      const done=new Set(found.map(x=>x.line));g.wishMissing=(g.wishMissing||[]).filter(l=>!done.has(l));save();renderExtras();if(state.set&&state.set.gigId===g.id)renderSet();toast(`⭐ ${found.length} ${L('Wünsche übernommen')}`)}
+    return}
   if(!IM)return;
   if(e.target===IM.el||e.target.closest('[data-wix]'))return closeImport();
+  const pk=e.target.closest('[data-wpick]');if(pk){IM.pick=pk.dataset.wpick;drawResult();return}
+  if(e.target.closest('[data-wpickx]')){IM.pick=null;drawResult();return}
+  const st=e.target.closest('[data-wset]');if(st){const[key,id]=st.dataset.wset.split('|'),[k,i]=key.split(':'),x=IM.res[k==='w'?'W':'N'][+i];
+    x.t=id?state.tracks.find(t=>t.id===id)||null:null;x.manual=!!x.t;x.on=!!x.t;IM.pick=null;drawResult();return}
   if(e.target.closest('#wiApply'))return apply();
 });
-document.addEventListener('change',e=>{if(IM&&e.target.id==='wiFile'){const f=e.target.files[0];if(!f)return;if(f.size>2e6)return toast(L('Datei zu groß'));f.text().then(readText)}});
-document.addEventListener('input',e=>{if(IM&&e.target.id==='wiText'){const v=e.target.value;if(/"setwerk"\s*:\s*"wishlist"/.test(v))readText(v)}});
-document.addEventListener('keydown',e=>{if(IM&&e.key==='Escape'){e.preventDefault();closeImport()}},true);
+document.addEventListener('change',e=>{if(IM&&e.target.dataset&&e.target.dataset.wi){const[k,i]=e.target.dataset.wi.split(':');IM.res[k==='w'?'W':'N'][+i].on=e.target.checked}
+  if(IM&&e.target.id==='wiFile'){const f=e.target.files[0];if(!f)return;if(f.size>2e6)return toast(L('Datei zu groß'));f.text().then(readText)}});
+document.addEventListener('input',e=>{if(IM&&e.target.id==='wiQ'){const key=e.target.dataset.wq,[k,i]=key.split(':');IM.res[k==='w'?'W':'N'][+i].q=e.target.value;IM.el.querySelector('#wiPres').innerHTML=pickList(key,pickResults(e.target.value));return}
+  if(IM&&e.target.id==='wiText'){const v=e.target.value;if(/"setwerk"\s*:\s*"wishlist"/.test(v))readText(v)}});
+document.addEventListener('keydown',e=>{if(!IM)return;
+  if(e.key==='Escape'){e.preventDefault();if(IM.pick){IM.pick=null;drawResult()}else closeImport()}
+  else if(e.key==='Enter'&&e.target.id==='wiQ'){e.preventDefault();IM.el.querySelector('.wipopt')?.click()}},true);
 window.SetwerkWish={formHtml,parseReply,matchLine,openImport};
 })();

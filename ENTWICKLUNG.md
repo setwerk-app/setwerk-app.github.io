@@ -20,6 +20,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-27 – Reels 12–14
+- `marketing/reels/12-echo-out.html` (Tipp: Echo-Out in 4 Schritten + Übergangs-Check/Brücken), `13-warmup-peak.html` (Tipp: Warm-up vs. Peak-Time, 3 Fehler + Energiekurven „Stetiger Aufbau“/„Peak Time“), `14-wunschliste.html` (Feature: Wunschliste vom Brautpaar → Must-Plays/No-Gos).
+- Captions, Hashtags und Posting-Plan (Di 29.12./Mi–Do 30./31.12./Sa 2.1.) in `marketing/TEXTE.md`. App-Code unverändert.
+
 ### 2026-12-25 – Anmelden mit Passwort & Registrieren
 - Konto-Fenster mit zwei Reitern **Einloggen / Registrieren** (E-Mail + Passwort, Auge zum Anzeigen, Wiederholung, Alter/AGB-Haken beim Registrieren).
 - Registrieren über `signUp`; ist in Supabase „Confirm email“ an, folgt der Schritt „E-Mail bestätigen“ (Code `type:'signup'` oder Link).

@@ -632,3 +632,27 @@ fillGigForm(null);renderChapters();renderExtras();renderHome();
 if(state.set)renderSet();
 // Hash links (#build, #gigs …) once all tabs exist
 (()=>{const t=location.hash.slice(1);if(t)goTab(t)})();
+
+/* ================= ♿ Fenster (Modals): Fokus bleibt drin, kehrt danach zurück ================= */
+(()=>{
+  const SEL='.modal:not([hidden]),.booth',FOC='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"]),summary';
+  const stack=[]; // {el, back}
+  const visible=el=>el.isConnected&&!el.hidden&&getComputedStyle(el).display!=='none';
+  const focusables=el=>[...el.querySelectorAll(FOC)].filter(x=>x.offsetParent!==null||x===document.activeElement);
+  let lastOut=null; // zuletzt fokussiertes Element außerhalb aller Fenster (Fenster fokussieren oft sofort ihr erstes Feld)
+  document.addEventListener('focusin',e=>{if(!e.target.closest(SEL))lastOut=e.target},true);
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,a,[tabindex]');if(b&&!b.closest(SEL))lastOut=b},true);
+  function opened(el){if(stack.some(x=>x.el===el))return;const a=document.activeElement,back=a&&a!==document.body&&!el.contains(a)?a:lastOut;
+    const key=back?[...back.attributes].find(a=>a.name.startsWith('data-')||a.name==='id'):null;stack.push({el,back,sel:key?`[${key.name}="${CSS.escape(key.value)}"]`:null});if(!el.getAttribute('role'))el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+    if(!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')){const h=el.querySelector('h2,h3');if(h){if(!h.id)h.id='dlg'+Math.random().toString(36).slice(2,8);el.setAttribute('aria-labelledby',h.id)}}
+    requestAnimationFrame(()=>{if(!visible(el)||el.contains(document.activeElement))return;const f=focusables(el),first=f.find(x=>x.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))||f.find(x=>!/✕|×/.test(x.textContent))||f[0];if(first)first.focus({preventScroll:true});else{el.tabIndex=-1;el.focus({preventScroll:true})}})}
+  function closedCheck(){for(let k=stack.length-1;k>=0;k--){const x=stack[k];if(visible(x.el))continue;stack.splice(k,1);const b=x.back;
+    if(b)setTimeout(()=>{const a=document.activeElement,t=b.isConnected?b:(x.sel&&document.querySelector(x.sel));if(t&&!t.disabled&&t.offsetParent!==null&&(!a||a===document.body||!a.isConnected||x.el.contains(a)))t.focus({preventScroll:true})},0)}}
+  const scan=()=>{document.querySelectorAll(SEL).forEach(el=>{if(visible(el))opened(el)});closedCheck()};
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!stack.length)return;const top=stack[stack.length-1].el;if(!visible(top))return;
+    const f=focusables(top);if(!f.length){e.preventDefault();return}const i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}},true);
+  scan();
+})();
+

@@ -20,7 +20,7 @@
   function openKiste(){
     if(win)return;if(typeof stopBlend==='function')stopBlend();if(typeof pAudio!=='undefined')pAudio.pause();
     win=document.createElement('div');win.style.cssText='position:fixed;inset:0;z-index:9999;background:#0d0d0e';
-    win.innerHTML='<iframe src="../live-kiste/" title="Live-Kiste" allow="autoplay; screen-wake-lock" style="width:100%;height:100%;border:0;display:block"></iframe>';
+    win.innerHTML='<iframe src="../live-kiste/index.html" title="Live-Kiste" allow="autoplay; screen-wake-lock" style="width:100%;height:100%;border:0;display:block"></iframe>';
     document.body.appendChild(win);document.documentElement.style.overflow='hidden';win.firstChild.focus();
   }
   function closeKiste(){if(!win)return;win.remove();win=null;document.documentElement.style.overflow='';renderKiste();const o=$('#kOpen');if(o)o.focus()}

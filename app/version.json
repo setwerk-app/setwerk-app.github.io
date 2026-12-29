@@ -1,5 +1,5 @@
 {
- "web": 33,
+ "web": 34,
  "app": "2.0.0",
  "minShell": "1.6.0",
  "files": [
@@ -84,8 +84,8 @@
   {
    "path": "kiste.js",
    "url": "app/kiste.js",
-   "size": 3770,
-   "sha256": "4310e69fa451354b9ae235893001e39c2bef0842e16cf1fec45e50703785feef"
+   "size": 3780,
+   "sha256": "169d755a076706eaa575dd45d0b9408278690c0e6ee4efeb8888cdd908058414"
   },
   {
    "path": "i18n.js",

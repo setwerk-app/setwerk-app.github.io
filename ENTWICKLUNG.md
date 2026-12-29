@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v27`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v31`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,32 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-29 – Downloads direkt von setwerk-app.de
+- Problem: Das GitHub-Release „2.0.0“ wurde ohne Dateien veröffentlicht → `releases/latest/download/…` lieferte 404, die Download-Knöpfe gingen ins Leere.
+- Lösung: Installer liegen jetzt in `download/` (Windows aus dem Build vom 25.12., Mac pkg/dmg aus dem unveränderten 1.6.0-Build; beide holen sich die aktuellen Web-Inhalte per Auto-Update). Links in `index.html`, `en/index.html`, `README.md` zeigen auf `https://setwerk-app.de/download/…`.
+- Bei einem künftigen Release die Dateien in `download/` ersetzen (oder wieder auf GitHub-Releases umstellen, sobald dort Dateien hängen).
+
+### 2026-12-29 – ♿ Fokus in Fenstern & 🏁 Set-Ende im Booth-Modus
+- **Alle Fenster** (`.modal`, auch `#installHelp` per `hidden`, und der Booth-Modus) bekommen zentral in `extra.js` `role=dialog`, `aria-modal` und eine Überschrift als `aria-labelledby`; der Fokus springt beim Öffnen ins Fenster, **Tab/Shift+Tab bleiben drin**, und nach dem Schließen kehrt er zum auslösenden Knopf zurück (auch wenn der Knopf beim Neuzeichnen ersetzt wurde – Wiederfinden über `data-*`/`id`).
+- **Booth-Modus:** Ist im Live-Tab „⏱ Ende um“ gesetzt, zeigt die Kopfzeile „🏁 01:00 · Set passt“ / „Set 12 min zu lang“ / „noch 8 min Platz“ / „Zeit ist um“ (Restzeit vs. restliche Set-Länge, ±5 min = passt), aktualisiert sich jede Sekunde.
+
+### 2026-12-28 – ⏱ Set-Ende im Live-Assistenten
+- Neue Karte **„⏱ Set-Ende“** im Live-Tab: „Ende um“ eintragen (oder per Knopf das Ende des heutigen Gigs übernehmen: Beginn + Länge; nach Mitternacht zählt der Gig vom Vortag bis 8 Uhr).
+- Zeigt **„⏳ Noch 1:49 h · ca. 27 Tracks“** (Trackanzahl aus der Durchschnittslänge der gespielten Tracks, sonst Minuten pro Track aus dem Set-Builder) und aktualisiert sich alle 20 s.
+- Letzte 20 min: **„🏁 Endspurt“** mit „🔥 Mit Knall enden“ / „🌙 Sanft ausklingen“ (setzt die Energie-Richtung der Vorschläge); letzte 5 min: „Letzter Track!“; danach „⏰ Zeit ist um – seit X min“.
+- **+15 min** verlängert spontan, ✕ entfernt das Ende. Gespeichert in `state.live.end`. Basiert auf PR #28.
+
+### 2026-12-27 – Wunschliste: selbst zuordnen & 🛒 Einkaufsliste
+- Import-Fenster: jede Zeile hat **„✎ Ändern“** bzw. bei nicht gefundenen Songs **„🔎 Zuordnen“** – Suchfeld mit den 6 besten Treffern aus der Bibliothek (Enter nimmt den ersten, Escape schließt), „✗ Nicht zuordnen“. Gewählte Treffer sind als „von dir gewählt“ markiert.
+- Nicht gefundene Wünsche landen nicht mehr in den Notizen, sondern als `g.wishMissing` auf der **🛒 Einkaufsliste** in der Gig-Karte (Wunschliste-Bereich): „⬇ Einkaufsliste“ (.txt mit ☐), „📋 Kopieren“, „✕“ (mit Rückfrage) leeren.
+- Wird ein fehlender Song später gekauft und importiert, erkennt die Gig-Karte das automatisch: **„✅ 1 Wunsch ist jetzt in deiner Bibliothek · ⭐ Als Wünsche übernehmen“**.
+- No-Gos ohne Treffer und Momente kommen weiter in die Notizen. Basiert auf PR #27 (Branch `claude/2026-12-26-set-reparieren`).
+
+### 2026-12-26 – 🩹 Ganzes Set reparieren
+- Im Set-Builder erscheint unter „⏱ Länge“ die Leiste **„🩹 N schwache Übergänge · Ganzes Set reparieren“**, sobald ein Übergang unter 65 liegt.
+- Fenster: für jeden schwachen Übergang der beste Brücken-Track (mit den echten Energie-Zielen des Sets nachgerechnet, mind. +8 Punkte, kein Song doppelt, „Nicht spielen“ wird beachtet), alter → neuer Wert, Häkchen zum Abwählen, Hinweis „+N Tracks · ca. X min länger“.
+- „Brücken einfügen“ fügt alles in einem Schritt ein (Kapitel, Energie-Ziele, Pool werden mitgezogen) – ein ↶ Rückgängig macht alles zurück. Einfügen-Logik als `insertAt()` mit dem einzelnen „🌉 Im Set einfügen“ geteilt.
+- Fenster mit Escape schließbar, Fokus kehrt zurück. DE/EN, Desktop + Handy getestet.
 ### 2026-12-27 – Reels 12–14
 - `marketing/reels/12-echo-out.html` (Tipp: Echo-Out in 4 Schritten + Übergangs-Check/Brücken), `13-warmup-peak.html` (Tipp: Warm-up vs. Peak-Time, 3 Fehler + Energiekurven „Stetiger Aufbau“/„Peak Time“), `14-wunschliste.html` (Feature: Wunschliste vom Brautpaar → Must-Plays/No-Gos).
 - Captions, Hashtags und Posting-Plan (Di 29.12./Mi–Do 30./31.12./Sa 2.1.) in `marketing/TEXTE.md`. App-Code unverändert.
@@ -211,13 +237,11 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
-- **Gigs:** Wunschliste – nicht gefundene Wünsche als Einkaufsliste exportieren; manuelle Zuordnung im Import („anderen Track wählen“).
-- **Übergangs-Check:** „Ganzes Set reparieren“ – für alle schwachen Übergänge nacheinander Brücken vorschlagen.
+- **Gigs:** Wunschliste – Einkaufsliste mit Kauf-Links (Beatport/Bandcamp-Suche als reine Links, ohne Dienst) – nur nach Rückfrage bei Finn.
+- **Set reparieren:** zusätzlich „Tausch statt Einfügen“ anbieten (⇄ Alternative, wenn das Set nicht länger werden soll).
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
-- **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
-- **Barrierefreiheit:** Modals mit Fokusfalle und Fokus-Rückgabe (Track-Editor, Set-Doktor, Hinweise).
 - **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).
 
 ## Offene Baustellen / Beobachtungen

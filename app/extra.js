@@ -327,6 +327,31 @@ function liveSuggest(){
   for(const x of sourceTracks().filter(t=>t.id!==cur.id&&!played.has(t.id)&&t.bpm>0&&!playedSongs.has(songKey(t))).map(t=>({t,x:trans(cur,t,tg)})).sort((a,b)=>b.x.total-a.x.total)){const k=songKey(x.t);if(seen.has(k))continue;seen.add(k);out.push(x);if(out.length>=12)break}
   return out;
 }
+/* ---------- ⏱ Set-Ende im Live-Assistenten: Restzeit, Tracks übrig, Endspurt ---------- */
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function liveRemain(L){const m=/^(\d{1,2}):(\d{2})$/.exec(L.end||'');if(!m)return null;const now=new Date(),n=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  let d=((+m[1])*60+(+m[2])-n)%1440;if(d>720)d-=1440;if(d<-720)d+=1440;return d}
+function liveAvgMin(L){const byId=new Map(state.tracks.map(t=>[t.id,t])),ds=L.hist.map(id=>byId.get(id)).filter(t=>t&&t.dur>60).map(t=>t.dur/60);
+  return ds.length>=3?Math.min(8,Math.max(2.5,ds.reduce((a,b)=>a+b,0)/ds.length)):(state.set&&state.set.ppt)||4}
+function todayGigEnd(){const d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),y=new Date(d-864e5),isoY=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  const g=(state.gigs||[]).find(g=>(g.date===iso||(g.date===isoY&&d.getHours()<8))&&/^\d{1,2}:\d{2}$/.test(g.time||'')&&g.len>0);if(!g)return null;const[h,mi]=g.time.split(':').map(Number);return{g,end:hm(h*60+mi+ +g.len)}}
+function liveClockInner(){
+  const L=state.live,r=liveRemain(L);
+  if(r==null){const ge=todayGigEnd();return`<div class="small muted">Wann ist dein Set zu Ende? Setwerk zeigt dir die Restzeit und wie viele Tracks noch reinpassen.</div>${ge?`<button class="btn sm" data-lendset="${ge.end}" style="margin-top:8px">📅 Ende vom Gig „${esc(ge.g.name)}“: ${ge.end}</button>`:''}`}
+  const avg=liveAvgMin(L),left=r>0?Math.max(1,Math.round(r/avg)):0,hh=Math.floor(Math.abs(r)/60),mm=Math.floor(Math.abs(r)%60),dur=hh?`${hh}:${String(mm).padStart(2,'0')} h`:`${mm} min`;
+  const big=r<=0?`<div class="lclock bad">⏰ Zeit ist um${r<-1?` – seit ${dur}`:''}</div>`:`<div class="lclock${r<=5?' bad':r<=20?' mid':''}">⏳ Noch ${dur} <span>· ca. ${left===1?'1 Track':left+' Tracks'}</span></div>`;
+  const tip=r<=0?'<div class="small" style="margin-top:6px">Verlängern? Oder jetzt den letzten Track ausspielen. 🙏</div>'
+    :r<=5?'<div class="small" style="margin-top:6px">🏁 <b>Letzter Track!</b> Such dir einen Closer, den alle kennen – danach ist Schluss.</div>'
+    :r<=20?`<div class="small" style="margin-top:6px">🏁 <b>Endspurt.</b> Wie willst du enden?</div><div class="chips" style="margin-top:6px"><button class="chip ${L.dir==='boost'?'on':''}" data-ldir="boost">🔥 Mit Knall enden</button><button class="chip ${L.dir==='down'?'on':''}" data-ldir="down">🌙 Sanft ausklingen</button></div>`:'';
+  return big+tip;
+}
+function liveClock(){
+  const L=state.live;
+  return`<div class="card" id="lClockCard"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">⏱ Set-Ende</h3>
+    <span class="row" style="gap:6px"><label class="small muted" for="lEnd">Ende um</label><input type="time" id="lEnd" value="${esc(L.end||'')}" style="width:auto">${L.end?`<button class="btn sm" data-lendadd="15" title="Set spontan um 15 Minuten verlängern">+15 min</button><button class="btn sm" id="lEndClr" title="Set-Ende entfernen" aria-label="Set-Ende entfernen">✕</button>`:''}</span></div>
+    <div id="lClock" aria-live="polite" style="margin-top:8px">${liveClockInner()}</div></div>`;
+}
+setInterval(()=>{const el=$('#lClock');if(el&&state.live&&state.live.end&&$('nav button.on')?.dataset.tab==='live'&&!el.closest('.card').contains(document.activeElement)){el.innerHTML=liveClockInner();}},20000);
 function liveSet(id){const L=state.live;L.cur=id;if(L.hist[L.hist.length-1]!==id)L.hist.push(id);liveQ='';save();renderLive()}
 function renderLive(){
   const L=state.live,byId=new Map(state.tracks.map(t=>[t.id,t])),cur=liveCur(byId),box=$('#live');
@@ -342,6 +367,7 @@ function renderLive(){
     ${cur?`<div class="livecur"><div class="small muted">LÄUFT GERADE${cur.ext?' · 🎧 NICHT IN DEINER BIBLIOTHEK':''}</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(cur.title)}</div>${cur.ext?'':`<div class="muted">${esc(cur.artist)} · ${esc(cur.genre||'')}</div>`}
       <div class="row" style="margin-top:10px"><b>${cur.bpm.toFixed(1)} BPM</b>${keyHtml(cur.key)}${eHtml(cur.energy)}${cur.ext?'<button class="btn sm" id="lxEdit">✏️ Ändern</button>':`<button class="btn sm ${fileFor(cur)?'':'dim'}" data-lplay="${cur.id}">▶</button>`}</div></div>
     <div class="card"><h3>Wohin soll die Energie?</h3><div class="chips">${DIRS.map(([id,l])=>`<button class="chip ${L.dir===id?'on':''}" data-ldir="${id}">${l}</button>`).join('')}</div></div>`:''}
+    ${liveClock()}
     <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Gespielt (${L.hist.length})</h3><div class="row" style="gap:6px"><button class="btn sm" id="lToSet" ${L.hist.length>1?'':'disabled'}>Als Set übernehmen</button><button class="btn sm" id="lClear" ${L.hist.length||L.cur?'':'disabled'}>Leeren</button></div></div>
       ${L.hist.length?`<div class="row" style="margin-top:8px"><button class="btn sm" id="lUndo" title="Letzten gespielten Track zurücknehmen (Taste ⌫)">↶ Letzten zurücknehmen</button></div>`:''}
       <div style="margin-top:8px;max-height:260px;overflow:auto">${L.hist.map((id,i)=>{const t=byId.get(id);return t?`<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">${i+1}.</span> ${esc(t.artist)} – ${esc(t.title)} <span class="muted">· ${t.key||'?'} · ${Math.round(t.bpm)}</span></div>`:''}).join('')||'<div class="small muted">Noch nichts gespielt.</div>'}</div></div>
@@ -365,6 +391,9 @@ $('#live').addEventListener('click',e=>{const el=e.target.closest('[data-lset],[
     const L=state.live;L.ext={bpm:Math.round(v*10)/10,key:$('#lxKey').value,energy:+$('#lxE').value||6,title:$('#lxTitle').value.trim()};L.cur=EXT_ID;extOpen=false;extTaps=[];save();renderLive();toast('🎧 Fremder Track gesetzt – hier sind deine Anschluss-Tracks');return}
   if(d.lset)liveSet(d.lset);
   else if(d.ldir){state.live.dir=d.ldir;save();renderLive()}
+  else if(d.lendset){state.live.end=d.lendset;save();renderLive();toast(`⏱ Set-Ende ${d.lendset} gesetzt`)}
+  else if(d.lendadd){const L=state.live,m=/^(\d{1,2}):(\d{2})$/.exec(L.end||'');if(!m)return;L.end=hm((+m[1])*60+(+m[2])+ +d.lendadd);save();renderLive();toast(`⏱ Verlängert – neues Ende ${L.end}`)}
+  else if(el.id==='lEndClr'){delete state.live.end;save();renderLive()}
   else if(d.lplay)playTrack(d.lplay);
   else if(el.id==='lUndo'){const L=state.live;if(L.cur===EXT_ID){L.cur=L.hist[L.hist.length-1]||null;save();renderLive();return}const t=state.tracks.find(x=>x.id===L.hist[L.hist.length-1]);L.hist.pop();L.cur=L.hist[L.hist.length-1]||null;save();renderLive();if(t)toast(`↶ „${t.title}“ zurückgenommen`)}
   else if(el.id==='lClear')armed(el,()=>{state.live={cur:null,hist:[],dir:state.live.dir};save();renderLive()},'Leeren?');
@@ -522,6 +551,7 @@ function renderHome(){
 $('#home').addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-hopen],[data-hgig]');if(!el)return;const d=el.dataset;
   if(d.go){if(d.go==='lib'&&!state.tracks.length)toast('Tipp: Ohne eigene Bibliothek kannst du die Demo laden');goTab(d.go)}
   else if(d.hopen)openSet(d.hopen);else if(d.hgig)buildForGig(d.hgig)});
+$('#live').addEventListener('change',e=>{if(e.target.id!=='lEnd')return;const v=e.target.value;if(/^\d{1,2}:\d{2}$/.test(v))state.live.end=v;else delete state.live.end;save();renderLive()});
 $('#home').addEventListener('change',e=>{if(e.target.id==='homeName'){state.brand.dj=e.target.value.trim();save();renderHome()}});
 
 /* ================= Versionen, Neuigkeiten, Updates, Newsletter ================= */
@@ -602,3 +632,27 @@ fillGigForm(null);renderChapters();renderExtras();renderHome();
 if(state.set)renderSet();
 // Hash links (#build, #gigs …) once all tabs exist
 (()=>{const t=location.hash.slice(1);if(t)goTab(t)})();
+
+/* ================= ♿ Fenster (Modals): Fokus bleibt drin, kehrt danach zurück ================= */
+(()=>{
+  const SEL='.modal:not([hidden]),.booth',FOC='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"]),summary';
+  const stack=[]; // {el, back}
+  const visible=el=>el.isConnected&&!el.hidden&&getComputedStyle(el).display!=='none';
+  const focusables=el=>[...el.querySelectorAll(FOC)].filter(x=>x.offsetParent!==null||x===document.activeElement);
+  let lastOut=null; // zuletzt fokussiertes Element außerhalb aller Fenster (Fenster fokussieren oft sofort ihr erstes Feld)
+  document.addEventListener('focusin',e=>{if(!e.target.closest(SEL))lastOut=e.target},true);
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,a,[tabindex]');if(b&&!b.closest(SEL))lastOut=b},true);
+  function opened(el){if(stack.some(x=>x.el===el))return;const a=document.activeElement,back=a&&a!==document.body&&!el.contains(a)?a:lastOut;
+    const key=back?[...back.attributes].find(a=>a.name.startsWith('data-')||a.name==='id'):null;stack.push({el,back,sel:key?`[${key.name}="${CSS.escape(key.value)}"]`:null});if(!el.getAttribute('role'))el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+    if(!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')){const h=el.querySelector('h2,h3');if(h){if(!h.id)h.id='dlg'+Math.random().toString(36).slice(2,8);el.setAttribute('aria-labelledby',h.id)}}
+    requestAnimationFrame(()=>{if(!visible(el)||el.contains(document.activeElement))return;const f=focusables(el),first=f.find(x=>x.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))||f.find(x=>!/✕|×/.test(x.textContent))||f[0];if(first)first.focus({preventScroll:true});else{el.tabIndex=-1;el.focus({preventScroll:true})}})}
+  function closedCheck(){for(let k=stack.length-1;k>=0;k--){const x=stack[k];if(visible(x.el))continue;stack.splice(k,1);const b=x.back;
+    if(b)setTimeout(()=>{const a=document.activeElement,t=b.isConnected?b:(x.sel&&document.querySelector(x.sel));if(t&&!t.disabled&&t.offsetParent!==null&&(!a||a===document.body||!a.isConnected||x.el.contains(a)))t.focus({preventScroll:true})},0)}}
+  const scan=()=>{document.querySelectorAll(SEL).forEach(el=>{if(visible(el))opened(el)});closedCheck()};
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!stack.length)return;const top=stack[stack.length-1].el;if(!visible(top))return;
+    const f=focusables(top);if(!f.length){e.preventDefault();return}const i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}},true);
+  scan();
+})();
+

@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v28`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v29`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,12 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-27 – Wunschliste: selbst zuordnen & 🛒 Einkaufsliste
+- Import-Fenster: jede Zeile hat **„✎ Ändern“** bzw. bei nicht gefundenen Songs **„🔎 Zuordnen“** – Suchfeld mit den 6 besten Treffern aus der Bibliothek (Enter nimmt den ersten, Escape schließt), „✗ Nicht zuordnen“. Gewählte Treffer sind als „von dir gewählt“ markiert.
+- Nicht gefundene Wünsche landen nicht mehr in den Notizen, sondern als `g.wishMissing` auf der **🛒 Einkaufsliste** in der Gig-Karte (Wunschliste-Bereich): „⬇ Einkaufsliste“ (.txt mit ☐), „📋 Kopieren“, „✕“ (mit Rückfrage) leeren.
+- Wird ein fehlender Song später gekauft und importiert, erkennt die Gig-Karte das automatisch: **„✅ 1 Wunsch ist jetzt in deiner Bibliothek · ⭐ Als Wünsche übernehmen“**.
+- No-Gos ohne Treffer und Momente kommen weiter in die Notizen. Basiert auf PR #27 (Branch `claude/2026-12-26-set-reparieren`).
+
 ### 2026-12-26 – 🩹 Ganzes Set reparieren
 - Im Set-Builder erscheint unter „⏱ Länge“ die Leiste **„🩹 N schwache Übergänge · Ganzes Set reparieren“**, sobald ein Übergang unter 65 liegt.
 - Fenster: für jeden schwachen Übergang der beste Brücken-Track (mit den echten Energie-Zielen des Sets nachgerechnet, mind. +8 Punkte, kein Song doppelt, „Nicht spielen“ wird beachtet), alter → neuer Wert, Häkchen zum Abwählen, Hinweis „+N Tracks · ca. X min länger“.
@@ -213,7 +219,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
   5. Finn erinnern: neue Domain in Supabase als erlaubte Redirect-URL eintragen; Impressum/Datenschutz nur auf ausdrücklichen Wunsch ändern.
 
 ## Ideenliste (nächste Durchläufe)
-- **Gigs:** Wunschliste – nicht gefundene Wünsche als Einkaufsliste exportieren; manuelle Zuordnung im Import („anderen Track wählen“).
+- **Gigs:** Wunschliste – Einkaufsliste mit Kauf-Links (Beatport/Bandcamp-Suche als reine Links, ohne Dienst) – nur nach Rückfrage bei Finn.
 - **Set reparieren:** zusätzlich „Tausch statt Einfügen“ anbieten (⇄ Alternative, wenn das Set nicht länger werden soll).
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
 - **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 12 – Echo-Out: der Notausgang für jeden Übergang</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.wave{position:absolute;left:28px;right:28px;height:120px;display:flex;align-items:center;gap:3px}
+.wave i{flex:1;border-radius:3px;background:#4ea9ec;display:block}
+.wlab{position:absolute;left:28px;font-size:14px;font-weight:850;letter-spacing:.12em;color:#9aa2b5}
+.bpm{position:absolute;left:28px;right:28px;top:470px;display:flex;justify-content:space-between;align-items:center}
+.bpm .card{padding:16px 20px;text-align:center;width:46%}.bpm b{font-size:44px;font-weight:900;letter-spacing:-.03em;display:block}
+.bpm span{font-size:15px;color:#9aa2b5;font-weight:700}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.step .n{flex:none;width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#ff5c39,#ffb238);color:#1a0c05;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.step b{font-size:24px;letter-spacing:-.02em}.step div div{font-size:18px;color:#9aa2b5;margin-top:4px;line-height:1.35}
+.chk{position:absolute;left:28px;right:28px;top:250px;padding:20px 22px}
+.chk .row{display:flex;gap:16px;align-items:center}
+.score{width:86px;height:86px;border-radius:50%;border:5px solid #ff5470;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.score b{font-size:32px;color:#ff5470;line-height:1}.score span{font-size:12px;color:#9aa2b5;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <div style="font-size:80px" id="h1i">🚪</div>
+    <h1 style="font-size:58px;margin-top:6px" id="h1a">124 → 140 BPM?<br><span class="g">Kein Problem.</span></h1>
+    <div class="sub" style="font-size:24px;margin-top:20px;font-weight:700" id="h1b">Der Notausgang jedes DJs: der Echo-Out.</div>
+  </div>
+  <!-- 2 Problem -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Das Problem</span></div>
+    <h1 style="position:absolute;left:28px;right:28px;top:146px;font-size:38px" id="h2">Manche Tracks lassen sich<br><span class="bad">nicht überblenden.</span></h1>
+    <div class="bpm" id="bp"><div class="card"><span>TRACK A</span><b>124</b><span>BPM · 8A</span></div><div style="font-size:34px">⚡</div><div class="card"><span>TRACK B</span><b class="bad">140</b><span>BPM · 3B</span></div></div>
+    <div class="sub" style="position:absolute;left:28px;right:28px;top:300px;font-size:23px;font-weight:700;line-height:1.4" id="s2">Zu großer Tempo-Sprung, Tonarten beißen sich – lang überblenden klingt nach Unfall. 💥</div>
+  </div>
+  <!-- 3 Echo -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">So klingt der Echo-Out</span></div>
+    <div class="wlab" style="top:150px">TRACK A</div><div class="wave" id="wA" style="top:170px"></div>
+    <div class="wlab" style="top:320px">TRACK B</div><div class="wave" id="wB" style="top:340px"></div>
+    <div style="position:absolute;left:28px;right:28px;top:500px;font-size:26px;font-weight:850;line-height:1.3" id="s3">A hallt aus <span class="sub" style="font-weight:600">– echo … echo … echo –</span><br><span class="good">und B startet frisch auf der Eins.</span></div>
+  </div>
+  <!-- 4 Anleitung -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">In 4 Schritten</span></div>
+    <div style="position:absolute;left:28px;right:28px;top:150px">
+      <div class="step" id="st0"><div class="n">1</div><div><b>Echo auf ½ oder 1 Beat</b><div>Feedback eher hoch, Dry/Wet ca. 50 %.</div></div></div>
+      <div class="step" id="st1"><div class="n">2</div><div><b>Am Ende einer Phrase</b><div>Echo auf der letzten Eins von A einschalten.</div></div></div>
+      <div class="step" id="st2"><div class="n">3</div><div><b>Fader von A zu</b><div>Das Echo läuft weiter und klingt aus.</div></div></div>
+      <div class="step" id="st3"><div class="n">4</div><div><b>B auf der Eins starten</b><div>Am besten mit Intro oder Drop. Fertig. 🔥</div></div></div>
+    </div>
+  </div>
+  <!-- 5 Setwerk -->
+  <div class="l" id="L5">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:38px" id="h5"><span class="g">Setwerk zeigt dir,<br>wo's schwierig wird.</span></h1>
+      <div class="sub" style="font-size:18px;margin-top:10px" id="s5">Übergangs-Check für jeden Wechsel im Set:</div>
+    </div>
+    <div class="card chk" id="ck"><div class="row"><div class="score"><b>38</b><span>SCHWIERIG</span></div>
+      <div style="font-size:21px;font-weight:800;line-height:1.3">⚠️ Schwieriger Übergang<br><span class="sub" style="font-size:17px;font-weight:600">kurz und knackig wechseln – z. B. per Echo-Out</span></div></div>
+      <div class="pills"><span class="pill" style="border-color:#ff5470">⏱ BPM +12,9 %</span><span class="pill" style="border-color:#ff5470">🔑 8A → 3B</span></div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #2a3040;font-size:19px;line-height:1.4" id="ck2">🌉 <b>Oder:</b> Setwerk schlägt dir einen <b class="g">Brücken-Track</b> vor, der zwischen beiden vermittelt.</div></div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=20,N=48;
+const mk=id=>{$(id).innerHTML=Array.from({length:N},(_,i)=>`<i style="height:${30+60*Math.abs(Math.sin(i*1.7)*Math.cos(i*.37))}%"></i>`).join('');return[...$(id).children]};
+const A=mk('wA'),B=mk('wB');B.forEach(i=>i.style.background='#a37bf2');
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3,t);
+  if(lt>=0){pop('h1i',0,lt);appear('h1a',.15,lt);appear('h1b',.9,lt)}
+  lt=scene('L2',3,7,t);
+  if(lt>=0){appear('h2',0,lt);appear('s2',.5,lt);pop('bp',.9,lt)}
+  lt=scene('L3',7,11.2,t);
+  if(lt>=0){
+    const head=clamp((lt-.3)/2.6)*N,cut=Math.floor(N*.5);
+    A.forEach((b,i)=>{let o=i<head?1:.18;if(i>=cut){const k=i-cut,beat=Math.floor(k/4),inb=k%4;o=i<head?(inb===0?Math.pow(.62,beat):.06):.06}b.style.opacity=o});
+    B.forEach((b,i)=>{b.style.opacity=i>=cut+12&&i<head?1:.12});
+    appear('s3',1.6,lt);
+  }
+  lt=scene('L4',11.2,15.4,t);
+  if(lt>=0){for(let k=0;k<4;k++)slide('st'+k,.15+k*.55,lt)}
+  lt=scene('L5',15.4,17.8,t);
+  if(lt>=0){appear('h5',0,lt);appear('s5',.25,lt);appear('ck',.45,lt);appear('ck2',1.1,lt)}
+  renderCta(t,17.8,TOTAL,'Übergangs-Check, Mix-Tipps und Brücken-Tracks für dein Set.');
+}
+</script></body></html>

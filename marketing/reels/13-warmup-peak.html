@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 13 – Warm-up vs. Peak-Time</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.vs{position:absolute;left:28px;right:28px;top:150px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{padding:18px 16px}
+.col h2{margin:0 0 4px;font-size:26px;letter-spacing:-.03em}
+.col .t{font-size:14px;font-weight:800;letter-spacing:.1em;color:#9aa2b5}
+.row2{margin-top:16px}.row2 .k{font-size:13px;font-weight:850;letter-spacing:.12em;color:#9aa2b5}.row2 .v{font-size:21px;font-weight:800;margin-top:3px;line-height:1.25}
+.meter{height:12px;border-radius:6px;background:#ffffff14;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;border-radius:6px}
+.mist{position:absolute;left:28px;right:28px;top:150px}
+.mist .it{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;border:1px solid #2a3040;background:#151922;margin-bottom:14px}
+.mist .it b{font-size:22px}.mist .it div div{font-size:17px;color:#9aa2b5;margin-top:4px;line-height:1.35}
+.curve{position:absolute;left:28px;right:28px;top:250px;padding:18px}
+.opt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.opt span{border:1.5px solid #2a3040;border-radius:999px;padding:7px 13px;font-weight:800;font-size:15px;color:#9aa2b5;background:#0d0f14}
+.opt span.on{border-color:#ffb238;color:#fff;background:#ff5c3922}
+svg text{font:700 12px Inter,system-ui,sans-serif;fill:#9aa2b5}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1" style="display:flex;flex-direction:column;justify-content:center;padding:0 34px">
+    <h1 style="font-size:58px" id="h1a">Du spielst<br>den <span class="g">Opener</span>…</h1>
+    <h1 style="font-size:58px;margin-top:10px" id="h1b">…und knallst<br>gleich die Hits raus? 🙈</h1>
+    <div class="sub" style="font-size:24px;margin-top:22px;font-weight:700" id="h1c">Warm-up ist eine eigene Kunst.</div>
+  </div>
+  <!-- 2 Vergleich -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Warm-up vs. Peak-Time</span></div>
+    <div class="vs">
+      <div class="card col" id="c0"><div class="t">🌅 WARM-UP</div><h2>Raum füllen</h2>
+        <div class="row2"><div class="k">TEMPO</div><div class="v">118–124 BPM</div></div>
+        <div class="row2"><div class="k">ENERGIE</div><div class="meter"><i id="m0" style="background:#4ea9ec"></i></div></div>
+        <div class="row2"><div class="k">TRACKS</div><div class="v">Groove, Deep, wenig Vocals</div></div>
+        <div class="row2"><div class="k">ZIEL</div><div class="v">Leute ankommen lassen</div></div></div>
+      <div class="card col" id="c1"><div class="t">🔥 PEAK-TIME</div><h2>Abriss</h2>
+        <div class="row2"><div class="k">TEMPO</div><div class="v">126–135+ BPM</div></div>
+        <div class="row2"><div class="k">ENERGIE</div><div class="meter"><i id="m1" style="background:linear-gradient(90deg,#ff5c39,#ffb238)"></i></div></div>
+        <div class="row2"><div class="k">TRACKS</div><div class="v">Hymnen, Drops, Hits</div></div>
+        <div class="row2"><div class="k">ZIEL</div><div class="v">Hände hoch 🙌</div></div></div>
+    </div>
+  </div>
+  <!-- 3 Fehler -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">Die 3 Warm-up-Fehler</span></div>
+    <div class="mist">
+      <div class="it" id="f0"><div style="font-size:30px">❌</div><div><b>Zu früh zu laut</b><div>Der Headliner hat dann keine Luft mehr nach oben.</div></div></div>
+      <div class="it" id="f1"><div style="font-size:30px">❌</div><div><b>Die Hits verbrennen</b><div>Die großen Tracks gehören dem Peak – nicht 21 Uhr.</div></div></div>
+      <div class="it" id="f2"><div style="font-size:30px">❌</div><div><b>Gegen den leeren Floor</b><div>Lies den Raum: erst Groove, dann langsam aufbauen.</div></div></div>
+      <div class="it" id="f3" style="border-color:#3ddc97"><div style="font-size:30px">✅</div><div><b class="good">Langsam steigern</b><div>Jeder Track ein kleines bisschen mehr Energie.</div></div></div>
+    </div>
+  </div>
+  <!-- 4 Setwerk -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;right:28px;top:110px">
+      <h1 style="font-size:38px" id="h4"><span class="g">Sag Setwerk,<br>welcher Slot es ist.</span></h1>
+      <div class="sub" style="font-size:18px;margin-top:10px" id="s4">Energiekurve wählen – das Set passt sich an:</div>
+    </div>
+    <div class="card curve" id="cv">
+      <div class="opt"><span id="o0">🌅 Stetiger Aufbau</span><span id="o1">🔥 Peak Time</span></div>
+      <svg viewBox="0 0 460 230" width="100%" style="display:block"><line x1="30" y1="200" x2="450" y2="200" stroke="#2a3040"/><line x1="30" y1="20" x2="30" y2="200" stroke="#2a3040"/>
+        <text x="30" y="222">Set-Start</text><text x="395" y="222">Ende</text><text x="0" y="28">⚡10</text>
+        <path id="cp" fill="none" stroke="url(#gr)" stroke-width="6" stroke-linecap="round"/><g id="dots"></g>
+        <defs><linearGradient id="gr"><stop offset="0" stop-color="#ff5c39"/><stop offset="1" stop-color="#ffb238"/></linearGradient></defs></svg>
+      <div style="font-size:18px;line-height:1.4;margin-top:8px" id="cvt"></div>
+    </div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=20;
+const F={build:t=>.08+.92*t,peak:t=>.72+.28*Math.sin(Math.min(1,t*1.5)*Math.PI/2)-(t>.85?(t-.85)*1.2:0)};
+const pt=(f,t)=>[30+420*t,200-175*f(t)];
+function curve(mix){const f=t=>(1-mix)*F.build(t)+mix*F.peak(t);let d='';for(let i=0;i<=40;i++){const[x,y]=pt(f,i/40);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  $('cp').setAttribute('d',d);$('dots').innerHTML=Array.from({length:12},(_,i)=>{const[x,y]=pt(f,i/11);return`<circle cx="${x}" cy="${y}" r="6" fill="#151922" stroke="#ffb238" stroke-width="3"/>`}).join('')}
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3.4,t);
+  if(lt>=0){appear('h1a',0,lt);pop('h1b',.9,lt);appear('h1c',1.8,lt)}
+  lt=scene('L2',3.4,8.4,t);
+  if(lt>=0){slide('c0',.1,lt);slide('c1',.35,lt,60);$('m0').style.width=(35*ease((lt-.8)/1))+'%';$('m1').style.width=(95*ease((lt-1.1)/1))+'%'}
+  lt=scene('L3',8.4,13.2,t);
+  if(lt>=0){for(let k=0;k<4;k++)slide('f'+k,.15+k*.75,lt)}
+  lt=scene('L4',13.2,17.6,t);
+  if(lt>=0){appear('h4',0,lt);appear('s4',.25,lt);appear('cv',.45,lt);
+    const mix=inout((lt-2.3)/.8);curve(mix);$('o0').className=mix<.5?'on':'';$('o1').className=mix>=.5?'on':'';
+    $('cvt').innerHTML=mix<.5?'🌅 <b>Opener:</b> Setwerk baut die Energie Track für Track auf.':'🔥 <b>Peak-Slot:</b> hoch einsteigen, oben bleiben.'}
+  renderCta(t,17.6,TOTAL,'Sets mit der richtigen Energiekurve – für jeden Slot.');
+}
+</script></body></html>

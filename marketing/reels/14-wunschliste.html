@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Reel 14 – Wunschliste vom Brautpaar</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+.chat{position:absolute;left:28px;right:28px;top:150px}
+.bub{max-width:82%;padding:14px 18px;border-radius:20px;font-size:21px;line-height:1.35;margin-bottom:12px}
+.bub.in{background:#232a38;border-bottom-left-radius:6px}
+.bub.me{background:#1f5c45;margin-left:auto;border-bottom-right-radius:6px}
+.bub small{display:block;font-size:13px;color:#9aa2b5;margin-top:4px}
+.form{position:absolute;left:28px;right:28px;top:150px;padding:20px 20px;background:#fbf8f3;color:#2b2620;border-radius:22px;box-shadow:0 24px 60px #000a}
+.form h2{margin:0;font-size:28px;letter-spacing:-.02em}.form .sm{font-size:14px;color:#7a7066;margin-top:4px}
+.form .lab{font-size:15px;font-weight:800;margin:14px 0 6px}
+.form .box{border:1.5px solid #ddd3c6;border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.5;min-height:44px;background:#fff}
+.form .btn{margin-top:14px;display:inline-block;background:#2b2620;color:#fff;border-radius:999px;padding:11px 20px;font-weight:800;font-size:17px}
+.match{position:absolute;left:28px;right:28px;top:240px;padding:18px}
+.mr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #2a3040;font-size:18px}
+.mr:last-child{border-bottom:0}
+.mr .cb{flex:none;width:24px;height:24px;border-radius:7px;background:#ff5c39;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;margin-top:2px}
+.mr .cb.x{background:#3a4152}
+.mr .o{color:#9aa2b5;font-size:15px}
+.res{position:absolute;left:28px;right:28px;top:240px}
+.res .card{padding:18px 20px;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.res b{font-size:23px}.res div div{font-size:16px;color:#9aa2b5;margin-top:3px}
+</style></head><body><div id="s">
+  <!-- 1 Hook -->
+  <div class="l" id="L1">
+    <div class="chat">
+      <div class="bub in" id="b0">Hi! Hier unsere Musikwünsche 💍<small>Brautpaar · 21:14</small></div>
+      <div class="bub in" id="b1">📷 Screenshot · 📷 Screenshot · 🎤 Sprachnachricht 3:42<small>21:15</small></div>
+      <div class="bub in" id="b2">Ach ja, und KEIN Schlager!! 😅<small>21:16</small></div>
+    </div>
+    <h1 style="position:absolute;left:28px;right:28px;top:560px;font-size:50px" id="h1">Kennst du? 😩<br><span class="g">Geht viel einfacher.</span></h1>
+  </div>
+  <!-- 2 Formular -->
+  <div class="l" id="L2">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">1 · Formular schicken</span></div>
+    <div class="form" id="fm"><h2>🎶 Musikwünsche</h2><div class="sm">Hochzeit Lena &amp; Tom · funktioniert ohne Internet</div>
+      <div class="lab">⭐ Diese Songs wünschen wir uns</div><div class="box" id="fw"></div>
+      <div class="lab">🚫 Bitte auf keinen Fall spielen</div><div class="box" id="fn"></div>
+      <div class="lab">💬 Besondere Momente</div><div class="box" id="fmo"></div>
+      <div class="btn" id="fb">💾 Antwort-Datei speichern</div></div>
+  </div>
+  <!-- 3 Import -->
+  <div class="l" id="L3">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">2 · Antwort importieren</span></div>
+    <h1 style="position:absolute;left:28px;right:28px;top:146px;font-size:36px" id="h3">Setwerk findet die Songs<br><span class="g">in deiner Bibliothek.</span></h1>
+    <div class="card match" id="mt">
+      <div class="mr" id="r0"><div class="cb">✓</div><div><span class="o">perfect – ed sheeran</span><br>→ <b>Ed Sheeran – Perfect</b></div></div>
+      <div class="mr" id="r1"><div class="cb">✓</div><div><span class="o">September von Earth Wind &amp; Fire</span><br>→ <b>Earth, Wind &amp; Fire – September</b></div></div>
+      <div class="mr" id="r2"><div class="cb">✓</div><div><span class="o">Mr Brightside</span><br>→ <b>The Killers – Mr. Brightside</b></div></div>
+      <div class="mr" id="r3"><div class="cb x">🚫</div><div><span class="o">Schlager</span><br><span class="bad">→ No-Go, kommt in die Notizen</span></div></div>
+    </div>
+  </div>
+  <!-- 4 Ergebnis -->
+  <div class="l" id="L4">
+    <div style="position:absolute;left:28px;top:96px"><span class="tag">3 · Set bauen</span></div>
+    <h1 style="position:absolute;left:28px;right:28px;top:146px;font-size:34px" id="h4">Wünsche: <span class="g">garantiert drin.</span><br>No-Gos: garantiert nicht.</h1>
+    <div class="res" style="top:300px">
+      <div class="card" id="e0"><div style="font-size:36px">⭐</div><div><b>Must-Plays im Set</b><div>Setwerk baut das Set um eure Wünsche herum.</div></div></div>
+      <div class="card" id="e1"><div style="font-size:36px">🚫</div><div><b>No-Gos bleiben draußen</b><div>Auch bei Alternativen und im Live-Assistenten.</div></div></div>
+      <div class="card" id="e2"><div style="font-size:36px">🔒</div><div><b>Ohne Cloud, ohne Dienst</b><div>Eine Datei hin, eine zurück – per WhatsApp oder Mail.</div></div></div>
+    </div>
+  </div>
+</div>
+<script>
+chrome();
+const TOTAL=20;
+const W='Ed Sheeran – Perfect\nSeptember von Earth Wind & Fire\nMr Brightside',NG='Schlager',MO='Einzug: Perfect 🥹';
+const typ=(id,txt,lt,t0,dur)=>{const n=Math.floor(clamp((lt-t0)/dur)*txt.length);$(id).innerHTML=txt.slice(0,n).replace(/&/g,'&amp;').replace(/\n/g,'<br>')+(n>0&&n<txt.length?'▍':'')};
+function render(t){
+  renderChrome(t,TOTAL);
+  let lt=scene('L1',0,3.6,t);
+  if(lt>=0){pop('b0',0,lt);pop('b1',.5,lt);pop('b2',1,lt);appear('h1',1.7,lt)}
+  lt=scene('L2',3.6,8.6,t);
+  if(lt>=0){appear('fm',0,lt);typ('fw',W,lt,.5,2.1);typ('fn',NG,lt,2.7,.5);typ('fmo',MO,lt,3.3,.7);const e=pop('fb',4.1,lt);if(lt<4.1)$('fb').style.opacity=.35}
+  lt=scene('L3',8.6,13.2,t);
+  if(lt>=0){appear('h3',0,lt);appear('mt',.3,lt);for(let k=0;k<4;k++)slide('r'+k,.7+k*.6,lt)}
+  lt=scene('L4',13.2,17.6,t);
+  if(lt>=0){appear('h4',0,lt);for(let k=0;k<3;k++)slide('e'+k,.4+k*.55,lt)}
+  renderCta(t,17.6,TOTAL,'Wunschliste für Hochzeiten & Feiern – direkt im Gig.');
+}
+</script></body></html>

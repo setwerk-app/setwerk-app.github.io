@@ -46,6 +46,9 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - Fenster: für jeden schwachen Übergang der beste Brücken-Track (mit den echten Energie-Zielen des Sets nachgerechnet, mind. +8 Punkte, kein Song doppelt, „Nicht spielen“ wird beachtet), alter → neuer Wert, Häkchen zum Abwählen, Hinweis „+N Tracks · ca. X min länger“.
 - „Brücken einfügen“ fügt alles in einem Schritt ein (Kapitel, Energie-Ziele, Pool werden mitgezogen) – ein ↶ Rückgängig macht alles zurück. Einfügen-Logik als `insertAt()` mit dem einzelnen „🌉 Im Set einfügen“ geteilt.
 - Fenster mit Escape schließbar, Fokus kehrt zurück. DE/EN, Desktop + Handy getestet.
+### 2026-12-27 – Reels 12–14
+- `marketing/reels/12-echo-out.html` (Tipp: Echo-Out in 4 Schritten + Übergangs-Check/Brücken), `13-warmup-peak.html` (Tipp: Warm-up vs. Peak-Time, 3 Fehler + Energiekurven „Stetiger Aufbau“/„Peak Time“), `14-wunschliste.html` (Feature: Wunschliste vom Brautpaar → Must-Plays/No-Gos).
+- Captions, Hashtags und Posting-Plan (Di 29.12./Mi–Do 30./31.12./Sa 2.1.) in `marketing/TEXTE.md`. App-Code unverändert.
 
 ### 2026-12-25 – Anmelden mit Passwort & Registrieren
 - Konto-Fenster mit zwei Reitern **Einloggen / Registrieren** (E-Mail + Passwort, Auge zum Anzeigen, Wiederholung, Alter/AGB-Haken beim Registrieren).

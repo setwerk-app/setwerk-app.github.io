@@ -264,3 +264,48 @@ Drei neue Reels, 9:16, je 19 s, ohne Ton. **Sound beim Posten in Instagram/TikTo
 - Reel 9: *Beat's on point but it still sounds off? That's phrasing. 32 bars = one phrase – start track B on the one of a phrase. Setwerk tells you when for every transition. 👉 link in bio* #phrasing #djtips #djtutorial #beatmatching #djtok
 - Reel 10: *USB dead, gig in 10 minutes. Spare stick, headphone adapter, cables, power strip, backup playlist, earplugs. Setwerk gives every gig its own packing list. 👉 link in bio* #djlife #djgear #gigprep #mobiledj #djtok
 - Reel 11: *Your set, just better: Set Doctor, Booth Mode, Set Story – free with an account in Setwerk. 👉 link in bio* #djtools #djsoftware #djset #newfeature #djtok
+
+## 🎬 Reels Woche 2026-12-27 (`marketing/reels/12–14`)
+
+Drei neue Reels im Format 9:16, je 20 s lang und ohne Ton. **Den Sound wählst du beim Posten in Instagram/TikTok aus** (House-/Techno-Instrumental). Das erste Bild ist der Hook und taugt als Cover. Neu rendern: `node marketing/reels/render.js 12-echo-out 13-warmup-peak 14-wunschliste`.
+
+**Reel 12 – Echo-Out** (`12-echo-out.mp4`) · *Tipp-Video, gut zum Speichern*
+> 124 → 140 BPM? Kein Problem. 🚪
+> Manche Tracks lassen sich nicht überblenden. Dann hilft der Echo-Out:
+> 1️⃣ Echo auf ½ oder 1 Beat, Feedback eher hoch.
+> 2️⃣ Am Ende einer Phrase einschalten.
+> 3️⃣ Fader von A zu, das Echo klingt aus.
+> 4️⃣ B auf der Eins starten.
+> 📌 Speichern! Setwerk zeigt dir im Übergangs-Check, wo's schwierig wird, und schlägt Brücken-Tracks vor. 👉 Link in Bio
+>
+> #echoout #djtips #djtutorial #djtransitions #djanfänger #djlernen #mixingtips #controllerdj #djtok #djlife
+
+**Reel 13 – Warm-up vs. Peak-Time** (`13-warmup-peak.mp4`) · *Tipp-Video*
+> Du spielst den Opener … und knallst gleich die Hits raus? 🙈
+> Warm-up: 118–124 BPM, Groove, Leute ankommen lassen. Peak-Time: 126–135+, Hymnen, Hände hoch.
+> Die 3 Warm-up-Fehler: zu früh zu laut, die Hits verbrennen, gegen den leeren Floor spielen. Besser: langsam steigern.
+> In Setwerk wählst du die Energiekurve für deinen Slot, und das Set passt sich an. 👉 Link in Bio
+>
+> #warmup #peaktime #djtips #openingset #djset #djlife #clubdj #djanfänger #djtok #technodj
+
+**Reel 14 – Wunschliste vom Brautpaar** (`14-wunschliste.mp4`) · *Feature-Video, ideal für Hochzeits-DJs*
+> Screenshots, Sprachnachrichten, „KEIN Schlager!!“ 😩 Geht viel einfacher:
+> 1️⃣ Formular aus Setwerk ans Brautpaar schicken (läuft ohne Internet).
+> 2️⃣ Antwort importieren: Setwerk findet die Songs in deiner Bibliothek.
+> 3️⃣ Set bauen: Wünsche sind garantiert drin, No-Gos garantiert nicht.
+> Ohne Cloud, ohne Dienst. 👉 Link in Bio
+>
+> #hochzeitsdj #hochzeit2027 #weddingdj #mobiledj #djlife #musikwünsche #eventdj #hochzeitsplanung #djtools #djtok
+
+**Posting-Plan diese Woche**
+
+| Tag | Reel | Uhrzeit |
+|---|---|---|
+| Di 29.12. | Reel 12 – Echo-Out (Tipp) | 18–21 Uhr |
+| Do 31.12. | Reel 14 – Wunschliste (Feature) · *an Silvester besser schon Mi 30.12. posten, Hochzeitssaison-Planung startet im Januar* | 18–21 Uhr |
+| Sa 2.1. | Reel 13 – Warm-up vs. Peak-Time (Tipp) | 18–21 Uhr |
+
+**Englische Kurzfassung (TikTok, optional)**
+- Reel 12: *124 → 140 BPM? No problem: echo out. Echo on ½ or 1 beat, hit it at the end of a phrase, close fader A, drop B on the one. Setwerk flags tricky transitions and suggests bridge tracks. 👉 link in bio* #echoout #djtips #djtransitions #djtok
+- Reel 13: *Playing the opener and dropping the hits right away? 🙈 Warm-up = groove, 118–124 BPM; peak time = anthems. Build slowly. Setwerk shapes your set to your slot's energy curve. 👉 link in bio* #warmup #peaktime #djtips #djtok
+- Reel 14: *Screenshots, voice notes, "NO schlager!!" 😩 Send the couple Setwerk's request form, import the reply. Requests are guaranteed in, no-gos guaranteed out. 👉 link in bio* #weddingdj #mobiledj #djtools #djtok

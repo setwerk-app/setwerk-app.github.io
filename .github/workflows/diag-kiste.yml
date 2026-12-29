@@ -1,0 +1,56 @@
+# Vorübergehend: Live-Kiste in der echten Windows-App prüfen (Screenshots + Fehlerprotokoll)
+name: Diagnose Live-Kiste Windows
+on:
+  pull_request:
+    paths: ['.github/workflows/diag-kiste.yml', 'tools/diag/**']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+      - run: bash win/build-win.sh "$(grep -o "APP_VERSION='[0-9.]*'" app/extra.js | grep -o '[0-9][0-9.]*')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-diag-installer
+          path: win/build/Setwerk-Windows-Setup.exe
+  test:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: win-diag-installer
+          path: ${{ runner.temp }}/win
+      - name: Installieren
+        shell: pwsh
+        run: Start-Process "$env:RUNNER_TEMP\win\Setwerk-Windows-Setup.exe" -ArgumentList '/S' -Wait
+      - name: App starten und Live-Kiste öffnen
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
+          $app = Start-Process "$env:LOCALAPPDATA\Programs\Setwerk\Setwerk.exe" -PassThru
+          Start-Sleep -Seconds 20
+          Set-Location tools/diag
+          npm install --no-save --silent playwright-core@1 2>&1 | Out-Null
+          node kiste.js ..\..\out
+          Set-Location ..\..
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("out\screen.png")
+          Get-ChildItem "$env:LOCALAPPDATA\Programs\Setwerk\web\live-kiste" | Out-File out\files.txt
+          Stop-Process -Id $app.Id -Force
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: win-diag-out
+          path: out

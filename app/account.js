@@ -157,6 +157,9 @@ function renderAcctBtn(){
   if(!b){b=document.createElement('button');b.id='acctBtn';b.className='btn sm';$('header nav').before(b);b.onclick=acctModal}
   b.textContent=acct.user?'👤 '+(acct.user.email||'Konto').split('@')[0]:'👤 Anmelden';
 }
+// „Failed to fetch“ & Co. → verständlicher Hinweis (Anmeldedienst nicht erreichbar)
+const netErr=e=>e&&(/failed to fetch|load failed|networkerror|network request failed|fetch failed/i.test(e.message||'')||e.status===0||e.name==='AuthRetryableFetchError');
+const NET_MSG='Der Anmeldedienst ist gerade nicht erreichbar. Prüf deine Internetverbindung – klappt es dann immer noch nicht, liegt es an uns: bitte später nochmal versuchen.';
 function acctModal(){
   if(window.__SETWERK_NATIVE__&&!SB().codeInEmail&&!acct.user){
     const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 Konto</h2><p class="sub">Die Anmeldung per E-Mail-Code für die Mac- und Windows-App wird gerade eingerichtet. Bis dahin kannst du dich in der <a href="${SITE_URL}app/" target="_blank" style="color:var(--accent2)">Web-App</a> anmelden – deine Daten bleiben hier trotzdem erhalten.</p><div class="row" style="justify-content:flex-end"><button class="btn pri">Alles klar</button></div></div>`;
@@ -181,14 +184,14 @@ function acctModal(){
         if(error){b.disabled=false;b.textContent='Konto löschen';toast('Löschen fehlgeschlagen – schreib mir: finnkuehn09@icloud.com');return}
         try{await acct.sb.auth.signOut({scope:'local'})}catch(_){};acct.user=null;close();refreshGated();toast('🗑️ Konto und Online-Daten gelöscht – lokale Daten bleiben auf diesem Gerät')};
       m.querySelector('#aPwSave').onclick=async()=>{const a=$('#aPw1').value,b=$('#aPw2').value,box=$('#aPwMsg');if(a.length<8){box.innerHTML=errBox('Das Passwort braucht mindestens 8 Zeichen.');return}if(a!==b){box.innerHTML=errBox('Die Passwörter stimmen nicht überein.');return}
-        const{error}=await acct.sb.auth.updateUser({password:a});if(error){box.innerHTML=errBox('Speichern fehlgeschlagen: '+error.message);return}close();toast('🔑 Passwort gespeichert – ab jetzt kannst du dich damit anmelden')};
+        const{error}=await acct.sb.auth.updateUser({password:a});if(error){box.innerHTML=errBox(netErr(error)?NET_MSG:'Speichern fehlgeschlagen: '+error.message);return}close();toast('🔑 Passwort gespeichert – ab jetzt kannst du dich damit anmelden')};
       m.querySelector('#aSync').onclick=async()=>{await pushSync();toast('☁️ Abgeglichen');close()};m.querySelector('#aClose').onclick=close;return}
     if(step==='code'){m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 ${otpType==='signup'?'E-Mail bestätigen':'Code eingeben'}</h2><p class="sub">Wir haben dir eine E-Mail an <b>${esc(email)}</b> geschickt. ${otpType==='signup'?'Bestätige damit dein neues Konto – ':''}${SB().codeInEmail?'Gib den Code aus der Mail ein – oder klick einfach auf „Jetzt anmelden“. Keine Mail? Schau im Spam-/Werbung-Ordner nach.':'Klick auf den Anmelde-Link in der Mail – du kommst direkt angemeldet zurück. Du kannst dieses Fenster schließen.'}</p>
       <input type="text" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="width:100%;font-size:24px;letter-spacing:.3em;text-align:center">
       ${msg?`<div class="small" style="color:var(--bad);margin-top:8px">${esc(msg)}</div>`:''}
       <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="aBack">← Zurück</button><button class="btn pri" id="aVerify">Anmelden</button></div></div>`;
       $('#aCode').focus();m.querySelector('#aBack').onclick=()=>draw(otpType==='signup'?'register':'login',email);
-      m.querySelector('#aVerify').onclick=async()=>{const token=$('#aCode').value.replace(/\s/g,'');const{error}=await acct.sb.auth.verifyOtp({email,token,type:otpType});if(error)return draw('code',email,'Code ungültig oder abgelaufen.');close();toast('👋 Angemeldet als '+email)};return}
+      m.querySelector('#aVerify').onclick=async()=>{const token=$('#aCode').value.replace(/\s/g,'');const{error}=await acct.sb.auth.verifyOtp({email,token,type:otpType});if(error)return draw('code',email,netErr(error)?NET_MSG:'Code ungültig oder abgelaufen.');close();toast('👋 Angemeldet als '+email)};return}
     if(step==='login'||step==='register'){const reg=step==='register';
       m.innerHTML=`<div class="card" style="max-width:440px"><h2>👤 ${reg?'Konto erstellen':'Einloggen'}</h2>${authTabs(step)}
       <p class="sub" style="margin-top:0">${reg?'Kostenlos: DJ-Schule, „Meine Dateien“, Setwerk Pro und die Live-Kiste – und deine Sets und Gigs sind auf allen Geräten gleich.':'Willkommen zurück! Melde dich mit E-Mail und Passwort an.'}</p>
@@ -206,12 +209,12 @@ function acctModal(){
         else if(!pw)return draw(step,em,'Bitte dein Passwort eingeben.');
         btn.disabled=true;btn.textContent=reg?'Wird erstellt …':'Anmelden …';
         if(reg){const{data,error}=await acct.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:redirect()}});
-          if(error){if(/already|registered|exists/i.test(error.message))return draw('login',em,'Diese E-Mail ist schon registriert – melde dich an.');if(error.status===429||/rate|security purposes/i.test(error.message))return draw(step,em,'Zu viele Versuche – bitte kurz warten.');return draw(step,em,'Registrieren fehlgeschlagen: '+error.message)}
+          if(error){if(netErr(error))return draw(step,em,NET_MSG);if(/already|registered|exists/i.test(error.message))return draw('login',em,'Diese E-Mail ist schon registriert – melde dich an.');if(error.status===429||/rate|security purposes/i.test(error.message))return draw(step,em,'Zu viele Versuche – bitte kurz warten.');return draw(step,em,'Registrieren fehlgeschlagen: '+error.message)}
           if(data&&data.session){close();toast('🎉 Willkommen bei Setwerk, '+em.split('@')[0]+'!');return}
           if(data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return draw('login',em,'Diese E-Mail ist schon registriert – melde dich an.');
           otpType='signup';return draw('code',em,'',true)}
         const{error}=await acct.sb.auth.signInWithPassword({email:em,password:pw});
-        if(error){if(/confirm/i.test(error.message))return draw('login',em,'Bitte bestätige zuerst deine E-Mail-Adresse (Link oder Code in der Mail).');if(error.status===429)return draw(step,em,'Zu viele Versuche – bitte kurz warten.');return draw(step,em,'E-Mail oder Passwort falsch. Noch kein Passwort? Nutze „Passwort vergessen“.')}
+        if(error){if(netErr(error))return draw(step,em,NET_MSG);if(/confirm/i.test(error.message))return draw('login',em,'Bitte bestätige zuerst deine E-Mail-Adresse (Link oder Code in der Mail).');if(error.status===429)return draw(step,em,'Zu viele Versuche – bitte kurz warten.');return draw(step,em,'E-Mail oder Passwort falsch. Noch kein Passwort? Nutze „Passwort vergessen“.')}
         close();toast('👋 Angemeldet als '+em)};
       return}
     m.innerHTML=`<div class="card" style="max-width:440px"><h2>📬 Mit Code anmelden</h2><p class="sub">Passwort vergessen oder noch keins? Du bekommst einen Anmelde-Code per E-Mail. Danach kannst du unter „Dein Konto“ ein neues Passwort festlegen.</p>
@@ -223,7 +226,7 @@ function acctModal(){
       if(!$('#aOk').checked)return draw('email',em,'Bitte bestätige Alter und Nutzungsbedingungen.');
       btn.disabled=true;btn.textContent='Wird gesendet …';otpType='email';
       const{error}=await acct.sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:redirect()}});
-      if(error){if(error.status===429||/rate|security purposes/i.test(error.message))return draw('code',em,'Eine Mail wurde gerade schon verschickt – bitte kurz warten und im Spam-Ordner nachsehen.');return draw('email',em,'Senden fehlgeschlagen: '+error.message)}
+      if(error){if(netErr(error))return draw('email',em,NET_MSG);if(error.status===429||/rate|security purposes/i.test(error.message))return draw('code',em,'Eine Mail wurde gerade schon verschickt – bitte kurz warten und im Spam-Ordner nachsehen.');return draw('email',em,'Senden fehlgeschlagen: '+error.message)}
       draw('code',em)};
   };
   draw('login');

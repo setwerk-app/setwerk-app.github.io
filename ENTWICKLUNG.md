@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v31`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v32`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-29 – Anmeldung: verständliche Meldung statt „Failed to fetch“
+- Befund: `hyxwzicmvqbxhokkbkbm.supabase.co` liefert NXDOMAIN – das Supabase-Projekt ist pausiert oder gelöscht (erklärt auch die ausbleibenden Code-/Bestätigungs-Mails). **Finn muss es im Supabase-Dashboard wiederherstellen („Restore project“).** config.js bleibt unverändert.
+- Netzwerkfehler bei Einloggen/Registrieren/Code/Passwort zeigen jetzt einen klaren Hinweis (DE/EN) statt der technischen Meldung.
+
 ### 2026-12-29 – Downloads direkt von setwerk-app.de
 - Problem: Das GitHub-Release „2.0.0“ wurde ohne Dateien veröffentlicht → `releases/latest/download/…` lieferte 404, die Download-Knöpfe gingen ins Leere.
 - Lösung: Installer liegen jetzt in `download/` – Version 2.0.0 (Mac + Windows aus dem erfolgreichen Build von PR #31, inkl. Auto-Update-Test). Links in `index.html`, `en/index.html`, `README.md` zeigen auf `https://setwerk-app.de/download/…`.

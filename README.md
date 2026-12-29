@@ -28,15 +28,15 @@ Mit <b>Mix-Coach</b> für jeden Übergang, <b>Live-Assistent</b> und <b>DJ-Schul
 
 | Gerät | Download | Kurz-Anleitung |
 |---|---|---|
-| 🍎 **Mac** (empfohlen) | [**Setwerk-macOS.pkg**](https://setwerk-app.de/download/Setwerk-macOS.pkg) | Installer öffnen, durchklicken, fertig |
-| 🍎 Mac (Alternative) | [Setwerk-macOS.dmg](https://setwerk-app.de/download/Setwerk-macOS.dmg) | Setwerk auf „Programme“ ziehen |
-| 🪟 **Windows 10/11** | [**Setwerk-Windows-Setup.exe**](https://setwerk-app.de/download/Setwerk-Windows-Setup.exe) | Bei „Windows hat den PC geschützt“: *Weitere Informationen → Trotzdem ausführen* |
+| 🍎 **Mac** (empfohlen) | [**Setwerk-macOS.pkg**](https://setwerk-app.de/download/Setwerk-macOS.pkg?v=2.0.0) | Installer öffnen, durchklicken, fertig |
+| 🍎 Mac (Alternative) | [Setwerk-macOS.dmg](https://setwerk-app.de/download/Setwerk-macOS.dmg?v=2.0.0) | Setwerk auf „Programme“ ziehen |
+| 🪟 **Windows 10/11** | [**Setwerk-Windows-Setup.exe**](https://setwerk-app.de/download/Setwerk-Windows-Setup.exe?v=2.0.0) | Bei „Windows hat den PC geschützt“: *Weitere Informationen → Trotzdem ausführen* |
 | 📱 iPhone & iPad | [Web-App öffnen](https://setwerk-app.de/app/) | Safari → Teilen → „Zum Home-Bildschirm“ |
 | 🌐 Android, Linux, Browser | [Web-App öffnen](https://setwerk-app.de/app/) | In Chrome/Edge auf „App installieren“ |
 
 ### 🍎 Mac in 4 Schritten
 
-**1. Installer herunterladen**: [**Setwerk-macOS.pkg**](https://setwerk-app.de/download/Setwerk-macOS.pkg) (ca. 230 KB, macOS 13 oder neuer, Apple Silicon & Intel).
+**1. Installer herunterladen**: [**Setwerk-macOS.pkg**](https://setwerk-app.de/download/Setwerk-macOS.pkg?v=2.0.0) (ca. 230 KB, macOS 13 oder neuer, Apple Silicon & Intel).
 
 **2. Doppelklick auf die Datei.** macOS zeigt beim ersten Mal *„Setwerk-macOS.pkg wurde nicht geöffnet“*. **Das ist normal**: Klick auf **„Fertig“**.
 

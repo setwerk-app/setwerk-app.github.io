@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v29`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v30`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,12 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-28 – ⏱ Set-Ende im Live-Assistenten
+- Neue Karte **„⏱ Set-Ende“** im Live-Tab: „Ende um“ eintragen (oder per Knopf das Ende des heutigen Gigs übernehmen: Beginn + Länge; nach Mitternacht zählt der Gig vom Vortag bis 8 Uhr).
+- Zeigt **„⏳ Noch 1:49 h · ca. 27 Tracks“** (Trackanzahl aus der Durchschnittslänge der gespielten Tracks, sonst Minuten pro Track aus dem Set-Builder) und aktualisiert sich alle 20 s.
+- Letzte 20 min: **„🏁 Endspurt“** mit „🔥 Mit Knall enden“ / „🌙 Sanft ausklingen“ (setzt die Energie-Richtung der Vorschläge); letzte 5 min: „Letzter Track!“; danach „⏰ Zeit ist um – seit X min“.
+- **+15 min** verlängert spontan, ✕ entfernt das Ende. Gespeichert in `state.live.end`. Basiert auf PR #28.
+
 ### 2026-12-27 – Wunschliste: selbst zuordnen & 🛒 Einkaufsliste
 - Import-Fenster: jede Zeile hat **„✎ Ändern“** bzw. bei nicht gefundenen Songs **„🔎 Zuordnen“** – Suchfeld mit den 6 besten Treffern aus der Bibliothek (Enter nimmt den ersten, Escape schließt), „✗ Nicht zuordnen“. Gewählte Treffer sind als „von dir gewählt“ markiert.
 - Nicht gefundene Wünsche landen nicht mehr in den Notizen, sondern als `g.wishMissing` auf der **🛒 Einkaufsliste** in der Gig-Karte (Wunschliste-Bereich): „⬇ Einkaufsliste“ (.txt mit ☐), „📋 Kopieren“, „✕“ (mit Rückfrage) leeren.
@@ -222,7 +228,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Gigs:** Wunschliste – Einkaufsliste mit Kauf-Links (Beatport/Bandcamp-Suche als reine Links, ohne Dienst) – nur nach Rückfrage bei Finn.
 - **Set reparieren:** zusätzlich „Tausch statt Einfügen“ anbieten (⇄ Alternative, wenn das Set nicht länger werden soll).
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
-- **Set-Länge:** „Ende um“ auch im Booth-Modus / Live-Assistenten (spontan verlängern während des Gigs).
+- **Set-Ende:** Restzeit auch im Booth-Modus (Pro) groß anzeigen.
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
 - **Barrierefreiheit:** Modals mit Fokusfalle und Fokus-Rückgabe (Track-Editor, Set-Doktor, Hinweise).

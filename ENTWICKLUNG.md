@@ -20,6 +20,11 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-29 – Downloads direkt von setwerk-app.de
+- Problem: Das GitHub-Release „2.0.0“ wurde ohne Dateien veröffentlicht → `releases/latest/download/…` lieferte 404, die Download-Knöpfe gingen ins Leere.
+- Lösung: Installer liegen jetzt in `download/` (Windows aus dem Build vom 25.12., Mac pkg/dmg aus dem unveränderten 1.6.0-Build; beide holen sich die aktuellen Web-Inhalte per Auto-Update). Links in `index.html`, `en/index.html`, `README.md` zeigen auf `https://setwerk-app.de/download/…`.
+- Bei einem künftigen Release die Dateien in `download/` ersetzen (oder wieder auf GitHub-Releases umstellen, sobald dort Dateien hängen).
+
 ### 2026-12-29 – ♿ Fokus in Fenstern & 🏁 Set-Ende im Booth-Modus
 - **Alle Fenster** (`.modal`, auch `#installHelp` per `hidden`, und der Booth-Modus) bekommen zentral in `extra.js` `role=dialog`, `aria-modal` und eine Überschrift als `aria-labelledby`; der Fokus springt beim Öffnen ins Fenster, **Tab/Shift+Tab bleiben drin**, und nach dem Schließen kehrt er zum auslösenden Knopf zurück (auch wenn der Knopf beim Neuzeichnen ersetzt wurde – Wiederfinden über `data-*`/`id`).
 - **Booth-Modus:** Ist im Live-Tab „⏱ Ende um“ gesetzt, zeigt die Kopfzeile „🏁 01:00 · Set passt“ / „Set 12 min zu lang“ / „noch 8 min Platz“ / „Zeit ist um“ (Restzeit vs. restliche Set-Länge, ±5 min = passt), aktualisiert sich jede Sekunde.

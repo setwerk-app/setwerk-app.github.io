@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v32`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v33`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,12 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-29 – 🥁 Live-Kiste auch in der Mac-/Windows-App
+- Die Live-Kiste-Dateien (`live-kiste/*` außer `sw.js`/`README.md`) stehen jetzt in der Dateiliste von `tools/build-version.py` → sie stecken in künftigen Installern **und kommen per Auto-Update in schon installierte Apps** (Updater laden `../<url>` und legen Unterordner an).
+- `kiste.js` öffnet die Live-Kiste jetzt auch in der Desktop-App als Vollbild in Setwerk (vorher: Link in den Browser). Schließen über „← Setwerk“: Nachricht wird über die Quelle (iframe) geprüft statt über den Origin (setwerk:// in der Mac-App).
+- `gate.js`: Supabase-Skript-Fallback `../vendor/…` (Desktop-Ordneraufbau), Rücksprung-Adresse für Mails in der Desktop-App = setwerk-app.de. `index.html`: Rechtstexte als feste Adressen, Service Worker nur über http(s). Mac-Shell: MIME-Typen für woff2/txt (greift ab dem nächsten Mac-Build).
+- Live-Kiste-Cache-Name auf `live-kiste-20261229a` geändert.
+
 ### 2026-12-29 – Anmeldung: verständliche Meldung statt „Failed to fetch“
 - Befund: `hyxwzicmvqbxhokkbkbm.supabase.co` liefert NXDOMAIN – das Supabase-Projekt ist pausiert oder gelöscht (erklärt auch die ausbleibenden Code-/Bestätigungs-Mails). **Finn muss es im Supabase-Dashboard wiederherstellen („Restore project“).** config.js bleibt unverändert.
 - Netzwerkfehler bei Einloggen/Registrieren/Code/Passwort zeigen jetzt einen klaren Hinweis (DE/EN) statt der technischen Meldung.

@@ -24,6 +24,10 @@ def file_list(root):
               for p in sorted(glob.glob(os.path.join(root, 'app', 'vendor', '*.js')))]
     files += [('icons/' + os.path.basename(p), 'icons/' + os.path.basename(p))
               for p in sorted(glob.glob(os.path.join(root, 'icons', '*.png')))]
+    # Live-Kiste (eigene Groovebox-App) – in der Desktop-App unter live-kiste/, ohne ihren Service Worker
+    files += [('live-kiste/' + os.path.basename(p), 'live-kiste/' + os.path.basename(p))
+              for p in sorted(glob.glob(os.path.join(root, 'live-kiste', '*')))
+              if os.path.isfile(p) and os.path.basename(p) not in ('sw.js', 'README.md')]
     return files
 
 # Ab dieser Mac-/Windows-App-Version gibt es das automatische Update. Nur erhöhen, wenn eine neue

@@ -1,5 +1,5 @@
 {
- "web": 32,
+ "web": 33,
  "app": "2.0.0",
  "minShell": "1.6.0",
  "files": [
@@ -84,8 +84,8 @@
   {
    "path": "kiste.js",
    "url": "app/kiste.js",
-   "size": 3620,
-   "sha256": "f715a5eb395b7fa36a3e6431f1024665d7b78e4200aece7267efdd78cc7aa6dd"
+   "size": 3770,
+   "sha256": "4310e69fa451354b9ae235893001e39c2bef0842e16cf1fec45e50703785feef"
   },
   {
    "path": "i18n.js",
@@ -140,6 +140,96 @@
    "url": "icons/icon-maskable-512.png",
    "size": 10171,
    "sha256": "2295d1c1b24831295a4dd51ec7479b974a4ac1db84a03b562cc6dfd0520bd764"
+  },
+  {
+   "path": "live-kiste/LICENSE-Schriften.txt",
+   "url": "live-kiste/LICENSE-Schriften.txt",
+   "size": 9884,
+   "sha256": "a85da63f20725737ac8c8f59e70aba21251893efe62b9a28e36f27f26fe60731"
+  },
+  {
+   "path": "live-kiste/dsp.js",
+   "url": "live-kiste/dsp.js",
+   "size": 17277,
+   "sha256": "2e02d0c551cdb87319532a5d1a99165ab4e780b1ffa3d4c9fbdcbaa96f6bbe16"
+  },
+  {
+   "path": "live-kiste/engine.js",
+   "url": "live-kiste/engine.js",
+   "size": 19018,
+   "sha256": "a1e76f6a7780bebb63b208276ee804f6c160b9b5fefdd3c02aabab490be8528a"
+  },
+  {
+   "path": "live-kiste/gate.js",
+   "url": "live-kiste/gate.js",
+   "size": 5547,
+   "sha256": "80da9ee61db2f23d674b9a22bd5a3e45e690d4b7a6ed6d05afca6eb80e72876c"
+  },
+  {
+   "path": "live-kiste/icon-180.png",
+   "url": "live-kiste/icon-180.png",
+   "size": 17934,
+   "sha256": "9583917868843d501de85041de6b20f795c85f824faa512d12c1931b2b8d841c"
+  },
+  {
+   "path": "live-kiste/icon-192.png",
+   "url": "live-kiste/icon-192.png",
+   "size": 17311,
+   "sha256": "763e84b7a7b92f6b5704b18c2308a929dcb3b1441b2467ea3e4cfe0c52267f74"
+  },
+  {
+   "path": "live-kiste/icon-512.png",
+   "url": "live-kiste/icon-512.png",
+   "size": 62719,
+   "sha256": "f3678d33b2c7167c32fc4a398c2c8f093f6bb670130c0375fd9bd2c32dcff91f"
+  },
+  {
+   "path": "live-kiste/index.html",
+   "url": "live-kiste/index.html",
+   "size": 74048,
+   "sha256": "028de2e98facd8af13e7b8b68600a4648fe51230a8a791a0934030d0bfd8575f"
+  },
+  {
+   "path": "live-kiste/kits.js",
+   "url": "live-kiste/kits.js",
+   "size": 46752,
+   "sha256": "ec939440d313fe0846dfc22209f34cfbc29dd6421ed972aa908b5aa0436f2c67"
+  },
+  {
+   "path": "live-kiste/manifest.webmanifest",
+   "url": "live-kiste/manifest.webmanifest",
+   "size": 630,
+   "sha256": "18b1ccca5074f856798e1c259a8b4d1ee774934f5dbeba8c1bc39e20bda28c3f"
+  },
+  {
+   "path": "live-kiste/mono.woff2",
+   "url": "live-kiste/mono.woff2",
+   "size": 13500,
+   "sha256": "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72"
+  },
+  {
+   "path": "live-kiste/rec.js",
+   "url": "live-kiste/rec.js",
+   "size": 541,
+   "sha256": "db7495a341d0d148feada160506813a2d6b48084c263f74c5df4b4cb7e32eaf1"
+  },
+  {
+   "path": "live-kiste/saira-500.woff2",
+   "url": "live-kiste/saira-500.woff2",
+   "size": 18260,
+   "sha256": "d5adc47713eef25ae9a51d888d6477e18f95c0cd49bba03f5e14a7d2ebcb0f6b"
+  },
+  {
+   "path": "live-kiste/saira-600.woff2",
+   "url": "live-kiste/saira-600.woff2",
+   "size": 18220,
+   "sha256": "2c55a397b6bf357e52d3ddb64d3815e6c4d47e3052d021e772b71d8bee3f3d6f"
+  },
+  {
+   "path": "live-kiste/saira-700.woff2",
+   "url": "live-kiste/saira-700.woff2",
+   "size": 18084,
+   "sha256": "0a9365135efb8da7a2c5c831788227a484ada6448b5bf0d02918c119c8958d94"
   }
  ]
 }

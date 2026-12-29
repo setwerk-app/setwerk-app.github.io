@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v30`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v31`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-29 – ♿ Fokus in Fenstern & 🏁 Set-Ende im Booth-Modus
+- **Alle Fenster** (`.modal`, auch `#installHelp` per `hidden`, und der Booth-Modus) bekommen zentral in `extra.js` `role=dialog`, `aria-modal` und eine Überschrift als `aria-labelledby`; der Fokus springt beim Öffnen ins Fenster, **Tab/Shift+Tab bleiben drin**, und nach dem Schließen kehrt er zum auslösenden Knopf zurück (auch wenn der Knopf beim Neuzeichnen ersetzt wurde – Wiederfinden über `data-*`/`id`).
+- **Booth-Modus:** Ist im Live-Tab „⏱ Ende um“ gesetzt, zeigt die Kopfzeile „🏁 01:00 · Set passt“ / „Set 12 min zu lang“ / „noch 8 min Platz“ / „Zeit ist um“ (Restzeit vs. restliche Set-Länge, ±5 min = passt), aktualisiert sich jede Sekunde.
+
 ### 2026-12-28 – ⏱ Set-Ende im Live-Assistenten
 - Neue Karte **„⏱ Set-Ende“** im Live-Tab: „Ende um“ eintragen (oder per Knopf das Ende des heutigen Gigs übernehmen: Beginn + Länge; nach Mitternacht zählt der Gig vom Vortag bis 8 Uhr).
 - Zeigt **„⏳ Noch 1:49 h · ca. 27 Tracks“** (Trackanzahl aus der Durchschnittslänge der gespielten Tracks, sonst Minuten pro Track aus dem Set-Builder) und aktualisiert sich alle 20 s.
@@ -228,10 +232,8 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Gigs:** Wunschliste – Einkaufsliste mit Kauf-Links (Beatport/Bandcamp-Suche als reine Links, ohne Dienst) – nur nach Rückfrage bei Finn.
 - **Set reparieren:** zusätzlich „Tausch statt Einfügen“ anbieten (⇄ Alternative, wenn das Set nicht länger werden soll).
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
-- **Set-Ende:** Restzeit auch im Booth-Modus (Pro) groß anzeigen.
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
-- **Barrierefreiheit:** Modals mit Fokusfalle und Fokus-Rückgabe (Track-Editor, Set-Doktor, Hinweise).
 - **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).
 
 ## Offene Baustellen / Beobachtungen

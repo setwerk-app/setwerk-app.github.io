@@ -38,6 +38,8 @@ jobs:
           Get-Process Setwerk,msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 3
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
           [Environment]::SetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS","--remote-debugging-port=9222","Process")
+          New-Item -Path "HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" -Force | Out-Null
+          New-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments" -Name "Setwerk.exe" -Value "--remote-debugging-port=9222" -PropertyType String -Force | Out-Null
           $app = Start-Process "$env:LOCALAPPDATA\Programs\Setwerk\Setwerk.exe" -PassThru
           Start-Sleep -Seconds 20
           try { (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:9222/json/version).Content | Out-File out\cdp.txt } catch { "kein CDP: $_" | Out-File out\cdp.txt }

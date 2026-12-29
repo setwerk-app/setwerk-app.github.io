@@ -1,7 +1,7 @@
 // Diagnose: verbindet sich per CDP mit der laufenden Windows-App (WebView2) und öffnet die Live-Kiste
 const {chromium}=require('playwright-core');const fs=require('fs'),path=require('path');const out=process.argv[2];const log=[];const L=(...a)=>{const s=a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');log.push(s);console.log(s)};
 (async()=>{try{
-  const b=await chromium.connectOverCDP('http://localhost:9222');const ctx=b.contexts()[0];
+  const b=await chromium.connectOverCDP('http://127.0.0.1:9222');const ctx=b.contexts()[0];
   const p=ctx.pages().find(x=>/setwerk\.app/.test(x.url()))||ctx.pages()[0];L('page',p.url());
   p.on('console',m=>L('console',m.type(),m.text()));p.on('pageerror',e=>L('pageerror',e.message));
   p.on('requestfailed',r=>L('requestfailed',r.url(),r.failure()&&r.failure().errorText));p.on('response',r=>{if(r.status()>=400)L('http',r.status(),r.url())});

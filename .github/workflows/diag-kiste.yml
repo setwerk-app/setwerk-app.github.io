@@ -35,9 +35,12 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
+          Get-Process Setwerk,msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 3
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
+          [Environment]::SetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS","--remote-debugging-port=9222","Process")
           $app = Start-Process "$env:LOCALAPPDATA\Programs\Setwerk\Setwerk.exe" -PassThru
           Start-Sleep -Seconds 20
+          try { (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:9222/json/version).Content | Out-File out\cdp.txt } catch { "kein CDP: $_" | Out-File out\cdp.txt }
           Set-Location tools/diag
           npm install --no-save --silent playwright-core@1 2>&1 | Out-Null
           node kiste.js ..\..\out

@@ -41,6 +41,8 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
         case "json", "webmanifest": return "application/json"
         case "png": return "image/png"
         case "svg": return "image/svg+xml"
+        case "woff2": return "font/woff2"
+        case "txt": return "text/plain; charset=utf-8"
         default: return "application/octet-stream"
         }
     }

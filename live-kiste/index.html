@@ -447,11 +447,11 @@ const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S })); hot?.ready?.(d =
 #ge{min-height:22px;margin-top:10px;color:#ff9b6b}
 </style>
 <div id="gate" hidden><div role="dialog" aria-modal="true" aria-labelledby="gh"><h2 id="gh">Live-Kiste</h2>
-<div data-v="mail"><p>Melde dich mit deinem kostenlosen Setwerk-Konto an. Du kriegst einen Code per E-Mail, ein Passwort brauchst du nicht.</p><input type="email" id="gm" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail"><label><input type="checkbox" id="gc"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="../nutzungsbedingungen/" target="_blank">Nutzungsbedingungen</a>. Es gilt die <a href="../datenschutz/" target="_blank">Datenschutzerklärung</a>.</span></label><button id="gs" class="pri w">Code senden</button><button id="gl" class="t">Ich habe einen Zugangslink</button></div>
+<div data-v="mail"><p>Melde dich mit deinem kostenlosen Setwerk-Konto an. Du kriegst einen Code per E-Mail, ein Passwort brauchst du nicht.</p><input type="email" id="gm" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail"><label><input type="checkbox" id="gc"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a href="https://setwerk-app.de/nutzungsbedingungen/" target="_blank">Nutzungsbedingungen</a>. Es gilt die <a href="https://setwerk-app.de/datenschutz/" target="_blank">Datenschutzerklärung</a>.</span></label><button id="gs" class="pri w">Code senden</button><button id="gl" class="t">Ich habe einen Zugangslink</button></div>
 <div data-v="code" hidden><p>Gib den Code ein, den wir an <b id="gt"></b> geschickt haben.</p><input id="gk" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" aria-label="Code aus der E-Mail"><button id="gv" class="pri w">Anmelden</button><button id="gb" class="t">Andere E-Mail</button></div>
 <div data-v="link" hidden><p>Füge deinen persönlichen Zugangslink ein.</p><input id="gz" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Zugangslink"><button id="gy" class="pri w">Öffnen</button><button id="gx" class="t">Zurück zur Anmeldung</button></div>
 <div id="ge" role="status"></div></div></div>
 <script src="gate.js"></script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

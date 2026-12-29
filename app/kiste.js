@@ -1,7 +1,7 @@
 /* Setwerk – Live-Kiste: eigene Groovebox-App (Ordner /live-kiste/), nur mit Setwerk-Konto.
-   Läuft als Vollbild-Fenster in Setwerk und nutzt dieselbe Anmeldung. In der Mac-/Windows-App öffnet sie sich im Browser. */
+   Läuft als Vollbild-Fenster in Setwerk und nutzt dieselbe Anmeldung – im Browser und in der Mac-/Windows-App. */
 (()=>{
-  const nav=$('header nav'),HERE=/^https?:$/.test(location.protocol)&&!window.__SETWERK_NATIVE__;
+  const nav=$('header nav'),HERE=/^(https?|setwerk):$/.test(location.protocol); // Website und Desktop-App (die Live-Kiste steckt seit Web-Version 33 mit in der App)
   const b=document.createElement('button');b.dataset.tab='kiste';b.textContent='Live-Kiste';$('nav button[data-tab="school"]').before(b);
   const s=document.createElement('section');s.className='tab';s.id='tab-kiste';s.innerHTML='<div id="kiste"></div>';$('main').appendChild(s);
   if(typeof tabsInit==='function')tabsInit();
@@ -24,7 +24,7 @@
     document.body.appendChild(win);document.documentElement.style.overflow='hidden';win.firstChild.focus();
   }
   function closeKiste(){if(!win)return;win.remove();win=null;document.documentElement.style.overflow='';renderKiste();const o=$('#kOpen');if(o)o.focus()}
-  addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='kiste-zu')closeKiste()});
+  addEventListener('message',e=>{if(e.data==='kiste-zu'&&win&&e.source===win.firstChild.contentWindow)closeKiste()}); // Quelle statt Origin prüfen: klappt auch mit setwerk:// in der Mac-App
   $('#kiste').addEventListener('click',e=>{if(e.target.closest('#kOpen'))openKiste()});
   const _onTab=onTab;onTab=function(t){_onTab(t);if(t==='kiste')renderKiste()};
   const _gated=refreshGated;refreshGated=async function(){await _gated();if($('nav button.on')?.dataset.tab==='kiste')renderKiste()};

@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v34`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v35`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,11 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2026-12-30 – 🩹 Set reparieren: ⇄ Tracks tauschen
+- Das Fenster „Ganzes Set reparieren“ hat jetzt oben zwei Modi: **„🌉 Brücken einfügen – Set wird länger“** und **„⇄ Tracks tauschen – Länge bleibt gleich“** (Standard: Brücken, wenn es welche gibt, sonst Tauschen).
+- Tauschen (`swapPlan`): prüft für jeden schwachen Übergang beide beteiligten Plätze, sucht im Pool (ohne „Nicht spielen“, ohne doppelte Songs) den Track mit dem besten schwächeren Nachbar-Übergang; Bedingung: mind. +8 gegenüber dem schwachen Übergang und besser als der jetzige Track. **Gepinnte Tracks und Must-Plays werden nie getauscht**; benachbarte Plätze werden nicht doppelt geplant.
+- Anzeige „⇄ raus: … → rein: …“, alter → neuer Wert, Häkchen; ein ↶ Rückgängig macht alles zurück. DE/EN, Desktop + Handy getestet.
+
 ### 2026-12-29 – 🥁 Live-Kiste auch in der Mac-/Windows-App
 - Die Live-Kiste-Dateien (`live-kiste/*` außer `sw.js`/`README.md`) stehen jetzt in der Dateiliste von `tools/build-version.py` → sie stecken in künftigen Installern **und kommen per Auto-Update in schon installierte Apps** (Updater laden `../<url>` und legen Unterordner an).
 - `kiste.js` öffnet die Live-Kiste jetzt auch in der Desktop-App als Vollbild in Setwerk (vorher: Link in den Browser). Schließen über „← Setwerk“: Nachricht wird über die Quelle (iframe) geprüft statt über den Origin (setwerk:// in der Mac-App).
@@ -249,7 +254,6 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 
 ## Ideenliste (nächste Durchläufe)
 - **Gigs:** Wunschliste – Einkaufsliste mit Kauf-Links (Beatport/Bandcamp-Suche als reine Links, ohne Dienst) – nur nach Rückfrage bei Finn.
-- **Set reparieren:** zusätzlich „Tausch statt Einfügen“ anbieten (⇄ Alternative, wenn das Set nicht länger werden soll).
 - **Kapitelplanung:** Kapitel per Drag & Drop umsortieren; Kapitel auf eine feste Uhrzeit legen („Peak ab 0:30“).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.

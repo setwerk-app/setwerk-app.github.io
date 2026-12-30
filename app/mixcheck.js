@@ -138,32 +138,59 @@ function repairPlan(){
     const tc=(ev.targets[k]+ev.targets[k+1])/2,tb=ev.targets[k+1]; // mit den echten Energie-Zielen des Sets nachrechnen
     const o=bridges(a,b,15).filter(o=>!ids.includes(o.t.id)&&!used.has(songKey(o.t))).map(o=>({t:o.t,sc:Math.min(trans(a,o.t,tc).total,trans(o.t,b,tb).total)})).sort((p,q)=>q.sc-p.sc).find(o=>o.sc>=x.total+8);
     plan.push({k,a,b,old:Math.round(x.total),o});if(o)used.add(songKey(o.t))});
+  swapPlan(plan,ev);
   return plan;
+}
+// ⇄ Tausch statt Einfügen: einen der beiden Tracks gegen einen besser passenden austauschen – das Set wird nicht länger
+function swapPlan(plan,ev){
+  const S=state.set,ids=S.ids,B=banned(),locked=new Set([...(S.pins||[]),...(typeof mustIds==='function'?mustIds(S.gigId):[])]);
+  const songs=new Set(ev.tracks.map(songKey)),inSet=new Set(ids),pool=(S.pool&&S.pool.length?S.pool:state.tracks.map(t=>t.id)).map(byId).filter(t=>t&&t.bpm>0&&!inSet.has(t.id)&&!B.has(t.id));
+  const busy=new Set(); // Plätze, die schon getauscht werden (samt Nachbarn – deren Werte würden sonst nicht mehr stimmen)
+  const fit=(j,t)=>{const pr=ev.tracks[j-1],nx=ev.tracks[j+1];let v=Infinity;if(pr)v=Math.min(v,trans(pr,t,ev.targets[j]).total);if(nx)v=Math.min(v,trans(t,nx,ev.targets[j+1]).total);return v===Infinity?0:v};
+  for(const p of plan){let best=null;
+    for(const j of [p.k+1,p.k]){if(busy.has(j)||locked.has(ids[j]))continue;const cur=fit(j,ev.tracks[j]);
+      for(const t of pool){if(songs.has(songKey(t)))continue;const sc=fit(j,t);if(sc>=p.old+8&&sc>cur+4&&(!best||sc>best.sc))best={j,t,sc,out:ev.tracks[j]}}}
+    if(best){p.sw=best;songs.add(songKey(best.t));[best.j-1,best.j,best.j+1].forEach(x=>busy.add(x))}}
 }
 function repairBar(){
   const ev=state.set&&evalSet();if(!ev)return;const n=ev.tx.filter(x=>x.total<WEAK).length,row=$('#result .setlen');if(!row||$('#repairBar'))return;
   if(!n)return;
-  row.insertAdjacentHTML('afterend',`<div class="setclock" id="repairBar"><b>🩹 ${n===1?'1 schwacher Übergang':n+' schwache Übergänge'}</b><button class="btn sm pri" id="repairGo" title="Für jeden schwachen Übergang einen passenden Brücken-Track vorschlagen">Ganzes Set reparieren</button></div>`);
+  row.insertAdjacentHTML('afterend',`<div class="setclock" id="repairBar"><b>🩹 ${n===1?'1 schwacher Übergang':n+' schwache Übergänge'}</b><button class="btn sm pri" id="repairGo" title="Für jeden schwachen Übergang einen Brücken-Track oder einen besser passenden Track vorschlagen">Ganzes Set reparieren</button></div>`);
 }
 function repairModal(){
-  const plan=repairPlan(),fix=plan.filter(p=>p.o),ppt=state.set.ppt||4;
+  const plan=repairPlan(),nb=plan.filter(p=>p.o).length,ns=plan.filter(p=>p.sw).length,ppt=state.set.ppt||4;
+  let mode=nb?'br':'sw';
   const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','repH');
   const tl=t=>`<b>${esc(t.title)}</b> <span class="muted">${esc(t.artist||'')}</span>`;
-  m.innerHTML=`<div class="card" style="max-width:640px;max-height:88vh;overflow:auto"><h2 id="repH">🩹 Ganzes Set reparieren</h2>
-    <p class="sub">${fix.length?`Für ${fix.length===1?'einen schwachen Übergang':fix.length+' schwache Übergänge'} hat Setwerk einen Brücken-Track gefunden, der zwischen beiden Tracks vermittelt. Hak ab, was rein soll.`:'Für die schwachen Übergänge gibt es in deiner Bibliothek leider keinen Brücken-Track, der es deutlich besser macht. Tipp: ⇄ Alternativen im Set ausprobieren.'}</p>
-    <div class="replist">${plan.map((p,j)=>`<label class="reprow${p.o?'':' dim'}"><input type="checkbox" data-rep="${j}" ${p.o?'checked':'disabled'}><span style="min-width:0"><span class="small muted">Übergang ${p.k+1} → ${p.k+2}</span><br>${tl(p.a)} → ${p.o?`<span class="repbr">🌉 ${tl(p.o.t)}</span> → `:''}${tl(p.b)}</span>
-      <span class="repsc"><b style="color:${scoreColor(p.old)}">${p.old}</b>${p.o?` → <b style="color:${scoreColor(p.o.sc)}">${Math.round(p.o.sc)}</b>`:'<br><span class="small muted">keine Brücke</span>'}</span></label>`).join('')}</div>
+  const row=(p,j)=>{const br=mode==='br',has=br?p.o:p.sw,sc=has?Math.round(has.sc):0;
+    const mid=br?`${tl(p.a)} → ${p.o?`<span class="repbr">🌉 ${tl(p.o.t)}</span> → `:''}${tl(p.b)}`
+      :p.sw?`<span class="repout">⇄ <i>raus:</i> ${tl(p.sw.out)}</span><br><span class="repbr">→ <i>rein:</i> ${tl(p.sw.t)}</span>`:`${tl(p.a)} → ${tl(p.b)}`;
+    return`<label class="reprow${has?'':' dim'}"><input type="checkbox" data-rep="${j}" ${has?'checked':'disabled'}><span style="min-width:0"><span class="small muted">Übergang ${p.k+1} → ${p.k+2}</span><br>${mid}</span>
+      <span class="repsc"><b style="color:${scoreColor(p.old)}">${p.old}</b>${has?` → <b style="color:${scoreColor(sc)}">${sc}</b>`:`<br><span class="small muted">${br?'keine Brücke':'kein Tausch'}</span>`}</span></label>`};
+  const draw=()=>{const n=mode==='br'?nb:ns;
+    m.innerHTML=`<div class="card" style="max-width:660px;max-height:88vh;overflow:auto"><h2 id="repH">🩹 Ganzes Set reparieren</h2>
+    <div class="seg repmode" role="radiogroup" aria-label="Art der Reparatur"><button class="btn${mode==='br'?' pri':''}" data-rmode="br" role="radio" aria-checked="${mode==='br'}">🌉 Brücken einfügen<span>Set wird länger</span></button><button class="btn${mode==='sw'?' pri':''}" data-rmode="sw" role="radio" aria-checked="${mode==='sw'}">⇄ Tracks tauschen<span>Länge bleibt gleich</span></button></div>
+    <p class="sub">${n?(mode==='br'?`Für ${n===1?'einen schwachen Übergang':n+' schwache Übergänge'} hat Setwerk einen Brücken-Track gefunden, der zwischen beiden Tracks vermittelt. Hak ab, was rein soll.`:`Für ${n===1?'einen schwachen Übergang':n+' schwache Übergänge'} gibt es einen besser passenden Track zum Austauschen. Gepinnte Tracks und Must-Plays bleiben, wo sie sind.`)
+      :(mode==='br'?'Für die schwachen Übergänge gibt es in deiner Bibliothek leider keinen Brücken-Track, der es deutlich besser macht.':'Für die schwachen Übergänge gibt es in deiner Bibliothek leider keinen Track zum Tauschen, der es deutlich besser macht.')}</p>
+    <div class="replist">${plan.map(row).join('')}</div>
     <div class="small muted" id="repInfo" style="margin-top:10px"></div>
-    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="repNo">Abbrechen</button>${fix.length?'<button class="btn pri" id="repYes">Brücken einfügen</button>':''}</div></div>`;
-  document.body.appendChild(m);const prev=document.activeElement,close=()=>{m.remove();prev&&prev.focus&&prev.focus()};
-  m.onclick=e=>{if(e.target===m)close()};m.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  const info=()=>{const c=m.querySelectorAll('[data-rep]:checked').length;const ri=m.querySelector('#repInfo');ri.textContent=c?`+${c} ${c===1?'Track':'Tracks'} · Set wird ca. ${c*ppt} min länger · ↶ Rückgängig jederzeit möglich`:'Nichts ausgewählt';const y=m.querySelector('#repYes');if(y)y.disabled=!c};
-  m.addEventListener('change',info);info();m.querySelector('#repNo').onclick=close;(m.querySelector('#repYes')||m.querySelector('#repNo')).focus();
-  const y=m.querySelector('#repYes');if(y)y.onclick=()=>{
-    const sel=[...m.querySelectorAll('[data-rep]:checked')].map(c=>plan[+c.dataset.rep]).sort((p,q)=>q.k-p.k);if(!sel.length)return;
-    const before=Math.round(evalSet().score);pushUndo();for(const p of sel)insertAt(p.k+1,p.o.t);
-    openAlt=-1;save();renderSet();close();const ev=evalSet(),left=ev.tx.filter(x=>x.total<WEAK).length;
-    toast(`🩹 ${sel.length} ${sel.length===1?'Brücke':'Brücken'} eingefügt · Set-Score ${before} → ${Math.round(ev.score)}${left?` · noch ${left} schwach`:''} · ↶ Rückgängig im Set`)};
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="repNo">Abbrechen</button>${n?`<button class="btn pri" id="repYes">${mode==='br'?'Brücken einfügen':'Tracks tauschen'}</button>`:''}</div></div>`;
+    info();m.querySelector('#repNo').onclick=close;const y=m.querySelector('#repYes');if(y)y.onclick=apply};
+  const prev=document.activeElement,close=()=>{m.remove();prev&&prev.focus&&prev.focus()};
+  const info=()=>{const c=m.querySelectorAll('[data-rep]:checked').length,ri=m.querySelector('#repInfo');
+    ri.textContent=!c?'Nichts ausgewählt':mode==='br'?`+${c} ${c===1?'Track':'Tracks'} · Set wird ca. ${c*ppt} min länger · ↶ Rückgängig jederzeit möglich`:`${c} ${c===1?'Track':'Tracks'} getauscht · Set-Länge bleibt gleich · ↶ Rückgängig jederzeit möglich`;
+    const y=m.querySelector('#repYes');if(y)y.disabled=!c};
+  const apply=()=>{const sel=[...m.querySelectorAll('[data-rep]:checked')].map(c=>plan[+c.dataset.rep]);if(!sel.length)return;
+    const S=state.set,before=Math.round(evalSet().score);pushUndo();
+    if(mode==='br')sel.sort((p,q)=>q.k-p.k).forEach(p=>insertAt(p.k+1,p.o.t));
+    else sel.forEach(p=>{S.ids[p.sw.j]=p.sw.t.id;if(S.pool&&!S.pool.includes(p.sw.t.id))S.pool.push(p.sw.t.id)});
+    openAlt=-1;save();renderSet();close();const ev=evalSet(),left=ev.tx.filter(x=>x.total<WEAK).length,n=sel.length;
+    toast(mode==='br'?`🩹 ${n} ${n===1?'Brücke':'Brücken'} eingefügt · Set-Score ${before} → ${Math.round(ev.score)}${left?` · noch ${left} schwach`:''} · ↶ Rückgängig im Set`
+      :`🩹 ${n} ${n===1?'Track':'Tracks'} getauscht · Set-Score ${before} → ${Math.round(ev.score)}${left?` · noch ${left} schwach`:''} · ↶ Rückgängig im Set`)};
+  document.body.appendChild(m);draw();
+  m.onclick=e=>{if(e.target===m)return close();const b=e.target.closest('[data-rmode]');if(b&&b.dataset.rmode!==mode){mode=b.dataset.rmode;draw();m.querySelector(`[data-rmode="${mode}"]`).focus()}};
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')close()});m.addEventListener('change',info);
+  (m.querySelector('#repYes')||m.querySelector('#repNo')).focus();
 }
 $('#result').addEventListener('click',e=>{if(e.target.closest('#repairGo')){e.stopPropagation();repairModal()}});
 // Im Set: schwache Übergänge bekommen „🌉 Brücke suchen“

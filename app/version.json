@@ -1,19 +1,19 @@
 {
- "web": 35,
+ "web": 36,
  "app": "2.0.0",
  "minShell": "1.6.0",
  "files": [
   {
    "path": "index.html",
    "url": "app/index.html",
-   "size": 125619,
-   "sha256": "0d85dad561a86919f9214a946fd9e21d2839832ef9baf94086a87d074e6dfcb5"
+   "size": 126283,
+   "sha256": "2a35adc2f1fa5d58f0ac7bfced9cd1690281b2133978a46b2f684ccbb5f41d60"
   },
   {
    "path": "extra.js",
    "url": "app/extra.js",
-   "size": 76219,
-   "sha256": "d8bc13259578296f7a7d5aeb640fc8f3aaa87459840db36e35d29bf0ef91787a"
+   "size": 79003,
+   "sha256": "b649a3429de338a5d2ba7bca688dbca663b294efde0a96cc971e23f58269c57f"
   },
   {
    "path": "account.js",
@@ -90,8 +90,8 @@
   {
    "path": "i18n.js",
    "url": "app/i18n.js",
-   "size": 90158,
-   "sha256": "2c49d07190f834fd762a13698b4ff679df657fea7d95bde42312fab033c82d2b"
+   "size": 91172,
+   "sha256": "7e5f7c2e1179b97f059c20f28af11711deeb5d6bfd2c1b07b014ddac2fc787e6"
   },
   {
    "path": "manifest.webmanifest",

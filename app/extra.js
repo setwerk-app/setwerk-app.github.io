@@ -413,22 +413,39 @@ function renderChapters(){
   const on=state.chaptersOn;$('#chOn').checked=on;$('#chBox').hidden=!on;$('#lenSec').hidden=on;
   if(!on)return;
   if(!state.chapters.length)state.chapters=CH_PRESETS.club[1].map(([label,mood,curve,min])=>({label,mood,curve,min}));
-  const total=state.chapters.reduce((a,c)=>a+(+c.min||0),0);
-  $('#chBox').innerHTML=`<div class="small muted" style="margin-bottom:8px">Jedes Kapitel bekommt eigene Stimmung und Kurve – die Übergänge zwischen den Kapiteln werden ganz normal gemixt.</div>
+  const total=state.chapters.reduce((a,c)=>a+(+c.min||0),0),N=state.chapters.length;
+  const st=state.chStart||'',m0=/^(\d{1,2}):(\d{2})$/.test(st)?(+st.slice(0,st.indexOf(':')))*60+(+st.slice(st.indexOf(':')+1)):null;
+  const at=off=>m0!=null?clockOf(m0+off):Math.floor(off/60)+':'+String(Math.round(off%60)).padStart(2,'0');
+  let off=0;
+  $('#chBox').innerHTML=`<div class="small muted" style="margin-bottom:8px">Jedes Kapitel bekommt eigene Stimmung und Kurve – die Übergänge zwischen den Kapiteln werden ganz normal gemixt. Reihenfolge ändern: am ⠿ ziehen oder mit ↑ ↓.</div>
     <div class="chips" style="margin-bottom:10px">${Object.entries(CH_PRESETS).map(([k,[n]])=>`<button class="chip" data-chp="${k}">${n}</button>`).join('')}</div>
-    <div class="chrow small muted" style="font-weight:700"><span>Name</span><span>Stimmung</span><span>Kurve</span><span>Min</span><span></span></div>
-    ${state.chapters.map((c,i)=>`<div class="chrow"><input type="text" data-chf="${i}:label" value="${esc(c.label)}" placeholder="Kapitel ${i+1}"><select data-chf="${i}:mood">${moodOpts(c.mood)}</select><select data-chf="${i}:curve">${curveOpts(c.curve)}</select><input type="number" data-chf="${i}:min" value="${c.min}" min="5" max="240"><button class="btn sm" data-chx="${i}" ${state.chapters.length<2?'disabled':''}>✕</button></div>`).join('')}
-    <div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn sm" id="chAdd">+ Kapitel</button><span class="small"><b>${fmtDur(total)}</b> gesamt · ca. ${Math.round(total/+$('#ppt').value)} Tracks</span></div>`;
+    <label class="chstart small"><span>🕙 Set-Beginn <span class="muted">(optional)</span></span><input type="time" id="chStart" value="${esc(st)}"></label>
+    <div class="chrow small muted" style="font-weight:700"><span></span><span>Name</span><span>Stimmung</span><span>Kurve</span><span>Min</span><span></span></div>
+    <div id="chList">${state.chapters.map((c,i)=>{const from=off;off+=+c.min||0;const nm=c.label||('Kapitel '+(i+1));
+      return`<div class="chrow" draggable="true" data-chi="${i}"><span class="chgrip" aria-hidden="true" title="Ziehen zum Verschieben">⠿</span><input type="text" data-chf="${i}:label" value="${esc(c.label)}" placeholder="Kapitel ${i+1}"><select data-chf="${i}:mood">${moodOpts(c.mood)}</select><select data-chf="${i}:curve">${curveOpts(c.curve)}</select><input type="number" data-chf="${i}:min" value="${c.min}" min="5" max="240"><button class="btn sm" data-chx="${i}" ${N<2?'disabled':''} aria-label="Kapitel ${esc(nm)} löschen">✕</button></div>
+      <div class="chmeta"><span>🕙 <b>${esc(nm)}</b> ab ${at(from)}${m0!=null?'':' (ab Set-Beginn)'} · bis ${at(off)}</span><button class="btn sm" data-chmv="${i}:-1" ${i===0?'disabled':''} aria-label="${esc(nm)} nach oben">↑</button><button class="btn sm" data-chmv="${i}:1" ${i===N-1?'disabled':''} aria-label="${esc(nm)} nach unten">↓</button></div>`}).join('')}</div>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn sm" id="chAdd">+ Kapitel</button><span class="small"><b>${fmtDur(total)}</b> gesamt${m0!=null?` · ${esc(st)}–${clockOf(m0+total)}`:''} · ca. ${Math.round(total/+$('#ppt').value)} Tracks</span></div>`;
 }
+function chMove(i,to,focusDir){if(to<0||to>=state.chapters.length||to===i)return;const[c]=state.chapters.splice(i,1);state.chapters.splice(to,0,c);save();renderChapters();
+  const b=focusDir&&$(`#chBox [data-chmv="${to}:${focusDir}"]`);if(b&&!b.disabled)b.focus();else $(`#chBox [data-chi="${to}"] input`)?.focus();
+  toast(`↕ „${c.label||'Kapitel'}“ ist jetzt Kapitel ${to+1}`)}
 $('#chOn').onchange=e=>{state.chaptersOn=e.target.checked;save();renderChapters()};
 $('#chBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.chmv){const[i,dir]=d.chmv.split(':').map(Number);return chMove(i,i+dir,dir)}
   if(d.chp){state.chapters=CH_PRESETS[d.chp][1].map(([label,mood,curve,min])=>({label,mood,curve,min}))}
   else if(d.chx)state.chapters.splice(+d.chx,1);
   else if(b.id==='chAdd')state.chapters.push({label:'',mood:state.mood,curve:state.curve,min:30});
   else return;
   save();renderChapters();
 });
-$('#chBox').addEventListener('change',e=>{const f=e.target.dataset.chf;if(!f)return;const[i,k]=f.split(':');state.chapters[+i][k]=k==='min'?clamp(+e.target.value||30,5,240):e.target.value;save();renderChapters()});
+$('#chBox').addEventListener('change',e=>{if(e.target.id==='chStart'){state.chStart=e.target.value;save();renderChapters();$('#chStart')?.focus();return}
+  const f=e.target.dataset.chf;if(!f)return;const[i,k]=f.split(':');state.chapters[+i][k]=k==='min'?clamp(+e.target.value||30,5,240):e.target.value;save();renderChapters()});
+// Ziehen & Ablegen (Maus); auf dem Handy und per Tastatur gibt es ↑ ↓
+let chDrag=-1;
+$('#chBox').addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.chrow[data-chi]');if(!r||/INPUT|SELECT/.test(document.activeElement?.tagName||'')&&r.contains(document.activeElement)){e.preventDefault();return}chDrag=+r.dataset.chi;r.classList.add('drag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(chDrag))}catch(_){}});
+$('#chBox').addEventListener('dragover',e=>{if(chDrag<0)return;const r=e.target.closest('.chrow[data-chi]');if(!r)return;e.preventDefault();$$('#chBox .chrow.over').forEach(x=>x.classList.remove('over'));r.classList.add('over')});
+$('#chBox').addEventListener('drop',e=>{if(chDrag<0)return;const r=e.target.closest('.chrow[data-chi]');e.preventDefault();const from=chDrag;chDrag=-1;if(r)chMove(from,+r.dataset.chi)});
+$('#chBox').addEventListener('dragend',()=>{chDrag=-1;$$('#chBox .chrow.drag,#chBox .chrow.over').forEach(x=>x.classList.remove('drag','over'))});
 
 /* ================= DJ-Schule ================= */
 const LESSONS=[

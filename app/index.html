@@ -116,7 +116,7 @@ td input[type=number]{width:52px;padding:3px 5px}
 details summary{cursor:pointer;color:var(--muted);font-weight:600;margin:10px 0}
 @media(max-width:1250px){.tag{display:none}}
 @media(max-width:700px){header{gap:10px;padding:10px 12px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}nav button{flex:none;padding:7px 11px}#installBtn{margin-left:auto}
-  #result .stats{grid-template-columns:1fr 1fr!important}.score{font-size:36px}.hero h1{font-size:30px}.actions{grid-template-columns:1fr 1fr}.chrow{grid-template-columns:1fr 1fr}.sugg{grid-template-columns:40px 1fr}.sugg>.row:last-child{grid-column:1/-1;justify-content:flex-end}.gigcard{grid-template-columns:52px 1fr}}
+  #result .stats{grid-template-columns:1fr 1fr!important}.score{font-size:36px}.hero h1{font-size:30px}.actions{grid-template-columns:1fr 1fr}.chrow{grid-template-columns:22px 1fr 1fr}.chrow input[type=number]{grid-column:2}.sugg{grid-template-columns:40px 1fr}.sugg>.row:last-child{grid-column:1/-1;justify-content:flex-end}.gigcard{grid-template-columns:52px 1fr}}
 .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 10px}
 .part{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:12px}
 .pbar{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%}
@@ -185,7 +185,7 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(-
 .livecur{background:linear-gradient(135deg,#ff5c3922,#ffb23812);border:1px solid var(--accent);border-radius:14px;padding:16px}
 .dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;z-index:10;max-height:320px;overflow:auto;box-shadow:0 10px 30px #0008}.dd div{padding:8px 10px;cursor:pointer;font-size:13px}.dd div:hover{background:var(--panel2)}
 .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
-.chrow{display:grid;grid-template-columns:1fr 1fr 1fr 64px 28px;gap:6px;margin-bottom:6px}.chrow input,.chrow select{width:100%;padding:6px 7px;font-size:12px}
+.chrow{display:grid;grid-template-columns:22px 1fr 1fr 1fr 64px 28px;gap:6px;margin-bottom:6px;align-items:center}.chrow .chgrip{cursor:grab;color:var(--muted);text-align:center;user-select:none;font-size:16px;line-height:1}.chrow.drag{opacity:.45}.chrow.over{box-shadow:0 -3px 0 var(--accent)}.chmeta{grid-column:2/-1;margin:-2px 0 4px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chmeta b{color:var(--text,#e8ebf2)}.chmeta .btn{padding:1px 7px;min-height:0;font-size:12px}.chstart{display:flex;gap:8px;align-items:center;margin:0 0 10px}.chstart input{width:auto;padding:5px 7px}.chrow input,.chrow select{width:100%;padding:6px 7px;font-size:12px}
 .tool{background:var(--panel2);border-radius:12px;padding:14px}.tool .big{font-size:40px;font-weight:900;line-height:1}
 .tapbtn{width:100%;height:90px;font-size:18px;font-weight:800;border-radius:12px;background:var(--bg);border:2px solid var(--accent);color:var(--text);cursor:pointer}.tapbtn:active{background:#ff5c3930}
 .brandgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -473,8 +473,8 @@ function moodFit(t,m){
 /* ================= State & persistence ================= */
 const LS='setwerk.v1';
 const state={tracks:[],crates:[],brand:{dj:'',title:'',event:'',color:'#ff5c39',logo:''},set:null,mood:'open',curve:'journey',src:'all',halftime:'auto',sets:[],gigs:[],chapters:[],chaptersOn:false,must:[],ban:[],live:{cur:null,hist:[],dir:'hold'}};
-function save(){libVer++;state.crates.forEach(c=>delete c._busy);try{localStorage.setItem(LS,JSON.stringify({tracks:state.tracks,crates:state.crates,brand:state.brand,mood:state.mood,curve:state.curve,halftime:state.halftime,sets:state.sets,gigs:state.gigs,chapters:state.chapters,chaptersOn:state.chaptersOn,must:state.must,ban:state.ban,live:state.live,cur:state.set}))}catch(e){toast('Hinweis: Speichern im Browser nicht möglich (zu groß?)')}}
-function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){Object.assign(state,{tracks:d.tracks||[],crates:d.crates||[],brand:Object.assign(state.brand,d.brand||{}),mood:d.mood||'open',curve:d.curve||'journey',halftime:d.halftime||'auto',sets:d.sets||[],gigs:d.gigs||[],chapters:d.chapters||[],chaptersOn:!!d.chaptersOn,must:d.must||[],ban:d.ban||[],live:d.live||{cur:null,hist:[],dir:'hold'},set:d.cur||null})}}catch(e){}state.tracks.forEach(prep);$('#halftime').value=state.halftime}
+function save(){libVer++;state.crates.forEach(c=>delete c._busy);try{localStorage.setItem(LS,JSON.stringify({tracks:state.tracks,crates:state.crates,brand:state.brand,mood:state.mood,curve:state.curve,halftime:state.halftime,sets:state.sets,gigs:state.gigs,chapters:state.chapters,chaptersOn:state.chaptersOn,chStart:state.chStart||'',must:state.must,ban:state.ban,live:state.live,cur:state.set}))}catch(e){toast('Hinweis: Speichern im Browser nicht möglich (zu groß?)')}}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){Object.assign(state,{tracks:d.tracks||[],crates:d.crates||[],brand:Object.assign(state.brand,d.brand||{}),mood:d.mood||'open',curve:d.curve||'journey',halftime:d.halftime||'auto',sets:d.sets||[],gigs:d.gigs||[],chapters:d.chapters||[],chaptersOn:!!d.chaptersOn,chStart:d.chStart||'',must:d.must||[],ban:d.ban||[],live:d.live||{cur:null,hist:[],dir:'hold'},set:d.cur||null})}}catch(e){}state.tracks.forEach(prep);$('#halftime').value=state.halftime}
 function prep(t){const k=t.key;t.kn=k?parseInt(k):0;t.kl=k?k.slice(-1):'';return t}
 
 /* ================= Energy estimate ================= */
@@ -799,7 +799,7 @@ function genCore(seed,opts){
   });
   if(seq.length<2){toast('Zu wenige passende Tracks');return}
   const inSet=new Set(seq.map(t=>t.id));
-  state.set={ids:seq.map(t=>t.id),pool:[...poolAll],mood:chapters[0].mood,curve:chapters[0].curve,ppt,ms:performance.now()-t0,seed,targets,chapters:bounds,gigId:opts.gigId||null,savedId:null,start:opts.start!=null?opts.start:(state.set&&state.set.start)||'',pins:pins.map(p=>p.t.id).filter(id=>inSet.has(id))};
+  state.set={ids:seq.map(t=>t.id),pool:[...poolAll],mood:chapters[0].mood,curve:chapters[0].curve,ppt,ms:performance.now()-t0,seed,targets,chapters:bounds,gigId:opts.gigId||null,savedId:null,start:opts.start!=null?opts.start:(state.chaptersOn&&state.chStart)||(state.set&&state.set.start)||'',pins:pins.map(p=>p.t.id).filter(id=>inSet.has(id))};
   undoStack=[];openAlt=-1;openCoach.clear();save();renderSet();
   const miss=[...reserved].filter(id=>!inSet.has(id)).length+lost.length;
   if(miss)toast(`⚠️ ${miss} Must-Play(s) passen nicht ins Set – Set länger machen`);

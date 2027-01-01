@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v36`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v37`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,10 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2027-01-01 – 📱 Trackliste im Set auf dem Handy kompakter
+- Auf schmalen Bildschirmen (≤ 600 px) zeigt jede Set-Zeile nur noch **▶ und ⋯**; ⋯ klappt 📌 ↑ ↓ ⇄ ✕ in großen Tipp-Knöpfen auf (`aria-expanded`, Fokus springt auf 📌). Der offene Zustand bleibt beim Neuzeichnen erhalten (`trOpen`), auch wenn der Track mit ↑/↓ wandert.
+- Geschlossen passt die Zeile in zwei Zeilen statt drei (BPM, Tonart, Energie und ▶ ⋯ in einer Reihe). Desktop unverändert.
+
 ### 2026-12-31 – 🌙 Kapitelplanung: verschieben & Uhrzeiten
 - Kapitel-Editor (Set-Builder → „In Kapiteln planen“): Reihenfolge per **Ziehen am ⠿** (Maus) oder mit **↑ ↓** (Handy, Tastatur – Fokus bleibt auf dem Knopf), Hinweis per Toast.
 - Unter jeder Zeile: **„🕙 Peak ab 2:00 · bis 3:30“** (ab Set-Beginn) bzw. mit Uhrzeit **„ab 00:00 · bis 01:30“**, sobald oben der optionale **„🕙 Set-Beginn“** gesetzt ist; Summenzeile mit „22:00–02:00“.
@@ -261,7 +265,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Gigs:** Wunschliste – Einkaufsliste mit Kauf-Links (Beatport/Bandcamp-Suche als reine Links, ohne Dienst) – nur nach Rückfrage bei Finn.
 - **Kapitelplanung:** Kapitel-Grenzen in der Set-Ansicht verschieben (Track ins Nachbarkapitel).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
-- **Design/Mobil:** Trackliste auf dem Handy kompakter (Aktionen in ein Menü), Set-Ansicht mit fixierter Export-Leiste.
+- **Design/Mobil:** Set-Ansicht auf dem Handy mit fixierter Export-Leiste; Bibliothekszeilen ebenfalls mit ⋯-Menü.
 - **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).
 
 ## Offene Baustellen / Beobachtungen

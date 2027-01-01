@@ -113,6 +113,8 @@ td input[type=number]{width:52px;padding:3px 5px}
 .export{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:1100px){.export{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.export{grid-template-columns:1fr}.tr{grid-template-columns:26px 1fr}.tr .act{grid-column:2}.tr .meta{grid-column:2;flex-wrap:wrap;row-gap:6px}.tx{padding-left:0}}
+.trmore{display:none}
+@media(max-width:600px){.trmore{display:inline-flex}.tr:not(.open) .meta{flex-wrap:nowrap}.tr .act{margin-left:auto}.tr .act>button:not([data-play]):not(.trmore){display:none}.tr.open .act{flex-wrap:wrap;justify-content:flex-end;gap:6px;width:100%}.tr.open .act>button{display:inline-flex!important;min-width:40px;min-height:36px;justify-content:center}.tr.open .trmore{order:9}.tr .act .btn{min-height:34px;min-width:38px;justify-content:center}}
 details summary{cursor:pointer;color:var(--muted);font-weight:600;margin:10px 0}
 @media(max-width:1250px){.tag{display:none}}
 @media(max-width:700px){header{gap:10px;padding:10px 12px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}nav button{flex:none;padding:7px 11px}#installBtn{margin-left:auto}
@@ -986,6 +988,7 @@ function altHtml(i){
   const{cur,list}=alternatives(i,3);
   return`<div class="altbox"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px"><div class="small muted" style="flex:1;min-width:200px">Ersatz für Slot ${i+1} – aktuell <b>${Math.round(cur)}</b> Punkte. Rangfolge nach Passung zu Vorgänger und Nachfolger:</div><button class="btn sm" data-ban="${i}" title="Track kommt auf die Nicht-spielen-Liste und wird durch den besten Ersatz getauscht">🚫 Nie wieder</button></div>${list.map(a=>`<div class="alt"><span class="sc" style="background:${scoreColor(a.sc)}">${Math.round(a.sc)}</span><div style="min-width:0"><b>${esc(a.t.title)}</b><div class="small muted">${esc(a.t.artist)} · ${a.t.bpm.toFixed(1)} BPM · ${esc(a.t.genre||'')}</div></div><span class="row" style="gap:6px">${keyHtml(a.t.key)}${eHtml(a.t.energy)}</span><button class="btn sm pri" data-pick="${i}:${a.t.id}">Einsetzen</button></div>`).join('')||'<div class="small muted">Keine weiteren Tracks in der Quelle.</div>'}</div>`;
 }
+const trOpen=new Set(); // Handy: Tracks, deren Aktionsmenü (⋯) offen ist
 function renderSet(){
   const ev=evalSet(),box=$('#result');
   if(!ev||!ev.tracks.length){box.innerHTML='<div class="empty">Kein Set.</div>';return}
@@ -1021,8 +1024,8 @@ function renderSet(){
       h+=coachHtml(i,ev.tracks[i-1],t,x)}
     const hasF=typeof fileFor==='function'&&fileFor(t);
     const pin=(S.pins||[]).includes(t.id),mp=mustIds(S.gigId).includes(t.id);
-    h+=`<div class="tr${pin?' pinned':''}"><div class="n">${i+1}</div><div style="min-width:0"><div class="ti">${esc(t.title)}${mp?'<span class="badge" title="Must-Play">⭐</span>':''}${pin?'<span class="badge" title="Angepinnt">📌</span>':''}</div><div class="ar">${esc(t.artist)} · ${esc(t.genre||'—')} · <span class="small">${slotTime(i)}</span></div></div>
-      <div class="meta"><span>${t.bpm.toFixed(1)}</span>${keyHtml(t.key)}${eHtml(t.energy)}<div class="act"><button class="btn sm ${hasF?'':'dim'}" data-play="${t.id}" title="Abspielen">▶</button><button class="btn sm ${pin?'pri':''}" data-pin="${t.id}" title="${pin?'Lösen':'Anpinnen – bleibt beim Neu-Würfeln an diesem Platz'}" aria-pressed="${pin}">📌</button><button class="btn sm" data-up="${i}" title="nach oben" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-dn="${i}" title="nach unten" ${i===n-1?'disabled':''}>↓</button><button class="btn sm ${openAlt===i?'pri':''}" data-alt="${i}" title="3 Alternativen für diesen Slot">⇄</button><button class="btn sm" data-rm="${i}" title="entfernen">✕</button></div></div></div>`;
+    const mo=trOpen.has(t.id);h+=`<div class="tr${pin?' pinned':''}${mo?' open':''}"><div class="n">${i+1}</div><div style="min-width:0"><div class="ti">${esc(t.title)}${mp?'<span class="badge" title="Must-Play">⭐</span>':''}${pin?'<span class="badge" title="Angepinnt">📌</span>':''}</div><div class="ar">${esc(t.artist)} · ${esc(t.genre||'—')} · <span class="small">${slotTime(i)}</span></div></div>
+      <div class="meta"><span>${t.bpm.toFixed(1)}</span>${keyHtml(t.key)}${eHtml(t.energy)}<div class="act"><button class="btn sm ${hasF?'':'dim'}" data-play="${t.id}" title="Abspielen">▶</button><button class="btn sm trmore" data-more="${t.id}" aria-expanded="${mo}" title="Weitere Aktionen: anpinnen, verschieben, Alternativen, entfernen" aria-label="Weitere Aktionen für ${esc(t.title)}">⋯</button><button class="btn sm ${pin?'pri':''}" data-pin="${t.id}" title="${pin?'Lösen':'Anpinnen – bleibt beim Neu-Würfeln an diesem Platz'}" aria-pressed="${pin}">📌</button><button class="btn sm" data-up="${i}" title="nach oben" ${i===0?'disabled':''}>↑</button><button class="btn sm" data-dn="${i}" title="nach unten" ${i===n-1?'disabled':''}>↓</button><button class="btn sm ${openAlt===i?'pri':''}" data-alt="${i}" title="3 Alternativen für diesen Slot">⇄</button><button class="btn sm" data-rm="${i}" title="entfernen">✕</button></div></div></div>`;
     if(openAlt===i)h+=altHtml(i);
   });
   h+=`</div>
@@ -1079,6 +1082,7 @@ $('#srcBox').addEventListener('click',e=>{if(e.target.id!=='srcSave')return;
 $('#len').oninput=e=>{$('#lenV').textContent=e.target.value+' min';renderControls()};
 $('#ppt').onchange=renderControls;
 $('#go').onclick=()=>generate();
+$('#result').addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;e.stopPropagation();const id=b.dataset.more,open=!trOpen.has(id);open?trOpen.add(id):trOpen.delete(id);const r=b.closest('.tr');r.classList.toggle('open',open);b.setAttribute('aria-expanded',open);if(open)r.querySelector('[data-pin]')?.focus()},true);
 /* Track-Listen: ⭐ Must-Plays / 🚫 Nicht spielen (Set-Builder, global) und ⭐ Wünsche / 🚫 No-Gos pro Gig (Gig-Formular).
    Suche mit Pfeiltasten, Chips zum Entfernen. Ein Track steht höchstens auf einer Liste eines Paars. */
 let gDraft={must:[],ban:[]}; // Gig-Formular: wird mit „Gig speichern“ in den Gig übernommen

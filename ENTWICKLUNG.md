@@ -4,7 +4,7 @@ Gedächtnis für die tägliche Weiterentwicklung: was erledigt ist, was als Näc
 Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschreibung` und öffnet einen Pull Request gegen `main`. Finn entscheidet über das Mergen.
 
 ## Pflichtschritte (Kurzfassung)
-- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v37`).
+- Änderungen in `app/` → `VERSION` in `app/sw.js` hochzählen (aktuell: `setwerk-app-v38`).
 - Neue Dateien in `app/` → auch in die `SHELL`-Liste von `app/sw.js` (sonst nicht offline verfügbar).
 - Nach jeder Änderung in `app/` (nach dem Hochzählen in `sw.js`): `python3 tools/build-version.py` → schreibt `app/version.json`. Darüber holen sich Mac- und Windows-App das Update automatisch. Neue Dateien in `app/` in die Liste in `tools/build-version.py` eintragen (die Build-Skripte nutzen dieselbe Liste).
 - Änderungen an `index.html` → `python3 tools/build-en.py`.
@@ -20,6 +20,11 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **1.6.0** (vorbereitet 2026-12-03, auf Finns Wunsch): Übergangs-Check, Brücken-Tracks, Barrierefreiheit, fehlende englische Übersetzungen. `APP_VERSION` 1.6.0, „Neu in Setwerk“-Text, Versionsangaben auf der Website.
 
 ## Erledigt
+### 2027-01-02 – 📚 Bibliothek: alle Tracks & sortierbar
+- Vorher zeigte die Tabelle nur die ersten 600 Tracks. Jetzt **virtuelles Scrollen**: nur die sichtbaren Zeilen (+15 Puffer) stehen im DOM, Abstandszeilen oben/unten (`.vpad`); Zeilenhöhe wird einmal gemessen. Getestet mit 20.000 Tracks (≈ 30 Zeilen im DOM, Render ≈ 0,4 s).
+- **Spalten sortierbar** per Klick auf die Überschrift (aufsteigend ▲ → absteigend ▼ → aus), `aria-sort`, Tastatur-bedienbar, Sortierung wird gemerkt (`setwerk.libSort`). Tonart sortiert nach Camelot (1A, 1B, 2A …), ohne Tonart ans Ende. Kopfzeile bleibt beim Scrollen stehen.
+- `libListIds()` liefert die ganze gefilterte/sortierte Liste → Track-Editor „Speichern & nächster“ und „Bibliothek abspielen“ laufen jetzt durch alle Tracks, nicht nur die gezeichneten. BPM-Bereich ohne `Math.min(...)` (kein Stack-Überlauf bei riesigen Libraries).
+
 ### 2027-01-01 – 📱 Trackliste im Set auf dem Handy kompakter
 - Auf schmalen Bildschirmen (≤ 600 px) zeigt jede Set-Zeile nur noch **▶ und ⋯**; ⋯ klappt 📌 ↑ ↓ ⇄ ✕ in großen Tipp-Knöpfen auf (`aria-expanded`, Fokus springt auf 📌). Der offene Zustand bleibt beim Neuzeichnen erhalten (`trOpen`), auch wenn der Track mit ↑/↓ wandert.
 - Geschlossen passt die Zeile in zwei Zeilen statt drei (BPM, Tonart, Energie und ▶ ⋯ in einer Reihe). Desktop unverändert.
@@ -266,7 +271,7 @@ Jeder Durchlauf arbeitet auf einem eigenen Branch `claude/JJJJ-MM-TT-kurzbeschre
 - **Kapitelplanung:** Kapitel-Grenzen in der Set-Ansicht verschieben (Track ins Nachbarkapitel).
 - **Gigs:** Gig-Termin als QR-Code/Link teilen (offline, ohne Dienst).
 - **Design/Mobil:** Set-Ansicht auf dem Handy mit fixierter Export-Leiste; Bibliothekszeilen ebenfalls mit ⋯-Menü.
-- **Performance:** Bibliothekstabelle virtualisieren (große Libraries > 10.000 Tracks).
+- **Bibliothek:** Mehrfachauswahl (mehrere Tracks auf einmal in eine Crate / „Nicht spielen“).
 
 ## Offene Baustellen / Beobachtungen
 - Serato-Crate-Export: Playwright meldet als Dateiname nur „download“ (auf `main` genauso) – im echten Browser prüfen, ob der Dateiname gesetzt wird.

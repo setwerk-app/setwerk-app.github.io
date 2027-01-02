@@ -84,7 +84,7 @@ addEventListener('keydown',e=>{
 // ▶ in Bibliothek / Set / Live: Warteschlange = die gerade sichtbare Liste
 playTrack=function(id){
   const on=$('nav button.on')?.dataset.tab;let q=[id],ctx='';
-  if(on==='lib'){q=$$('#libTbl [data-lplay]').map(b=>b.dataset.lplay);ctx='Bibliothek'}
+  if(on==='lib'){q=typeof window.libListIds==='function'?window.libListIds():$$('#libTbl [data-lplay]').map(b=>b.dataset.lplay);ctx='Bibliothek'}
   else if(on==='build'&&state.set&&state.set.ids.includes(id)){q=state.set.ids.slice();ctx='Set'}
   PL.queue=q;PL.ctx=ctx;plLoad(Math.max(0,q.indexOf(id)));
 };

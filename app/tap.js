@@ -22,7 +22,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 
 let M=null; // offener Editor
-function visibleIds(){return[...new Set([...document.querySelectorAll('#libTbl [data-ledit]')].map(b=>b.dataset.ledit))]}
+function visibleIds(){return typeof window.libListIds==='function'?window.libListIds():[...new Set([...document.querySelectorAll('#libTbl [data-ledit]')].map(b=>b.dataset.ledit))]}
 function open(id){
   const t=state.tracks.find(x=>x.id===id);if(!t)return;close();
   const m=document.createElement('div');m.className='modal ted';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','tedT');
